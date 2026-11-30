@@ -3,8 +3,9 @@
 ## Selected
 
 - 2023-present: [Context Engine](https://contextengine.sh/about) - An open-source toolkit for large-group deliberation and negotiation (for humans and AI agents)
-  - [Foresight](https://foresight.org/people/charles-thompson/) and [Cosmos](https://blog.cosmos-institute.org/p/announcing-80-new-cosmos-grantees) × [FIRE](https://www.fire.org/news/fire-and-cosmos-institute-launch-1-million-grant-program-ai-advances-truth-seeking) grants.
-  - [Live trial](https://contextengine.sh/session/rxc-ra-2) at RadicalxChange’s [Reverse Alignment salon](https://luma.com/6ls6lr33).
+  - 2026: [Foresight](https://foresight.org/people/charles-thompson/) and [Cosmos](https://blog.cosmos-institute.org/p/announcing-80-new-cosmos-grantees) × [FIRE](https://www.fire.org/news/fire-and-cosmos-institute-launch-1-million-grant-program-ai-advances-truth-seeking) grants.
+  - 2026: [Live trial](https://contextengine.sh/session/rxc-ra-2) at RadicalxChange’s [Reverse Alignment salon](https://luma.com/6ls6lr33).
+  - 2025: d/acc residency at Edge City (sponsored by Protocol Labs).
 - 2025: Security Research - Listed at the top of [QRL’s bug bounty Hall of Fame](https://www.theqrl.org/bug-bounty/).
 - 2018-present: Quantum computing and Bitcoin
   - 2025: [Report](https://charliethompson.lol/quantum.html) on quantum risk to Bitcoin, Ethereum, ECDSA, and post-quantum migration.
