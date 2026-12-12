@@ -44,7 +44,7 @@
     }
 
     const bladeItems = Array.from(
-      nav.querySelectorAll(":scope > a, :scope > .nav-dropdown > summary")
+      nav.querySelectorAll(":scope > a:not(.minimal-reading-link), :scope > .nav-dropdown > summary")
     );
 
     bladeItems.forEach((item) => {
@@ -156,7 +156,6 @@
       '<strong class="xbox-preview-title"></strong>',
       '<span class="xbox-preview-body"></span>',
       '</a>',
-      '<a class="xbox-mobile-project-link">View project →</a>',
       '<div class="xbox-preview-links"></div>'
     ].join("");
     list.parentElement.appendChild(aside);
@@ -166,90 +165,60 @@
     const body = aside.querySelector(".xbox-preview-body");
     const previewLinks = aside.querySelector(".xbox-preview-links");
     const display = aside.querySelector(".xbox-preview-display");
-    const mobileProjectLink = aside.querySelector(".xbox-mobile-project-link");
-    const projects = [
-      ["Context Engine", "2023–present", "An open-source toolkit for large-group deliberation and negotiation, for humans and AI agents."],
-      ["Security Research", "2025", "Listed at the top of QRL’s bug bounty Hall of Fame."],
-      ["Quantum computing and Bitcoin", "2018–present", "Research on quantum risk to Bitcoin, Ethereum, ECDSA, and post-quantum migration."],
-      ["AI Consciousness Report", "2023", "Graphical assistance for the AI Consciousness Report."],
-      ["Social Infrastructure for AI", "2023", "A Zuzalu talk on social infrastructure for AI on Ethereum."],
-      ["Cornell University", "Computer Science · 2021", "B.A., Computer Science, Cornell University."],
-      ["Quadratic Funding Research", "2019", "Research assistance connected to quadratic funding and civic experiments."],
-      ["Proof of Human", "2018", "A Winograd Schema Challenge concept for proving humanity of smart-contract callers."]
-    ];
+    const sourceTweet = list.querySelector("[data-project-tweet]");
+    const previewTweet = sourceTweet?.cloneNode(true);
+    if (previewTweet) {
+      previewTweet.hidden = true;
+      aside.appendChild(previewTweet);
+    }
+    const localPreview = list.hasAttribute("data-local-preview");
+    const mobileProjectLink = document.createElement("a");
+    if (!localPreview) {
+      mobileProjectLink.className = "xbox-mobile-project-link";
+      mobileProjectLink.textContent = "View project →";
+      previewLinks.before(mobileProjectLink);
+    }
+
+    function makeLink({ href, text }) {
+      const link = document.createElement("a");
+      link.href = href;
+      link.textContent = text;
+      return link;
+    }
+
     let selected;
 
     function setFrom(item) {
       if (selected === item) return;
       selected = item;
-      const project = projectFor(item);
+      const project = projects.get(item);
       items.forEach((row) => {
         row.classList.toggle("is-xbox-selected", row === item);
         row.querySelector(".xbox-project-select").setAttribute("aria-pressed", String(row === item));
       });
       art.dataset.art = item.dataset.xboxArt || "context-engine";
-      title.textContent = project[0];
-      body.textContent = project[2];
-      display.removeAttribute("href");
-      display.removeAttribute("aria-label");
-      mobileProjectLink.removeAttribute("href");
-      mobileProjectLink.removeAttribute("aria-label");
+      title.textContent = project.title;
+      body.textContent = project.summary;
+      if (previewTweet) previewTweet.hidden = item.dataset.xboxArt !== "ai-consciousness";
+      const primary = project.quick[0];
+      for (const link of [display, mobileProjectLink]) {
+        if (primary) {
+          link.href = primary.href;
+          link.setAttribute("aria-label", (link === display ? "Open " : "View project: ") + project.title);
+        } else {
+          link.removeAttribute("href");
+          link.removeAttribute("aria-label");
+        }
+      }
       previewLinks.replaceChildren();
-      Array.from(item.querySelectorAll(".xbox-work-original a"))
-        .filter(link => !link.closest(".project-details"))
-        .forEach((link, index) => {
-        if (index === 0) {
-          display.href = link.href;
-          display.setAttribute("aria-label", "Open " + project[0]);
-          mobileProjectLink.href = link.href;
-          mobileProjectLink.setAttribute("aria-label", "View project: " + project[0]);
-          if (item.dataset.xboxArt === "proof-of-human") {
-            const githubLink = link.cloneNode(false);
-            githubLink.className = "xbox-project-link";
-            githubLink.textContent = "GitHub";
-            previewLinks.appendChild(githubLink);
-          }
-          if (["zuzalu-social-infrastructure", "public-goods"].includes(item.dataset.xboxArt)) {
-            const artifactLink = link.cloneNode(true);
-            artifactLink.className = "xbox-project-link";
-            previewLinks.appendChild(artifactLink);
-          }
-          if (item.dataset.xboxArt === "context-engine") {
-            const liveLink = link.cloneNode(false);
-            liveLink.className = "xbox-project-link";
-            liveLink.textContent = "Live site";
-            const githubLink = document.createElement("a");
-            githubLink.className = "xbox-project-link";
-            githubLink.href = "https://github.com/AgalmicSoftware/context-engine/";
-            githubLink.textContent = "GitHub";
-            const toolsLink = document.createElement("a");
-            toolsLink.className = "xbox-project-link";
-            toolsLink.href = "https://www.radicalxchange.org/tools/";
-            toolsLink.textContent = "RadicalxChange: Methods & Tools";
-            previewLinks.append(liveLink, githubLink, toolsLink);
-          }
-          if (item.dataset.xboxArt === "security-research") {
-            const bountyLink = link.cloneNode(false);
-            bountyLink.className = "xbox-project-link";
-            bountyLink.textContent = "QRL Bug Bounty & Hall of Fame";
-            previewLinks.appendChild(bountyLink);
-          }
-          if (item.dataset.xboxArt === "ai-consciousness") {
-            const paperLink = link.cloneNode(false);
-            paperLink.className = "xbox-project-link";
-            paperLink.textContent = "Consciousness in Artificial Intelligence: Insights from the Science of Consciousness";
-            previewLinks.appendChild(paperLink);
-          }
-          return;
+      for (const entry of project.links) {
+        const link = makeLink(entry);
+        link.className = "xbox-project-link";
+        if (localPreview && ["security-research", "proof-of-human"].includes(item.dataset.xboxArt)) {
+          link.classList.add("xbox-project-primary-link");
         }
-        const copy = link.cloneNode(true);
-        copy.className = "xbox-project-link";
-        // Inline links can read oddly out of their sentence; markup may supply a label.
-        if (link.dataset.xboxPreviewLabel) {
-          copy.textContent = link.dataset.xboxPreviewLabel;
-        }
-        previewLinks.appendChild(copy);
-      });
+        previewLinks.appendChild(link);
+      }
       const details = item.querySelector(".project-details");
       if (details) {
         const copy = details.cloneNode(true);
@@ -261,14 +230,7 @@
     const items = Array.from(list.querySelectorAll(":scope > li"));
     if (!items.length) return;
 
-    // Rows without a projects-table entry fall back to their own text.
-    function projectFor(item) {
-      const project = projects[items.indexOf(item)];
-      if (project) return project;
-      const source = item.querySelector(".xbox-work-original") || item;
-      const text = source.textContent.trim().replace(/\s+/g, " ");
-      return [text, "", text];
-    }
+    const projects = new Map(items.map(item => [item, JSON.parse(item.dataset.project)]));
 
     const mobileViewport = window.matchMedia("(max-width: 840px)");
     const main = list.closest("main");
@@ -294,7 +256,7 @@
     mobileViewport.addEventListener("change", closeProject);
     root.addEventListener("xbox-close-project", closeProject);
     items.forEach((item, index) => {
-      const project = projectFor(item);
+      const project = projects.get(item);
       const original = document.createElement("div");
       original.className = "xbox-work-original";
       while (item.firstChild) original.appendChild(item.firstChild);
@@ -304,32 +266,20 @@
       button.className = "xbox-project-select";
       button.setAttribute("aria-controls", aside.id);
       const name = document.createElement("span");
-      name.textContent = project[0];
+      name.textContent = project.title;
       const date = document.createElement("span");
       date.className = "xbox-project-date";
-      date.textContent = project[1];
+      date.textContent = project.date;
       button.append(name, date);
       item.appendChild(button);
       const quickLinks = document.createElement("div");
       quickLinks.className = "xbox-project-quick-links";
-      const primary = original.querySelector("a[href]");
-      const quickLabels = ["Live site", "QRL Hall of Fame", "Report", "Paper", "Presentation", "", "Paper", "GitHub"];
-      if (primary) {
-        const quickLink = primary.cloneNode(false);
-        quickLink.textContent = quickLabels[index] || primary.textContent.trim();
-        quickLinks.appendChild(quickLink);
-      }
-      if (item.dataset.xboxArt === "context-engine") {
-        const github = document.createElement("a");
-        github.href = "https://github.com/AgalmicSoftware/context-engine/";
-        github.textContent = "GitHub";
-        quickLinks.appendChild(github);
-      }
+      quickLinks.append(...project.quick.map(makeLink));
       const expand = document.createElement("button");
       expand.type = "button";
       expand.className = "xbox-project-expand";
       expand.textContent = "→";
-      expand.setAttribute("aria-label", "Open details: " + project[0]);
+      expand.setAttribute("aria-label", "Open details: " + project.title);
       expand.setAttribute("aria-controls", aside.id);
       item.append(quickLinks, expand);
       function openProject(event) {

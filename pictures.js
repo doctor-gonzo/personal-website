@@ -9,12 +9,24 @@
   const thumbnailList = document.querySelector("[data-picture-thumbnails]");
   const filterButtons = Array.from(document.querySelectorAll("[data-picture-filter]"));
   const grid = document.getElementById("picture-list");
+  const gridBrowser = grid.closest("details");
   const gridTitle = document.querySelector("[data-picture-grid-title]");
   const gridDescription = document.querySelector("[data-picture-grid-description]");
   const dialog = document.getElementById("picture-dialog");
   const dialogImage = document.getElementById("picture-dialog-image");
   const dialogTitle = document.getElementById("picture-dialog-title");
   const dialogDetails = document.getElementById("picture-dialog-details");
+
+  // Start the requested preview while the manifest loads. A direct Camera
+  // link should not also download the default AI artwork.
+  const requested = window.location.hash.slice(1).toLowerCase();
+  const initialFilter = ["ai", "camera"].includes(requested) ? requested : "all";
+  const first = initialFilter === "all"
+    ? carouselImage.dataset.ai || carouselImage.dataset.camera
+    : carouselImage.dataset[initialFilter];
+  carouselImage.className = "picture-carousel-image";
+  carouselImage.hidden = false;
+  if (first) carouselImage.src = first;
 
   const collectionCopy = {
     all: {
@@ -35,6 +47,33 @@
   let visiblePictures = [];
   let activeFilter = "all";
   let currentIndex = 0;
+  let selectedThumbnail;
+  let gridReady = false;
+
+  function variant(src, size) {
+    return src.replace("pictures/", "pictures/generated/") + "." + size + ".webp";
+  }
+
+  // Only prepare images near the visible strip or grid, even on long collections.
+  const observer = typeof IntersectionObserver === "function" && new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const image = entry.target;
+      observer.unobserve(image);
+      image.src = image.dataset.src;
+    }
+  }, { rootMargin: "240px" });
+
+  function loadSmallImage(image, item, size) {
+    const src = variant(item.src, size);
+    if (observer) {
+      image.dataset.src = src;
+      observer.observe(image);
+    } else {
+      image.loading = "lazy";
+      image.src = src;
+    }
+  }
 
   function normalizeCollections(payload) {
     if (Array.isArray(payload)) {
@@ -86,8 +125,7 @@
     button.addEventListener("click", () => openPicture(item));
 
     const image = document.createElement("img");
-    image.loading = "lazy";
-    image.src = item.src;
+    loadSmallImage(image, item, "grid");
     image.alt = pictureAlt(item);
 
     const text = document.createElement("span");
@@ -108,6 +146,8 @@
   }
 
   function renderGrid() {
+    if (!gridBrowser.open || gridReady) return;
+    gridReady = true;
     const copy = collectionCopy[activeFilter];
     grid.textContent = "";
     gridTitle.textContent = copy.label;
@@ -125,6 +165,10 @@
   }
 
   function renderThumbnails() {
+    if (observer) observer.disconnect();
+    selectedThumbnail = null;
+    gridReady = false;
+    grid.replaceChildren();
     thumbnailList.textContent = "";
 
     visiblePictures.forEach((item, index) => {
@@ -137,8 +181,7 @@
       button.setAttribute("aria-label", `Show ${item.title || `picture ${index + 1}`}`);
       button.addEventListener("click", () => showPicture(index));
 
-      image.loading = index < 3 ? "eager" : "lazy";
-      image.src = item.src;
+      loadSmallImage(image, item, "thumb");
       image.alt = "";
 
       button.append(image);
@@ -164,7 +207,7 @@
     const item = visiblePictures[currentIndex];
     const title = item.title || "Untitled";
 
-    carouselImage.src = item.src;
+    carouselImage.src = variant(item.src, "preview");
     carouselImage.alt = pictureAlt(item);
     carouselTitle.textContent = title;
     carouselPosition.textContent = `${currentIndex + 1} / ${visiblePictures.length}`;
@@ -174,16 +217,16 @@
     previousButton.disabled = visiblePictures.length < 2;
     nextButton.disabled = visiblePictures.length < 2;
 
-    Array.from(thumbnailList.querySelectorAll(".picture-carousel-thumbnail")).forEach((button, buttonIndex) => {
-      const isCurrent = buttonIndex === currentIndex;
-      button.classList.toggle("is-current", isCurrent);
-      button.setAttribute("aria-current", isCurrent ? "true" : "false");
-
-      if (isCurrent) {
-        const centeredLeft = button.offsetLeft - ((thumbnailList.clientWidth - button.offsetWidth) / 2);
-        thumbnailList.scrollTo({ behavior: "smooth", left: Math.max(0, centeredLeft) });
-      }
-    });
+    selectedThumbnail?.classList.remove("is-current");
+    selectedThumbnail?.removeAttribute("aria-current");
+    selectedThumbnail = thumbnailList.children[currentIndex].firstElementChild;
+    selectedThumbnail.classList.add("is-current");
+    selectedThumbnail.setAttribute("aria-current", "true");
+    const centeredLeft = selectedThumbnail.offsetLeft - ((thumbnailList.clientWidth - selectedThumbnail.offsetWidth) / 2);
+    const left = Math.max(0, Math.min(centeredLeft, thumbnailList.scrollWidth - thumbnailList.clientWidth));
+    // Animating across a long rail would load all the thumbnails along the way.
+    const nearby = Math.abs(left - thumbnailList.scrollLeft) <= thumbnailList.clientWidth;
+    thumbnailList.scrollTo({ behavior: nearby ? "smooth" : "instant", left });
   }
 
   function updateHash() {
@@ -216,6 +259,7 @@
     }
   }
 
+  gridBrowser.addEventListener("toggle", renderGrid);
   previousButton.addEventListener("click", () => showPicture(currentIndex - 1));
   nextButton.addEventListener("click", () => showPicture(currentIndex + 1));
   carouselOpen.addEventListener("click", () => openPicture(visiblePictures[currentIndex]));
@@ -248,8 +292,7 @@
     .then((response) => response.ok ? response.json() : {})
     .then((payload) => {
       allPictures = normalizeCollections(payload);
-      const initialFilter = window.location.hash.slice(1).toLowerCase();
-      selectFilter(collectionCopy[initialFilter] ? initialFilter : "all", { updateHash: false });
+      selectFilter(initialFilter, { updateHash: false });
     })
     .catch(() => {
       allPictures = [];
