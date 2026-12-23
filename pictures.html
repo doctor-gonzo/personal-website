@@ -20,7 +20,7 @@
     <meta property="og:description" content="Photography and pictures by Charlie Thompson.">
     <meta name="twitter:card" content="summary">
     <title>Pictures - Charlie Thompson</title>
-    <link rel="stylesheet" href="./styles.css?v=xbox-blades-labels-215&_site_release=20261212-gallery-70d6872">
+    <link rel="stylesheet" href="./styles.css?v=xbox-blades-1&_site_release=20261223T165140Z">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -42,19 +42,27 @@
   <body data-style-mode="minimal" data-demo-features="off">
     <script>
       (function () {
-        // Hold a saved non-default theme hidden until page scripts finish, avoiding a minimal-theme flash.
+        // A saved theme always wins, and first visits open in SNES where the browser can draw it.
+        // Hold the page hidden until its scripts finish, avoiding a flash of another theme.
+        var body = document.body;
+        var canDraw = window.CSS && CSS.supports("selector(&)") && CSS.supports("selector(:has(a))");
+        var saved = "";
         try {
-          var mode = localStorage.getItem("charlie-site-style-mode");
-          if ((mode !== "xbox360" && mode !== "windows95desktop") || new URLSearchParams(location.search).get("embed")) return;
-          var body = document.body;
-          var reveal = function () { body.classList.remove("theme-pending"); };
-          body.dataset.styleMode = mode;
-          body.classList.add("theme-pending");
-          document.addEventListener("DOMContentLoaded", reveal);
-          setTimeout(reveal, 2000);
+          saved = localStorage.getItem("charlie-site-style-mode");
         } catch {
-          // Storage can be unavailable; site-settings.js then falls back to minimal.
+          // Storage can be unavailable; the page still opens in the default theme.
         }
+        var mode = saved || (canDraw ? "snes" : "minimal");
+        if (!/^(snes|xbox360|windows95desktop)$/.test(mode) || new URLSearchParams(location.search).get("embed")) return;
+        var reveal = function (loaded) {
+          // Without site-settings.js only the plain page works. A first visit waits two seconds for it.
+          if (!window.siteSettings && (loaded || !saved)) body.dataset.styleMode = "minimal";
+          body.classList.remove("theme-pending");
+        };
+        body.dataset.styleMode = mode;
+        body.classList.add("theme-pending");
+        document.addEventListener("DOMContentLoaded", reveal);
+        setTimeout(reveal, 2000);
       })();
     </script>
     <header class="site-header">
@@ -163,8 +171,8 @@
       <p id="picture-dialog-details"></p>
     </dialog>
 
-    <script src="./release-watchdog.js?_site_release=20261212-gallery-70d6872" data-site-release="20261212-gallery-70d6872"></script>
-    <script src="./pictures.js?v=picture-carousel-2&_site_release=20261212-gallery-70d6872"></script>
-    <script src="./site-settings.js?v=xbox-clickable-display-9&_site_release=20261212-gallery-70d6872"></script>
+    <script src="./release-watchdog.js?_site_release=20261223T165140Z" data-site-release="20261223T165140Z"></script>
+    <script src="./pictures.js?v=xbox-blades-1&_site_release=20261223T165140Z"></script>
+    <script src="./site-settings.js?v=xbox-blades-1&_site_release=20261223T165140Z"></script>
   </body>
 </html>

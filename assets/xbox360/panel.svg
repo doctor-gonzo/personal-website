@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="none">
+  <!-- A light panel whose sides curve in, with a silver edge. -->
+  <defs>
+    <radialGradient id="face" cy=".45" r=".78"><stop stop-color="#f7f8f5"/><stop offset=".55" stop-color="#e6e8e2"/><stop offset="1" stop-color="#bcc3b6"/></radialGradient>
+    <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fdfdfc"/><stop offset=".5" stop-color="#cfd3cb"/><stop offset="1" stop-color="#8f978b"/></linearGradient>
+    <filter id="shadow" x="-5%" width="110%" y="-5%" height="110%"><feGaussianBlur stdDeviation="3"/></filter>
+    <path id="panel" d="M20 5Q200 9 380 5Q396 5 394 21Q374 300 394 577Q395 593 379 593Q200 589 21 593Q5 593 6 577Q26 300 6 21Q4 5 20 5Z"/>
+  </defs>
+  <use href="#panel" y="3" fill="#24500a" opacity=".55" filter="url(#shadow)"/>
+  <use href="#panel" fill="url(#face)" stroke="#767e72" stroke-width="7"/>
+  <use href="#panel" fill="none" stroke="url(#silver)" stroke-width="4.5"/>
+</svg>

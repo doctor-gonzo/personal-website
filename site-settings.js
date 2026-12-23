@@ -1,145 +1,105 @@
 (function () {
   const STYLE_MODE_STORAGE_KEY = "charlie-site-style-mode";
-  const PUBLIC_STYLE_MODES = new Set(["minimal", "xbox360", "windows95desktop"]);
+  const PUBLIC_STYLE_MODES = new Set(["minimal", "snes", "xbox360", "windows95desktop"]);
   const root = document.body;
-  const settings = document.querySelector(".site-settings");
   const params = new URLSearchParams(window.location.search);
   const embedMode = params.get("embed") || "";
+  const xboxPage = prepareXboxBlades();
+  const settings = document.querySelector(".site-settings") || (embedMode ? null : makeThemePicker());
 
-  function prepareXboxBladeNavigation() {
+  // Only the homepage has the picker in its markup. The other pages show one in
+  // SNES and Xbox, so that no visitor has to go home to change the theme.
+  function makeThemePicker() {
+    const picker = document.createElement("aside");
+    picker.className = "site-settings";
+    picker.setAttribute("aria-label", "Site settings");
+    const key = name => `<span class="xbox-key" aria-hidden="true">${name}</span>`;
+    const controls = {
+      thoughts: `<a class="xbox-open">Open ${key("A")}</a>`,
+      pictures: `
+        <button class="xbox-view-toggle" type="button">${key("X")}<span class="xbox-view-label">Grid view</span></button>
+        <button class="xbox-open" type="button">Full screen ${key("A")}</button>`,
+      links: `<a class="xbox-open">Open ${key("A")}</a>`
+    };
+    picker.innerHTML = `
+      <button class="settings-toggle-button" type="button" aria-controls="site-settings-panel" aria-expanded="false">
+        <span class="faCog" aria-hidden="true">&#9881;</span>
+      </button>
+      ${controls[xboxPage] || ""}
+      <div class="settings-panel" id="site-settings-panel" hidden>
+        <label for="style-mode">Theme</label>
+        <select id="style-mode" data-style-mode-select>
+          <option value="minimal">minimal.scss</option>
+          <option value="snes">snes.scss</option>
+          <option value="xbox360">xbox360.scss</option>
+          <option value="windows95desktop">windows95.scss</option>
+        </select>
+      </div>`;
+    return picker;
+  }
+
+  // Blades up to the current page park on the left and the rest on the right.
+  // The order here matches scripts/build-blades.mjs.
+  function prepareXboxBlades() {
     const nav = document.querySelector(".site-nav");
-    if (!nav) return;
+    if (!nav) return "";
 
-    let homeBlade = nav.querySelector(":scope > .xbox-home-blade");
-    if (!homeBlade) {
-      homeBlade = document.createElement("a");
-      homeBlade.className = "xbox-home-blade";
-      homeBlade.href = "./index.html";
-      homeBlade.textContent = "Home";
-      nav.prepend(homeBlade);
+    const home = document.createElement("a");
+    home.className = "xbox-home-blade";
+    home.href = "./index.html";
+    home.textContent = "Home";
+    nav.prepend(home);
+
+    const links = nav.querySelector(".nav-dropdown > summary");
+    if (window.location.pathname.endsWith("/links.html") || nav.querySelector('.nav-dropdown [aria-current="page"]')) {
+      links.setAttribute("aria-current", "page");
     }
+    links.addEventListener("click", event => {
+      if (root.dataset.styleMode !== "xbox360") return;
+      event.preventDefault();
+      window.location.href = "./links.html";
+    });
 
-    const page = window.location.pathname.split("/").pop() || "index.html";
-    const dropdown = nav.querySelector(":scope > .nav-dropdown");
-    const dropdownSummary = dropdown?.querySelector(":scope > summary");
-    const dropdownHasCurrentPage = Boolean(
-      dropdown?.querySelector('[aria-current="page"]')
-    );
-    const dropdownIsCurrent = page === "links.html" || dropdownHasCurrentPage;
-    const topLevelHasCurrentPage = Boolean(
-      nav.querySelector(':scope > a:not(.xbox-home-blade)[aria-current="page"]')
-    );
-
-    if (dropdownSummary && dropdownIsCurrent) {
-      dropdownSummary.setAttribute("aria-current", "page");
-    }
-
-    if (dropdownSummary && !dropdownSummary.dataset.xboxLinksNav) {
-      dropdownSummary.dataset.xboxLinksNav = "true";
-      dropdownSummary.addEventListener("click", (event) => {
-        if (root.dataset.styleMode !== "xbox360") return;
-        event.preventDefault();
-        window.location.href = "./links.html";
-      });
-    }
-
-    const bladeItems = Array.from(
-      nav.querySelectorAll(":scope > a:not(.minimal-reading-link), :scope > .nav-dropdown > summary")
-    );
-
-    bladeItems.forEach((item) => {
-      if (item.querySelector(":scope > .xbox-blade-label")) return;
+    const blades = [...nav.querySelectorAll(":scope > a:not(.minimal-reading-link)"), links];
+    if (!blades.some(blade => blade.hasAttribute("aria-current"))) home.setAttribute("aria-current", "page");
+    const current = blades.findIndex(blade => blade.hasAttribute("aria-current"));
+    blades.forEach((blade, index) => {
+      blade.dataset.xboxSide = index > current ? "right" : "left";
       const label = document.createElement("span");
       label.className = "xbox-blade-label";
-      while (item.firstChild) {
-        label.appendChild(item.firstChild);
-      }
-      item.appendChild(label);
+      label.append(...blade.childNodes);
+      blade.append(label);
     });
+    return root.dataset.xboxPage = ["home", "thoughts", "pictures", "links"][current];
+  }
 
-    if (page === "index.html" || (!topLevelHasCurrentPage && !dropdownIsCurrent)) {
-      homeBlade.setAttribute("aria-current", "page");
-    }
+  // SNES puts a plain Links link and a multicolored name on the clouds.
+  function prepareSnesHeader() {
+    const nav = document.querySelector(".site-nav");
+    const brand = document.querySelector(".brand");
+    if (!nav || !brand || nav.querySelector(".snes-links-link")) return;
 
-    const currentBladeIndex = Math.max(
-      1,
-      bladeItems.findIndex((item) => item.getAttribute("aria-current") === "page") + 1
-    );
-    nav.dataset.xboxCurrentIndex = String(currentBladeIndex);
+    const link = document.createElement("a");
+    link.className = "snes-links-link";
+    link.href = "./links.html";
+    link.textContent = "Links";
+    if (nav.querySelector(".nav-dropdown > summary[aria-current]")) link.setAttribute("aria-current", "page");
+    nav.appendChild(link);
 
-    /* Desktop blade masks must remain sculpted, but a descendant label would
-       be clipped by that same curved mask. Mirror the labels onto an
-       unmasked visual plane above the shells; the original anchor text stays
-       in the DOM for keyboard and assistive-technology navigation, and is
-       still the visible label in the independent mobile layout. */
-    bladeItems.forEach((item, index) => {
-      const bladeIndex = index + 1;
-      const label = item.querySelector(":scope > .xbox-blade-label");
-      item.setAttribute("aria-label", label?.textContent.trim() || "Navigation");
-      let overlay = nav.querySelector(
-        `:scope > .xbox-blade-label-overlay[data-xbox-blade-index="${bladeIndex}"]`
-      );
-
-      if (!overlay) {
-        overlay = document.createElement("span");
-        overlay.className = "xbox-blade-label-overlay";
-        overlay.dataset.xboxBladeIndex = String(bladeIndex);
-        overlay.setAttribute("aria-hidden", "true");
-        nav.appendChild(overlay);
-      }
-
-      overlay.dataset.href = item.matches("a")
-        ? item.getAttribute("href")
-        : "./links.html";
-      overlay.textContent = label?.textContent.trim() || "";
-
-      if (!overlay.dataset.xboxNavigate) {
-        overlay.dataset.xboxNavigate = "true";
-        overlay.addEventListener("click", () => {
-          if (root.dataset.styleMode !== "xbox360") return;
-          window.location.href = overlay.dataset.href;
-        });
-      }
-    });
-
-    const picturesBlade = bladeItems.find(
-      (item) => item.matches('a[href$="pictures.html"]')
-    );
-    if (picturesBlade) {
-      let picturesHitArea = root.querySelector(
-        ":scope > .xbox-pictures-blade-hit-area"
-      );
-
-      if (!picturesHitArea) {
-        picturesHitArea = document.createElement("a");
-        picturesHitArea.className = "xbox-pictures-blade-hit-area";
-        picturesHitArea.setAttribute("aria-hidden", "true");
-        picturesHitArea.tabIndex = -1;
-        root.appendChild(picturesHitArea);
-      }
-
-      picturesHitArea.href = picturesBlade.getAttribute("href");
-    }
-
-    const linksBlade = dropdownSummary;
-    if (linksBlade) {
-      let linksHitArea = root.querySelector(
-        ":scope > .xbox-links-blade-hit-area"
-      );
-
-      if (!linksHitArea) {
-        linksHitArea = document.createElement("a");
-        linksHitArea.className = "xbox-links-blade-hit-area";
-        linksHitArea.setAttribute("aria-hidden", "true");
-        linksHitArea.tabIndex = -1;
-        root.appendChild(linksHitArea);
-      }
-
-      linksHitArea.href = linksBlade.matches("a")
-        ? linksBlade.getAttribute("href")
-        : "./links.html";
-    }
-
+    const name = brand.textContent.trim();
+    brand.setAttribute("aria-label", name);
+    // One wrapper keeps the space between the words in themes with a flex header.
+    const words = document.createElement("span");
+    words.append(...name.split(" ").flatMap((word, index) => {
+      const group = document.createElement("span");
+      group.append(...Array.from(word, letter => {
+        const span = document.createElement("span");
+        span.textContent = letter;
+        return span;
+      }));
+      return index ? [" ", group] : [group];
+    }));
+    brand.replaceChildren(words);
   }
 
   function prepareXboxPreview() {
@@ -154,15 +114,23 @@
       '<a class="xbox-preview-display">',
       '<span class="xbox-preview-art" data-art="context-engine" aria-hidden="true"></span>',
       '<strong class="xbox-preview-title"></strong>',
+      '<span class="xbox-preview-date"></span>',
       '<span class="xbox-preview-body"></span>',
       '</a>',
+      '<ul class="xbox-preview-details"></ul>',
       '<div class="xbox-preview-links"></div>'
     ].join("");
     list.parentElement.appendChild(aside);
 
     const art = aside.querySelector(".xbox-preview-art");
     const title = aside.querySelector(".xbox-preview-title");
+    const date = aside.querySelector(".xbox-preview-date");
+    const openLink = settings.querySelector(".xbox-open");
+    const viewToggle = settings.querySelector(".xbox-view-toggle");
+    const viewLabel = viewToggle.querySelector(".xbox-view-label");
+    root.dataset.xboxView = "gallery";
     const body = aside.querySelector(".xbox-preview-body");
+    const previewDetails = aside.querySelector(".xbox-preview-details");
     const previewLinks = aside.querySelector(".xbox-preview-links");
     const display = aside.querySelector(".xbox-preview-display");
     const sourceTweet = list.querySelector("[data-project-tweet]");
@@ -172,12 +140,6 @@
       aside.appendChild(previewTweet);
     }
     const localPreview = list.hasAttribute("data-local-preview");
-    const mobileProjectLink = document.createElement("a");
-    if (!localPreview) {
-      mobileProjectLink.className = "xbox-mobile-project-link";
-      mobileProjectLink.textContent = "View project →";
-      previewLinks.before(mobileProjectLink);
-    }
 
     function makeLink({ href, text }) {
       const link = document.createElement("a");
@@ -188,42 +150,56 @@
 
     let selected;
 
+    function updateSelection() {
+      items.forEach((row) => {
+        const button = row.querySelector(".xbox-project-select");
+        row.classList.toggle("is-xbox-selected", row === selected);
+        button.setAttribute("aria-pressed", String(row === selected));
+        // Arrow keys move within the desktop picker. Tab leaves it for the preview.
+        button.tabIndex = mobileViewport.matches || row === selected ? 0 : -1;
+      });
+    }
+
     function setFrom(item) {
       if (selected === item) return;
       selected = item;
       const project = projects.get(item);
-      items.forEach((row) => {
-        row.classList.toggle("is-xbox-selected", row === item);
-        row.querySelector(".xbox-project-select").setAttribute("aria-pressed", String(row === item));
-      });
+      updateSelection();
       art.dataset.art = item.dataset.xboxArt || "context-engine";
       title.textContent = project.title;
+      date.textContent = project.date;
       body.textContent = project.summary;
+      aside.scrollTop = 0;
       if (previewTweet) previewTweet.hidden = item.dataset.xboxArt !== "ai-consciousness";
       const primary = project.quick[0];
-      for (const link of [display, mobileProjectLink]) {
-        if (primary) {
-          link.href = primary.href;
-          link.setAttribute("aria-label", (link === display ? "Open " : "View project: ") + project.title);
-        } else {
-          link.removeAttribute("href");
-          link.removeAttribute("aria-label");
-        }
+      if (primary) {
+        openLink.href = display.href = primary.href;
+        display.setAttribute("aria-label", "Open " + project.title);
+      } else {
+        openLink.removeAttribute("href");
+        display.removeAttribute("href");
+        display.removeAttribute("aria-label");
       }
       previewLinks.replaceChildren();
+      // Mobile has no Open button. Include its destination once by name.
+      if (primary && !project.links.some(entry => entry.href === primary.href)) {
+        const link = makeLink(primary);
+        link.className = "xbox-mobile-project-link";
+        previewLinks.appendChild(link);
+      }
+      const details = item.querySelector(".project-details")?.cloneNode(true);
+      previewDetails.replaceChildren(...details?.children || []);
       for (const entry of project.links) {
         const link = makeLink(entry);
         link.className = "xbox-project-link";
         if (localPreview && ["security-research", "proof-of-human"].includes(item.dataset.xboxArt)) {
           link.classList.add("xbox-project-primary-link");
         }
-        previewLinks.appendChild(link);
-      }
-      const details = item.querySelector(".project-details");
-      if (details) {
-        const copy = details.cloneNode(true);
-        copy.className = "xbox-preview-details";
-        previewLinks.prepend(copy);
+        if (details && !project.quick.some(quick => quick.href === entry.href)) {
+          const row = document.createElement("li");
+          row.append(link);
+          previewDetails.append(row);
+        } else previewLinks.appendChild(link);
       }
     }
 
@@ -234,6 +210,33 @@
 
     const mobileViewport = window.matchMedia("(max-width: 840px)");
     const main = list.closest("main");
+    const pageButton = document.createElement("button");
+    pageButton.type = "button";
+    pageButton.className = "xbox-page";
+    list.after(pageButton);
+    function updatePageButton() {
+      const atEnd = list.scrollTop + list.clientHeight >= list.scrollHeight - 1;
+      pageButton.classList.toggle("at-end", atEnd);
+      pageButton.setAttribute("aria-label", atEnd ? "First projects" : "More projects");
+    }
+    pageButton.addEventListener("click", () => {
+      const bottom = list.getBoundingClientRect().bottom;
+      const next = items.find(item => item.getBoundingClientRect().bottom > bottom + 1);
+      const target = next || items[0];
+      target.scrollIntoView({ block: "start" });
+      target.querySelector(".xbox-project-select").focus({ preventScroll: true });
+    });
+    list.addEventListener("scroll", updatePageButton);
+    new ResizeObserver(updatePageButton).observe(list);
+
+    function switchView() {
+      const gallery = root.dataset.xboxView === "list";
+      root.dataset.xboxView = gallery ? "gallery" : "list";
+      viewLabel.textContent = gallery ? "List view" : "Gallery view";
+      selected.scrollIntoView({ block: "nearest" });
+      updatePageButton();
+    }
+    viewToggle.addEventListener("click", switchView);
     const back = document.createElement("button");
     back.type = "button";
     back.className = "xbox-project-back";
@@ -253,7 +256,10 @@
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") closeProject();
     });
-    mobileViewport.addEventListener("change", closeProject);
+    mobileViewport.addEventListener("change", () => {
+      closeProject();
+      updateSelection();
+    });
     root.addEventListener("xbox-close-project", closeProject);
     items.forEach((item, index) => {
       const project = projects.get(item);
@@ -267,6 +273,13 @@
       button.setAttribute("aria-controls", aside.id);
       const name = document.createElement("span");
       name.textContent = project.title;
+      if (project.cover) {
+        name.className = "xbox-full-title";
+        const short = document.createElement("span");
+        short.className = "xbox-cover-title";
+        short.textContent = project.cover;
+        button.append(short);
+      }
       const date = document.createElement("span");
       date.className = "xbox-project-date";
       date.textContent = project.date;
@@ -284,7 +297,11 @@
       item.append(quickLinks, expand);
       function openProject(event) {
         setFrom(item);
-        if (root.dataset.styleMode !== "xbox360" || !mobileViewport.matches) return;
+        if (root.dataset.styleMode !== "xbox360") return;
+        if (!mobileViewport.matches) {
+          button.focus({ preventScroll: true });
+          return;
+        }
         returnButton = event.currentTarget;
         listScrollTop = main.scrollTop;
         root.classList.add("xbox-project-open");
@@ -294,17 +311,82 @@
       button.addEventListener("click", openProject);
       expand.addEventListener("click", openProject);
       button.addEventListener("focus", () => setFrom(item));
-      item.addEventListener("mouseenter", () => {
-        if (root.dataset.styleMode === "xbox360" && !aside.contains(document.activeElement)) setFrom(item);
-      });
-      button.addEventListener("keydown", (event) => {
-        const step = event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0;
-        if (!step) return;
-        event.preventDefault();
-        items[(index + step + items.length) % items.length].querySelector(".xbox-project-select").focus();
+      // Relayout under a stationary pointer must not change the selection.
+      item.addEventListener("pointermove", event => {
+        if (root.dataset.styleMode === "xbox360" && event.pointerType === "mouse" &&
+            !main.contains(document.activeElement)) setFrom(item);
       });
     });
+    moveWithArrows(list, ".xbox-project-select");
     setFrom(items[0]);
+  }
+
+  // Arrow keys move focus through a list or grid, whatever its column count.
+  function moveWithArrows(container, selector) {
+    container.addEventListener("keydown", event => {
+      const items = [...container.querySelectorAll(selector)];
+      const index = items.indexOf(event.target);
+      if (index < 0 || root.dataset.styleMode !== "xbox360") return;
+      const top = item => Math.round(item.getBoundingClientRect().top);
+      const columns = items.filter(item => top(item) === top(items[0])).length;
+      const step = { ArrowDown: columns, ArrowUp: -columns, ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      items[index + step]?.focus();
+    });
+  }
+
+  // On Thoughts and Links, Open follows the last item that was focused or pressed,
+  // or the first one on screen when that is hidden or scrolled away.
+  function prepareXboxOpen(selector) {
+    const main = document.querySelector("main");
+    const open = settings.querySelector(".xbox-open");
+    let selected, chosen;
+    function onScreen(item) {
+      const area = (item.closest("[data-thought-panel]") || main).getBoundingClientRect();
+      const box = item.getBoundingClientRect();
+      return item.isConnected && box.height > 0 && box.bottom > area.top + 20 && box.top < area.bottom - 20;
+    }
+    function update() {
+      const item = chosen && onScreen(chosen) ? chosen : [...main.querySelectorAll(selector)].find(onScreen);
+      if (item === selected) return;
+      selected?.classList.remove("is-xbox-selected");
+      item?.classList.add("is-xbox-selected");
+      selected = item;
+      if (item) open.href = (item.querySelector(".tweet-external-link, h2 a") || item.querySelector("a")).href;
+      else open.removeAttribute("href");
+    }
+    for (const type of ["focusin", "pointerdown"]) {
+      main.addEventListener(type, event => {
+        chosen = event.target.closest(selector) || chosen;
+        update();
+      });
+    }
+    main.addEventListener("scroll", update, { capture: true, passive: true });
+    // Tweets arrive late, and the tabs swap whole panels.
+    new MutationObserver(update).observe(main, { childList: true, subtree: true, attributeFilter: ["hidden"] });
+    update();
+  }
+
+  // pictures.js keeps the current picture; this switches between its two views.
+  function prepareXboxPictures() {
+    const main = document.querySelector("main");
+    const grid = main.querySelector(".picture-grid-browser");
+    const current = () => main.querySelector(grid.open ? ".picture-button[aria-current]" : "[data-picture-open]");
+    let moveFocus = false;
+    settings.querySelector(".xbox-view-toggle").addEventListener("click", () => {
+      moveFocus = main.contains(document.activeElement);
+      grid.open = !grid.open;
+    });
+    grid.addEventListener("toggle", () => {
+      settings.querySelector(".xbox-view-label").textContent = grid.open ? "Filmstrip view" : "Grid view";
+      if (root.dataset.styleMode !== "xbox360") return;
+      current()?.scrollIntoView({ block: "nearest" });
+      if (moveFocus) current()?.focus({ preventScroll: true });
+      moveFocus = false;
+    });
+    settings.querySelector(".xbox-open").addEventListener("click", () => current()?.click());
+    moveWithArrows(grid, ".picture-button");
   }
 
   function prepareXboxWorkLinks() {
@@ -342,11 +424,14 @@
     });
   }
 
-  prepareXboxBladeNavigation();
   prepareXboxPreview();
   prepareXboxWorkLinks();
-
-  if (!root) return;
+  if (settings && xboxPage === "thoughts") prepareXboxOpen(".tweet-item, .featured-post");
+  if (settings && xboxPage === "links") {
+    prepareXboxOpen(".xbox-link-grid > li");
+    moveWithArrows(document.querySelector(".xbox-link-grid"), "a");
+  }
+  if (settings && xboxPage === "pictures") prepareXboxPictures();
 
   if (embedMode) {
     root.dataset.embedMode = embedMode;
@@ -358,7 +443,7 @@
     label.className = "xbox-theme-label";
     label.textContent = "Change Theme";
     const icon = document.createElement("span");
-    icon.className = "xbox-theme-y";
+    icon.className = "xbox-theme-y xbox-key";
     icon.textContent = "Y";
     icon.setAttribute("aria-hidden", "true");
     toggleButton.append(icon, label);
@@ -381,9 +466,15 @@
       ? "minimal"
       : (PUBLIC_STYLE_MODES.has(mode) ? mode : "minimal");
     root.dataset.styleMode = nextMode;
+    if (settings && !settings.isConnected && ["snes", "xbox360"].includes(nextMode)) {
+      document.querySelector("main").after(settings);
+    }
+    if (nextMode === "snes") prepareSnesHeader();
     if (nextMode !== "xbox360") root.dispatchEvent(new Event("xbox-close-project"));
-    toggleButton?.setAttribute("aria-label", nextMode === "xbox360" ? "Change Theme" : "Settings");
-    toggleButton?.setAttribute("title", nextMode === "xbox360" ? "Change Theme" : "Settings");
+    root.dispatchEvent(new Event("style-mode-change"));
+    const label = ["snes", "xbox360"].includes(nextMode) ? "Change Theme" : "Settings";
+    toggleButton?.setAttribute("aria-label", label);
+    toggleButton?.setAttribute("title", label);
 
     if (themeSelect) {
       themeSelect.value = nextMode;
@@ -419,18 +510,19 @@
     }
   }
 
-  let savedMode = "";
-  try {
-    savedMode = window.localStorage.getItem(STYLE_MODE_STORAGE_KEY) || "";
-  } catch {
-    savedMode = "";
-  }
-
-  if (embedMode) {
-    setThemeMode("minimal", false);
-  } else {
+  function applySavedTheme() {
+    let savedMode = "";
+    try {
+      savedMode = window.localStorage.getItem(STYLE_MODE_STORAGE_KEY) || "";
+    } catch {
+      savedMode = "";
+    }
     setThemeMode(savedMode || root.dataset.styleMode || "minimal", false);
   }
+  applySavedTheme();
+  // Back can bring back this page, or only its form, as it was before a theme
+  // change on another page.
+  window.addEventListener("pageshow", applySavedTheme);
   setDemoFeatures(!embedMode && root.dataset.demoFeatures === "on");
 
   if (toggleButton) {
@@ -442,6 +534,8 @@
   if (themeSelect) {
     themeSelect.addEventListener("change", () => {
       setThemeMode(themeSelect.value);
+      setPanelOpen(false);
+      toggleButton?.focus({ preventScroll: true });
     });
   }
 
@@ -451,10 +545,25 @@
     });
   }
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && panel && !panel.hidden) {
+      const focused = panel.contains(document.activeElement);
       setPanelOpen(false);
+      if (focused) toggleButton.focus({ preventScroll: true });
+      return;
     }
+    // The Xbox A, X and Y keys press the on-screen button with that letter.
+    if (root.dataset.styleMode !== "xbox360" || !/^[axy]$/i.test(event.key) || !panel?.hidden ||
+        event.defaultPrevented || event.repeat || event.isComposing ||
+        event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
+        event.target.isContentEditable || event.target.closest?.("input, textarea, select") ||
+        root.classList.contains("xbox-project-open") || document.querySelector("dialog[open]")) return;
+    const key = Array.from(settings.querySelectorAll(".xbox-key"))
+      .find(node => node.textContent === event.key.toUpperCase());
+    if (!key) return;
+    event.preventDefault();
+    key.closest("a, button").click();
+    if (!panel.hidden) themeSelect.focus();
   });
 
   document.addEventListener("click", (event) => {

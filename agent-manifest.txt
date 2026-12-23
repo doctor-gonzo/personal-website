@@ -42,7 +42,7 @@ URL: https://charliethompson.lol/thoughts.html
 Markdown: https://charliethompson.lol/thoughts.html.md
 
 [Capability: read-links]
-Description: Read public links for Charlie Thompson, including GitHub, LinkedIn, Twitter, and email.
+Description: Read public links for Charlie Thompson, including Context Engine, LinkedIn, Twitter, and email.
 Interface: web
 URL: https://charliethompson.lol/links.html
 Markdown: https://charliethompson.lol/links.html.md

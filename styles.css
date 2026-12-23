@@ -2682,6 +2682,7 @@ body[data-style-mode="windows95desktop"] .tweet-dialog::backdrop {
 }
 
 .sr-only {
+  clip-path: inset(50%);
   height: 1px;
   margin: -1px;
   overflow: hidden;
@@ -2769,15 +2770,14 @@ body[data-style-mode="windows95desktop"] .tweet-dialog::backdrop {
   }
 }
 
-/* Xbox 360 Blades: one scoped launch-era dashboard skin.
-   Blade identity and stacking selectors below assume that navigation order is
-   Home, Thoughts, Pictures, Links after site-settings.js injects Home. Update
-   the nth-child/:has() rules together if that public order changes. */
+/* Xbox 360 Blades: colors, surfaces and shared content. The shell is in
+   xbox360-layout.css, Home in xbox360-projects.css and the other blades in
+   xbox360-pages.css. site-settings.js sets data-xbox-page to the current blade. */
 /* Self-hosted Convection-like face (Barlow Semi Condensed, OFL) — used only
    by xbox360-scoped rules, so other modes never request it. */
 @font-face {
   font-family: "Barlow Semi Condensed";
-  src: url("./assets/fonts/barlow-semi-condensed-500.woff2?_site_release=20261212-gallery-70d6872") format("woff2");
+  src: url("./assets/fonts/barlow-semi-condensed-500.woff2?_site_release=20261223T165140Z") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -2785,26 +2785,23 @@ body[data-style-mode="windows95desktop"] .tweet-dialog::backdrop {
 
 @font-face {
   font-family: "Barlow Semi Condensed";
-  src: url("./assets/fonts/barlow-semi-condensed-600.woff2?_site_release=20261212-gallery-70d6872") format("woff2");
+  src: url("./assets/fonts/barlow-semi-condensed-600.woff2?_site_release=20261223T165140Z") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 
-/* Blade tab labels only: Saira's squared shoulders sit closer to Convection
+/* Phone blade labels only: Saira's squared shoulders sit closer to Convection
    than Barlow's rounder caps (OFL, latin subset, self-hosted). */
 @font-face {
   font-family: "Saira SemiCondensed";
-  src: url("./assets/fonts/saira-semi-condensed-600.woff2?_site_release=20261212-gallery-70d6872") format("woff2");
+  src: url("./assets/fonts/saira-semi-condensed-600.woff2?_site_release=20261223T165140Z") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 
 .site-nav > .xbox-home-blade,
-.xbox-blade-label-overlay,
-.xbox-links-blade-hit-area,
-.xbox-pictures-blade-hit-area,
 .xbox-preview {
   display: none;
 }
@@ -2814,83 +2811,14 @@ body[data-style-mode="xbox360"] {
   --xbox-mid: #3f8c16;
   --xbox-deep: #12350a;
   --xbox-edge: #0c2606;
-  --xbox-accent: #62b42e;
-  --xbox-accent-dark: #245f0e;
+  --xbox-accent: #54c721;
+  --xbox-accent-dark: #235f0b;
   --xbox-glass: rgba(126, 199, 48, 0.52);
-  --xbox-glass-strong: rgba(20, 84, 7, 0.8);
-  --xbox-ink: #16330a;
-  --xbox-left-offset: 65px;
-  --xbox-right-offset: 97px;
-  --xbox-blade-width: 132px;
-  /* Slightly overlap adjacent curved masks so antialiasing cannot expose the
-     page background between the four public blades. */
-  --xbox-blade-step: 56px;
-  --xbox-left-stack-inset: 11px;
-  /* The outermost right blade overhangs the screen edge only slightly, so
-     its label (56px sliver, name ~41px in from the blade's outer rim) stays
-     readable like the mock's LINKS tab. */
-  --xbox-right-stack-inset: -12px;
-  /* Keep the vertical names tied to the molded cap, rather than letting
-     them drift down with the full viewport height. The active/parked stack
-     needs only a slight lift; upcoming names need a stronger lift because
-     their shallow silver cap ends much earlier than the active color panel. */
-  --xbox-label-anchor: clamp(140px, 21.6vh, 263px);
-  /* Upcoming labels in the reference share an almost level optical center.
-     Give that stack its own lower anchor and a restrained cascade instead
-     of reusing the parked label anchor with 38px jumps. */
-  --xbox-upcoming-label-anchor: clamp(168px, 23.5vh, 270px);
-  --xbox-upcoming-label-cascade: clamp(12px, 1.7vh, 20px);
-  /* The right-bowing left stack has more visible cap face on its inner
-     shoulder. Centre the word on that face instead of the outer metal rim. */
-  --xbox-parked-label-inset: 49px;
-  /* The overlay positions below are anchored to each blade's own left edge.
-     At the label height, the left-bowing mask does not expose the first 24px
-     of that box, so move the 32px word column fully onto the silver face. */
-  --xbox-upcoming-label-inset: 36px;
-  --xbox-label-inset: 50px;
-  --xbox-home-left-inset: clamp(44px, 3vw, 60px);
-  --xbox-home-right-inset: clamp(84px, 4.5vw, 104px);
+  --xbox-ink: #0f1b09;
   --xbox-brand-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.1) 14%, transparent 34%);
   --xbox-brand-surface: linear-gradient(180deg, color-mix(in srgb, var(--xbox-accent) 68%, #dfffc1) 0%, color-mix(in srgb, var(--xbox-accent) 88%, #9fdb61) 48%, color-mix(in srgb, var(--xbox-accent) 72%, var(--xbox-accent-dark)) 100%);
-  --xbox-pane-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 0 L0 100 H99.35 C99.66 84 99.9 66 99.92 50 C99.9 34 99.66 16 99.35 0 Z'/%3E%3C/svg%3E");
   --xbox-brand-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M28 4 C245 0 755 0 972 4 Q994 6 996 28 L992 68 Q988 92 960 96 C700 92 300 92 40 96 Q12 94 8 68 L4 30 Q5 8 28 4 Z'/%3E%3C/svg%3E");
   --xbox-mobile-blade-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M3 9 C25 2 75 2 97 9 Q99 11 99 18 V82 Q99 96 94 97 C68 99 32 99 6 97 Q1 96 1 82 V18 Q1 11 3 9 Z'/%3E%3C/svg%3E");
-  /* Calm satin silver from the reference: one dark separation seam rolls
-     into one polished shoulder, then opens into a broad neutral face. Avoid
-     repeated alternating bands so the parked blades read as molded plastic
-     rather than fluted chrome. */
-  --xbox-sheet-sheen-right: linear-gradient(90deg, rgba(18, 18, 18, 0.78) 0%, rgba(255, 255, 255, 0.86) 3%, rgba(255, 255, 255, 0.3) 8%, rgba(255, 255, 255, 0.06) 20%, rgba(255, 255, 255, 0.03) 78%, rgba(255, 255, 255, 0.18) 100%);
-  --xbox-sheet-sheen-left: linear-gradient(270deg, rgba(18, 18, 18, 0.78) 0%, rgba(255, 255, 255, 0.86) 3%, rgba(255, 255, 255, 0.3) 8%, rgba(255, 255, 255, 0.06) 20%, rgba(255, 255, 255, 0.03) 78%, rgba(255, 255, 255, 0.18) 100%);
-  --xbox-sheet-lift: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.11) 52%, rgba(255, 255, 255, 0.17) 100%);
-  --xbox-sheet-depth: radial-gradient(ellipse 148% 14% at 28% 0%, rgba(255, 255, 255, 0.44), transparent 70%), radial-gradient(ellipse 92% 80% at 42% 48%, rgba(255, 255, 255, 0.04), rgba(55, 55, 55, 0.2) 66%, rgba(24, 24, 24, 0.52) 100%), linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 9%, transparent 23%, rgba(37, 37, 37, 0.17) 52%, transparent 72%, rgba(255, 255, 255, 0.1) 87%, rgba(33, 33, 33, 0.2) 100%);
-  --xbox-blade-cast: -14px 0 24px rgba(0, 12, 0, 0.46);
-  --xbox-blade-rim: -2px 0 1px rgba(255, 255, 255, 0.96);
-  --xbox-blade-rim2: -5px 0 5px rgba(40, 50, 37, 0.46);
-  --xbox-blade-rim-right: 2px 0 1px rgba(255, 255, 255, 0.78);
-  --xbox-blade-seam: 5px 0 6px rgba(16, 24, 15, 0.5);
-  /* Upcoming/right-stack caps are the exact horizontal mirror of the parked
-     silhouette. Keep the inset panel separated from the metal shell on every
-     side, then taper it into a narrow return that still runs the full blade
-     length. Labels remain upright and inactive paint stays grey. */
-  --xbox-cap-right-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M97 22.4 C93.53 20.12 85.02 20.07 50.7 18.05 C32.45 16.98 27.05 16.95 4 16.75 V103 H14 C20 89 25 81 34 74 C49 64.5 72 63 97 64.1 Z'/%3E%3C/svg%3E");
-  --xbox-cap-right-2: var(--xbox-cap-right-1);
-  --xbox-cap-right-3: var(--xbox-cap-right-1);
-  /* Parked/active blades use the same continuous inset panel. The 3-4%
-     perimeter reveal exposes the silver shell instead of fusing the color to
-     its seam; the broad face then narrows to a 10% molded return at the far
-     end rather than stopping partway down the blade. */
-  --xbox-cap-parked-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M3 22.4 C6.47 20.12 14.98 20.07 49.3 18.05 C67.55 16.98 72.95 16.95 96 16.75 V103 H86 C80 89 75 81 66 74 C51 64.5 28 63 3 64.1 Z'/%3E%3C/svg%3E");
-  --xbox-cap-parked-thoughts: var(--xbox-cap-parked-home);
-  --xbox-cap-parked-pictures: var(--xbox-cap-parked-home);
-  --xbox-cap-parked-links: var(--xbox-cap-parked-home);
-  --xbox-cap-mask-current: var(--xbox-cap-right-1);
-  /* The two stacks face the active pane. Parked/left blades keep the approved
-     rightward bow; upcoming/right blades mirror only the molded shell, not
-     their text or cap content. This matches the opposing contours in the
-     original dashboard while avoiding rotateY/scaleX text inversions. */
-  --xbox-blade-mask-right-bow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M4 0 Q59 50 4 100 L56 100 Q111 50 56 0 Z'/%3E%3C/svg%3E");
-  --xbox-blade-mask-left-bow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M96 0 Q41 50 96 100 L44 100 Q-11 50 44 0 Z'/%3E%3C/svg%3E");
-  --xbox-blade-mask: var(--xbox-blade-mask-right-bow);
   background:
     radial-gradient(ellipse 72% 68% at 45% 26%, var(--xbox-core) 0%, color-mix(in srgb, var(--xbox-core) 55%, var(--xbox-mid)) 30%, var(--xbox-mid) 56%, transparent 78%),
     radial-gradient(ellipse 120% 100% at 48% 47%, color-mix(in srgb, var(--xbox-mid) 76%, var(--xbox-deep)) 0%, var(--xbox-deep) 76%, var(--xbox-edge) 100%);
@@ -2905,7 +2833,7 @@ body[data-style-mode="xbox360"] {
   padding: 0;
 }
 
-body[data-style-mode="xbox360"]:has(.site-nav > a:nth-child(2)[aria-current="page"]) {
+body[data-style-mode="xbox360"][data-xbox-page="thoughts"] {
   --xbox-core: #90e5ff;
   --xbox-mid: #257fb0;
   --xbox-deep: #0b3552;
@@ -2913,13 +2841,10 @@ body[data-style-mode="xbox360"]:has(.site-nav > a:nth-child(2)[aria-current="pag
   --xbox-accent: #2f9bd0;
   --xbox-accent-dark: #12506f;
   --xbox-glass: rgba(70, 168, 214, 0.5);
-  --xbox-glass-strong: rgba(8, 62, 96, 0.82);
   --xbox-ink: #062334;
-  --xbox-left-offset: 121px;
-  --xbox-right-offset: 41px;
 }
 
-body[data-style-mode="xbox360"]:has(.site-nav > a:nth-child(3)[aria-current="page"]) {
+body[data-style-mode="xbox360"][data-xbox-page="pictures"] {
   --xbox-core: #d5a2ff;
   --xbox-mid: #7e45aa;
   --xbox-deep: #351a50;
@@ -2927,13 +2852,10 @@ body[data-style-mode="xbox360"]:has(.site-nav > a:nth-child(3)[aria-current="pag
   --xbox-accent: #945fc1;
   --xbox-accent-dark: #4a236d;
   --xbox-glass: rgba(168, 108, 214, 0.5);
-  --xbox-glass-strong: rgba(58, 26, 92, 0.83);
   --xbox-ink: #200e38;
-  --xbox-left-offset: 177px;
-  --xbox-right-offset: 0px;
 }
 
-body[data-style-mode="xbox360"]:has(.nav-dropdown > summary[aria-current="page"]) {
+body[data-style-mode="xbox360"][data-xbox-page="links"] {
   --xbox-core: #c6d8de;
   --xbox-mid: #607d89;
   --xbox-deep: #26383f;
@@ -2941,10 +2863,7 @@ body[data-style-mode="xbox360"]:has(.nav-dropdown > summary[aria-current="page"]
   --xbox-accent: #6c8f9e;
   --xbox-accent-dark: #334d58;
   --xbox-glass: rgba(136, 172, 186, 0.52);
-  --xbox-glass-strong: rgba(40, 64, 74, 0.84);
   --xbox-ink: #101f27;
-  --xbox-left-offset: 233px;
-  --xbox-right-offset: 0px;
 }
 
 body[data-style-mode="xbox360"]::before {
@@ -3016,72 +2935,17 @@ body[data-style-mode="xbox360"] .brand:visited {
   z-index: 30;
 }
 
-body[data-style-mode="xbox360"] .brand:not(.brand-link),
-body[data-style-mode="xbox360"] .brand:not(.brand-link):visited {
-  display: none;
-}
-
 body[data-style-mode="xbox360"] .site-nav > a,
 body[data-style-mode="xbox360"] .nav-dropdown > summary {
   text-decoration: none;
 }
 
-/* Blade spines are molded silver with engraved charcoal names, per the
-   reference mock. Every blade wears ONE identically shaped cap (`::before`,
-   cut by --xbox-cap-mask-current). Inactive caps use neutral satin paint;
-   only the current page swaps in its identity color. The reference keeps the
-   surrounding molded shell neutral even when a cap is colored, so no
-   identity tint is mixed into the silver substrate. */
-body[data-style-mode="xbox360"] {
-  --xbox-blade-tint: 0%;
-  --xbox-cap-core: 78%;
-  --xbox-cap-mid: 52%;
-  /* Keep the recessed hem achromatic on inactive blades. The previous
-     green-black bases left a faint olive line under otherwise neutral caps. */
-  --xbox-cap-roll-base-1: #2e2e2e;
-  --xbox-cap-roll-base-2: #1e1e1e;
-  --xbox-cap-roll-base-3: #111111;
-  /* Inactive blades retain the same molded cap silhouette, but the cap is
-     the reference's recessed mid-grey rather than the much brighter sheet
-     beneath it. The active selector below swaps this paint and its mix
-     strengths to the blade identity color, matching the reference stack. */
-  --xbox-cap-paint: rgb(143, 143, 143);
-  --xbox-sheet-tint: rgba(255, 255, 255, 0);
-}
-
-body[data-style-mode="xbox360"] .site-nav > a:nth-child(1) {
-  --xbox-patch: rgb(110, 196, 50);
-  --xbox-cap-parked: var(--xbox-cap-parked-home);
-}
-
-body[data-style-mode="xbox360"] .site-nav > a:nth-child(2) {
-  --xbox-patch: rgb(64, 164, 216);
-  --xbox-cap-parked: var(--xbox-cap-parked-thoughts);
-}
-
-body[data-style-mode="xbox360"] .site-nav > a:nth-child(3) {
-  --xbox-patch: rgb(172, 118, 214);
-  --xbox-cap-parked: var(--xbox-cap-parked-pictures);
-}
-
-body[data-style-mode="xbox360"] .site-nav > .nav-dropdown > summary {
-  --xbox-patch: rgb(120, 156, 172);
-  --xbox-cap-parked: var(--xbox-cap-parked-links);
-}
-
-body[data-style-mode="xbox360"] .nav-dropdown ul {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(207, 216, 202, 0.98));
-  border: 1px solid rgba(255, 255, 255, 0.86);
-  border-radius: 10px;
-  box-shadow: 0 14px 30px rgba(0, 16, 0, 0.44), inset 0 1px 0 #fff;
-  color: #2e352c;
-  padding: 10px 13px;
-}
-
-body[data-style-mode="xbox360"] .nav-dropdown ul a,
-body[data-style-mode="xbox360"] .nav-dropdown ul a:visited {
-  color: #1f4d10;
+/* The tint of each blade in the phone dock. */
+body[data-style-mode="xbox360"] .site-nav {
+  & > a:nth-child(1) { --xbox-patch: rgb(110, 196, 50); }
+  & > a:nth-child(2) { --xbox-patch: rgb(64, 164, 216); }
+  & > a:nth-child(3) { --xbox-patch: rgb(172, 118, 214); }
+  & > .nav-dropdown > summary { --xbox-patch: rgb(120, 156, 172); }
 }
 
 body[data-style-mode="xbox360"] main {
@@ -3164,12 +3028,6 @@ body[data-style-mode="xbox360"] h1 {
   font-size: 1.45rem;
 }
 
-body[data-style-mode="xbox360"] .pictures-page-heading h1 {
-  border-bottom: 0;
-  box-shadow: none;
-  padding-bottom: 0;
-}
-
 body[data-style-mode="xbox360"] h3 {
   border-bottom: 1px solid color-mix(in srgb, var(--xbox-ink) 28%, transparent);
   color: var(--xbox-ink);
@@ -3215,191 +3073,8 @@ body[data-style-mode="xbox360"] main > section > ul > li:last-child {
   margin-bottom: 0;
 }
 
-/* Links becomes a compact Xbox launch panel: four large, fully clickable
-   tiles with icon wells and the same green focus glow as Home's work rows.
-   The class is inert in every other style mode, where the list keeps the
-   original minimal markup and rendering. */
-body[data-style-mode="xbox360"] main > ul.xbox-link-grid {
-  display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  list-style: none;
-  margin: 18px 0 0;
-  padding: 0;
-}
-
-body[data-style-mode="xbox360"] main > ul.xbox-link-grid > li {
-  --xbox-brand-glyph: none;
-  --xbox-link-glyph: none;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.08)),
-    color-mix(in srgb, var(--xbox-core) 20%, var(--xbox-glass));
-  border: 2px solid rgba(255, 255, 255, 0.62);
-  border-radius: 14px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    inset 0 -18px 28px rgba(0, 28, 0, 0.12),
-    0 0 0 1px color-mix(in srgb, var(--xbox-ink) 24%, transparent),
-    0 9px 18px rgba(0, 18, 0, 0.2);
-  min-width: 0;
-  overflow: hidden;
-  position: relative;
-}
-
-body[data-style-mode="xbox360"] main > ul.xbox-link-grid > li::before {
-  background:
-    var(--xbox-link-glyph) center / 58% 58% no-repeat,
-    radial-gradient(circle at 48% 42%, rgba(147, 255, 57, 0.28), transparent 48%),
-    linear-gradient(145deg, #16330e, #020700 72%);
-  border: 1px solid rgba(199, 255, 125, 0.56);
-  border-radius: 10px;
-  box-shadow:
-    inset 0 0 18px rgba(85, 210, 22, 0.18),
-    0 4px 9px rgba(0, 20, 0, 0.32);
-  content: "";
-  height: 70px;
-  left: 14px;
-  pointer-events: none;
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 70px;
-}
-
-body[data-style-mode="xbox360"] main > ul.xbox-link-grid > li::after {
-  background: #c8ff78;
-  content: "";
-  display: none;
-  filter: drop-shadow(0 0 5px rgba(157, 255, 73, 0.52));
-  height: 40px;
-  left: 29px;
-  pointer-events: none;
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 40px;
-  z-index: 1;
-  -webkit-mask: var(--xbox-brand-glyph) center / contain no-repeat;
-  mask: var(--xbox-brand-glyph) center / contain no-repeat;
-}
-
-body[data-style-mode="xbox360"] main > ul.xbox-link-grid > li[data-xbox-link-icon="github"] {
-  --xbox-brand-glyph: url("./assets/icons/github.svg?_site_release=20261212-gallery-70d6872");
-}
-
-body[data-style-mode="xbox360"] main > ul.xbox-link-grid > li[data-xbox-link-icon="linkedin"] {
-  --xbox-brand-glyph: url("./assets/icons/linkedin-in.svg?_site_release=20261212-gallery-70d6872");
-}
-
-body[data-style-mode="xbox360"] main > ul.xbox-link-grid > li[data-xbox-link-icon="github"]::after,
-body[data-style-mode="xbox360"] main > ul.xbox-link-grid > li[data-xbox-link-icon="linkedin"]::after {
-  display: block;
-}
-
-body[data-style-mode="xbox360"] main > ul.xbox-link-grid > li[data-xbox-link-icon="twitter"] {
-  --xbox-link-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23c8ff78' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.9'%3E%3Cpath d='m5 4 14 16M19 4 5 20'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-body[data-style-mode="xbox360"] main > ul.xbox-link-grid > li[data-xbox-link-icon="email"] {
-  --xbox-link-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23c8ff78' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'%3E%3Crect x='3' y='5.5' width='18' height='13' rx='1.8'/%3E%3Cpath d='m4 7 8 6 8-6M4.5 17l5-5M19.5 17l-5-5'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-body[data-style-mode="xbox360"] main > ul.xbox-link-grid > li > a,
-body[data-style-mode="xbox360"] main > ul.xbox-link-grid > li > a:visited {
-  align-items: center;
-  box-sizing: border-box;
-  color: var(--xbox-ink);
-  display: flex;
-  font-family: "Barlow Semi Condensed", "Avenir Next Condensed", "Trebuchet MS", Arial, sans-serif;
-  font-size: clamp(1.25rem, 1.08rem + 0.48vw, 1.62rem);
-  font-weight: 600;
-  min-height: 102px;
-  padding: 18px 50px 18px 102px;
-  position: relative;
-  text-decoration: none;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
-}
-
-body[data-style-mode="xbox360"] main > ul.xbox-link-grid > li > a::after {
-  border-right: 4px solid currentColor;
-  border-top: 4px solid currentColor;
-  content: "";
-  height: 13px;
-  opacity: 0.62;
-  position: absolute;
-  right: 22px;
-  top: 50%;
-  transform: translateY(-50%) rotate(45deg);
-  width: 13px;
-}
-
-body[data-style-mode="xbox360"] main > ul.xbox-link-grid > li:hover,
-body[data-style-mode="xbox360"] main > ul.xbox-link-grid > li:focus-within {
-  background:
-    linear-gradient(180deg, rgba(247, 255, 198, 0.96), rgba(154, 222, 56, 0.92)),
-    var(--xbox-glass);
-  border-color: rgba(255, 255, 255, 0.95);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 0 0 1px rgba(174, 255, 74, 0.72),
-    0 0 18px rgba(190, 255, 66, 0.52);
-}
-
-body[data-style-mode="xbox360"] main > ul.xbox-link-grid > li > a:focus-visible {
-  outline: 3px solid rgba(236, 255, 203, 0.96);
-  outline-offset: -5px;
-}
-
 body[data-style-mode="xbox360"] .xbox-single-link-item {
   cursor: pointer;
-}
-
-body[data-style-mode="xbox360"] main > section#work > ul > li[data-xbox-art="context-engine"],
-body[data-style-mode="xbox360"] .xbox-preview-art[data-art="context-engine"] {
-  --xbox-art-image: url("./assets/xbox360/context-engine-midjourney.jpg?_site_release=20261212-gallery-70d6872");
-  --xbox-art-position: 50% 50%;
-}
-
-body[data-style-mode="xbox360"] main > section#work > ul > li[data-xbox-art="security-research"],
-body[data-style-mode="xbox360"] .xbox-preview-art[data-art="security-research"] {
-  --xbox-art-image: url("./assets/xbox360/security-research.png?_site_release=20261212-gallery-70d6872");
-  --xbox-art-position: center;
-}
-
-body[data-style-mode="xbox360"] main > section#work > ul > li[data-xbox-art="quantum-computing"],
-body[data-style-mode="xbox360"] .xbox-preview-art[data-art="quantum-computing"] {
-  --xbox-art-image: url("./assets/xbox360/quantum-computing-midjourney.jpg?_site_release=20261212-gallery-70d6872");
-  --xbox-art-position: 50% 48%;
-}
-
-body[data-style-mode="xbox360"] main > section#work > ul > li[data-xbox-art="ai-consciousness"],
-body[data-style-mode="xbox360"] .xbox-preview-art[data-art="ai-consciousness"] {
-  --xbox-art-image: url("./assets/xbox360/ai-consciousness-midjourney.jpg?_site_release=20261212-gallery-70d6872");
-  --xbox-art-position: 50% 50%;
-}
-
-body[data-style-mode="xbox360"] main > section#work > ul > li[data-xbox-art="zuzalu-social-infrastructure"],
-body[data-style-mode="xbox360"] .xbox-preview-art[data-art="zuzalu-social-infrastructure"] {
-  --xbox-art-image: url("./assets/xbox360/zuzalu-social-infrastructure-midjourney.png?_site_release=20261212-gallery-70d6872");
-  --xbox-art-position: 50% 53%;
-}
-
-body[data-style-mode="xbox360"] main > section#work > ul > li[data-xbox-art="academic-research"],
-body[data-style-mode="xbox360"] .xbox-preview-art[data-art="academic-research"] {
-  --xbox-art-image: url("./assets/xbox360/academic-research-midjourney.jpg?_site_release=20261212-gallery-70d6872");
-  --xbox-art-position: 50% 48%;
-}
-
-body[data-style-mode="xbox360"] main > section#work > ul > li[data-xbox-art="public-goods"],
-body[data-style-mode="xbox360"] .xbox-preview-art[data-art="public-goods"] {
-  --xbox-art-image: url("./assets/xbox360/public-goods-midjourney.jpg?_site_release=20261212-gallery-70d6872");
-  --xbox-art-position: 50% 50%;
-}
-
-body[data-style-mode="xbox360"] main > section#work > ul > li[data-xbox-art="proof-of-human"],
-body[data-style-mode="xbox360"] .xbox-preview-art[data-art="proof-of-human"] {
-  --xbox-art-image: url("./assets/xbox360/proof-of-human-midjourney.jpg?_site_release=20261212-gallery-70d6872");
-  --xbox-art-position: 50% 50%;
 }
 
 body[data-style-mode="xbox360"] main > section > ul > li::before {
@@ -3446,46 +3121,6 @@ body[data-style-mode="xbox360"] main > section > ul > li:focus-within a,
 body[data-style-mode="xbox360"] main > section > ul > li:hover strong,
 body[data-style-mode="xbox360"] main > section > ul > li:focus-within strong {
   color: #102704;
-}
-
-/* Home rows are the Xbox selection list. Give every row an unmistakable
-   molded highlight on pointer hover and the equivalent keyboard-focus state. */
-body[data-style-mode="xbox360"] main > section#work > ul > li {
-  transition:
-    background-color 120ms ease,
-    border-color 120ms ease,
-    box-shadow 120ms ease,
-    color 120ms ease;
-}
-
-body[data-style-mode="xbox360"] main > section#work > ul > li:hover,
-body[data-style-mode="xbox360"] main > section#work > ul > li:focus-within {
-  background:
-    linear-gradient(180deg, rgba(250, 255, 203, 0.98) 0%, rgba(215, 250, 104, 0.97) 46%, rgba(144, 211, 42, 0.95) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.96);
-  border-radius: 10px;
-  box-shadow:
-    inset 0 1px 0 #fff,
-    inset 0 -8px 16px rgba(62, 127, 12, 0.18),
-    0 0 0 1px rgba(190, 255, 72, 0.78),
-    0 0 20px rgba(210, 255, 76, 0.72);
-  color: #102704;
-  z-index: 1;
-}
-
-body[data-style-mode="xbox360"] main > section#work > ul > li:hover::before,
-body[data-style-mode="xbox360"] main > section#work > ul > li:focus-within::before {
-  border-color: rgba(224, 255, 151, 0.95);
-  box-shadow:
-    inset 0 0 16px rgba(0, 0, 0, 0.42),
-    0 0 0 1px rgba(255, 255, 255, 0.72),
-    0 4px 12px rgba(22, 76, 3, 0.5);
-}
-
-body[data-style-mode="xbox360"] main > section#work > ul > li:hover::after,
-body[data-style-mode="xbox360"] main > section#work > ul > li:focus-within::after {
-  color: #315f0d;
-  transform: translate(3px, -50%);
 }
 
 body[data-style-mode="xbox360"] main > section > ul ul {
@@ -3627,10 +3262,6 @@ body[data-style-mode="xbox360"] .site-settings {
   z-index: 70;
 }
 
-body[data-style-mode="xbox360"]:not(:has(main.home-note-window)) .site-settings {
-  display: none;
-}
-
 body[data-style-mode="xbox360"] .settings-toggle-button {
   align-items: center;
   appearance: none;
@@ -3719,682 +3350,13 @@ body[data-style-mode="xbox360"] [tabindex]:focus-visible {
   }
 }
 
-@keyframes xbox360-blade-swoosh {
-  from {
-    opacity: 0.68;
-    transform: perspective(1800px) translate3d(var(--xbox-swoosh-start), 0, 0);
-  }
-
-  to {
-    opacity: 1;
-    transform: perspective(1800px) translate3d(0, 0, 0);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   body[data-style-mode="xbox360"] main {
     animation: xbox360-panel-in 0.28s ease-out;
   }
 }
 
-@media (min-width: 841px) and (prefers-reduced-motion: no-preference) {
-  body[data-style-mode="xbox360"] .site-nav > a,
-  body[data-style-mode="xbox360"] .site-nav > .nav-dropdown > summary {
-    animation: xbox360-blade-swoosh 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: var(--xbox-swoosh-delay);
-  }
-}
-
 @media (min-width: 841px) {
-  body[data-style-mode="xbox360"] {
-    /* The mock's name plate is one softly convex green shell, not a bright
-       top half over a nearly black lower half. A restrained crown reflection
-       and broad central trough preserve depth without introducing a hard
-       horizontal split. These variables override only desktop; the approved
-       mobile plate keeps the original surface above. */
-    --xbox-brand-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.07) 24%, transparent 54%, rgba(0, 30, 0, 0.035) 76%, rgba(0, 24, 0, 0.06) 100%);
-    --xbox-brand-surface: linear-gradient(180deg, #70a448 0%, #61a039 28%, #59a12b 48%, #5eb322 70%, #70ce2b 100%);
-    --xbox-blade-mask-current: var(--xbox-blade-mask-right-bow);
-    /* A very broad convex-lighting field gives the silver shell—and the
-       translucent cap painted over it—the rounded shoulder visible in the
-       dashboard reference. Keep this low-frequency so it reads as molded
-       depth rather than a stripe, seam, or surface texture. */
-    --xbox-sheet-volume: radial-gradient(ellipse 96% 86% at 46% 45%, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.045) 46%, rgba(38, 38, 38, 0.11) 78%, rgba(14, 14, 14, 0.19) 100%);
-    --xbox-sheet-sheen-current: var(--xbox-sheet-sheen-right);
-    /* One seam and one restrained shoulder are enough to describe each bow.
-       Keeping only that pair removes the fluted, multi-rail look from the
-       inactive silver sheets without changing their approved silhouettes. */
-    --xbox-blade-rails-right-bow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M6 0 Q61 50 6 100' fill='none' stroke='rgba(24,31,23,0.58)' stroke-width='1.05'/%3E%3Cpath d='M8 0 Q63 50 8 100' fill='none' stroke='rgba(255,255,255,0.7)' stroke-width='.65'/%3E%3C/svg%3E");
-    --xbox-blade-rails-left-bow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M94 0 Q39 50 94 100' fill='none' stroke='rgba(24,31,23,0.58)' stroke-width='1.05'/%3E%3Cpath d='M92 0 Q37 50 92 100' fill='none' stroke='rgba(255,255,255,0.7)' stroke-width='.65'/%3E%3C/svg%3E");
-    --xbox-blade-rails-current: var(--xbox-blade-rails-right-bow);
-    --xbox-blade-cast-current: var(--xbox-blade-cast);
-    --xbox-blade-rim-current: var(--xbox-blade-rim);
-    --xbox-blade-rim2-current: var(--xbox-blade-rim2);
-    --xbox-blade-rim-outer-current: var(--xbox-blade-rim-right);
-    --xbox-blade-seam-current: var(--xbox-blade-seam);
-    height: 100vh;
-    overflow: hidden;
-  }
-
-  /* The stacks continue past the outermost nav blades: layered decorative
-     sheet edges fill the far screen edges, tucked under the real blades.
-     The broad silver layers continue beneath the active pane's terminal curve
-     so its inset top and bottom never expose the colored page base. */
-  body[data-style-mode="xbox360"]::before {
-    background:
-      radial-gradient(ellipse 72% 24% at 52% 24%, rgba(255, 255, 255, 0.2), transparent 72%),
-      radial-gradient(ellipse 120% 100% at 50% 50%, transparent 54%, rgba(4, 18, 1, 0.68) 100%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Crect width='100' height='100' fill='%23bfc5bc' fill-opacity='.56'/%3E%3Cpath d='M22 0 Q40 50 22 100 L0 100 L0 0 Z' fill='%23edf0ea' fill-opacity='.24'/%3E%3Cpath d='M21.8 0 Q39.8 50 21.8 100' fill='none' stroke='rgba(55,66,54,0.42)' stroke-width='1.45'/%3E%3Cpath d='M23.8 0 Q41.8 50 23.8 100' fill='none' stroke='rgba(255,255,255,0.54)' stroke-width='0.75'/%3E%3C/svg%3E") left center / min(110px, calc(var(--xbox-left-offset) + 28px)) 100% no-repeat,
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Crect width='100' height='100' fill='%23bfc5bc' fill-opacity='.56'/%3E%3Cpath d='M78 0 Q60 50 78 100 L100 100 L100 0 Z' fill='%23edf0ea' fill-opacity='.24'/%3E%3Cpath d='M78.2 0 Q60.2 50 78.2 100' fill='none' stroke='rgba(55,66,54,0.42)' stroke-width='1.45'/%3E%3Cpath d='M76.2 0 Q58.2 50 76.2 100' fill='none' stroke='rgba(255,255,255,0.54)' stroke-width='0.75'/%3E%3C/svg%3E") right center / 110px 100% no-repeat,
-      linear-gradient(90deg, #929c90 0%, #eef1ec 42%, #c3cac0 72%, #9aa398 100%) left center / calc(var(--xbox-left-offset) + 28px) 100% no-repeat,
-      linear-gradient(270deg, #929c90 0%, #eef1ec 42%, #c3cac0 72%, #9aa398 100%) right center / calc(var(--xbox-right-offset) + 28px) 100% no-repeat;
-  }
-
-  body[data-style-mode="xbox360"] .brand {
-    box-shadow:
-      inset 0 2px 5px rgba(255, 255, 255, 0.12),
-      inset 0 -8px 14px rgba(0, 32, 0, 0.09);
-    filter: drop-shadow(0 2px 0 rgba(7, 33, 2, 0.62)) drop-shadow(0 9px 12px rgba(0, 18, 0, 0.24));
-    font-size: 2.5rem;
-    font-weight: 400;
-    left: calc(var(--xbox-left-offset) + 28px);
-    min-height: clamp(82px, 10.8vh, 104px);
-    padding: 0 64px;
-    position: fixed;
-    right: calc(var(--xbox-right-offset) + 28px);
-    top: clamp(28px, 4.8vh, 46px);
-    transform: perspective(1100px) rotateX(-0.45deg) scaleX(0.996);
-    transform-origin: 50% 100%;
-  }
-
-  /* The reference name plate carries two restrained molded reflections that
-     sweep toward its upper-right shoulder. Keep them in a separately masked
-     surface layer: the plate silhouette and layout stay fixed, while the
-     highlight reads as curvature in the translucent shell rather than as a
-     rectangular gloss band. */
-  body[data-style-mode="xbox360"] .brand::before {
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M430 5 C620 4 820 17 970 92' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='3.2'/%3E%3Cpath d='M555 7 C720 10 855 27 968 78' fill='none' stroke='rgba(255,255,255,0.10)' stroke-width='2.2'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-    content: "";
-    filter: blur(1.1px);
-    inset: 0;
-    opacity: 0.56;
-    pointer-events: none;
-    position: absolute;
-    transform: translateZ(1px);
-    -webkit-mask-image: var(--xbox-brand-mask);
-    -webkit-mask-position: center;
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-size: 100% 100%;
-    mask-image: var(--xbox-brand-mask);
-    mask-position: center;
-    mask-repeat: no-repeat;
-    mask-size: 100% 100%;
-  }
-
-  /* On Home, the name plate belongs to the work surface rather than the
-     full active sheet. Match the exact left/right content insets so neither
-     molded end projects beyond the window below it. */
-  body[data-style-mode="xbox360"]:has(main.home-note-window) .brand {
-    left: calc(var(--xbox-left-offset) + 28px + var(--xbox-home-left-inset));
-    right: calc(var(--xbox-right-offset) + 28px + var(--xbox-home-right-inset));
-  }
-
-  body[data-style-mode="xbox360"] .site-nav {
-    display: block;
-    margin: 0;
-    position: relative;
-    z-index: 10;
-  }
-
-  body[data-style-mode="xbox360"] .site-nav > .xbox-home-blade {
-    display: flex;
-  }
-
-  body[data-style-mode="xbox360"] .site-nav > a,
-  body[data-style-mode="xbox360"] .nav-dropdown > summary {
-    --xbox-label-left-current: 28%;
-    --xbox-label-top-current: var(--xbox-label-anchor);
-    --xbox-swoosh-delay: 0ms;
-    --xbox-swoosh-start: 96px;
-    /* Every desktop blade uses the same molded cap section. Inactive caps
-       keep neutral paint, but their mask-derived hem has the same depth as
-       the active blade instead of fading into the surrounding silver sheet. */
-    --xbox-cap-roll-opacity: 0.44;
-    --xbox-cap-dome-highlight: 0.13;
-    --xbox-cap-dome-shadow: 0.08;
-    align-items: center;
-    backface-visibility: hidden;
-    background:
-      linear-gradient(var(--xbox-sheet-tint), var(--xbox-sheet-tint)),
-      var(--xbox-sheet-lift),
-      var(--xbox-sheet-volume),
-      var(--xbox-sheet-sheen-current),
-      var(--xbox-sheet-depth),
-      var(--xbox-blade-rails-current) center / 100% 100% no-repeat,
-      linear-gradient(180deg, #bababa 0%, #f7f7f7 9%, #dfdfdf 31%, #cbcbcb 52%, #dcdcdc 72%, #f3f3f3 88%, #b1b1b1 100%);
-    border: 0;
-    box-shadow: none;
-    box-sizing: border-box;
-    color: #333a32;
-    display: flex;
-    filter: drop-shadow(var(--xbox-blade-rim-current)) drop-shadow(var(--xbox-blade-rim2-current)) drop-shadow(var(--xbox-blade-rim-outer-current)) drop-shadow(var(--xbox-blade-seam-current)) drop-shadow(var(--xbox-blade-cast-current));
-    font-family: "Saira SemiCondensed", "Barlow Semi Condensed", "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-    font-size: 1.72rem;
-    font-weight: 600;
-    height: 100vh;
-    justify-content: flex-start;
-    letter-spacing: 0.07em;
-    padding: 0;
-    pointer-events: none;
-    position: fixed;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.92), 0 -1px 1px rgba(28, 36, 26, 0.28);
-    text-transform: uppercase;
-    top: 0;
-    transform: perspective(1800px) translate3d(0, 0, 0);
-    transform-style: preserve-3d;
-    width: var(--xbox-blade-width);
-    will-change: transform;
-    writing-mode: vertical-rl;
-    z-index: 12;
-    -webkit-mask-image: var(--xbox-blade-mask-current);
-    -webkit-mask-position: center;
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-size: 100% 100%;
-    mask-image: var(--xbox-blade-mask-current);
-    mask-position: center;
-    mask-repeat: no-repeat;
-    mask-size: 100% 100%;
-  }
-
-  /* The active page's blade lifts slightly and wears a stronger—but still
-     pastel—cap, like the dashboard's current tab. */
-  body[data-style-mode="xbox360"] .site-nav > a[aria-current="page"],
-  body[data-style-mode="xbox360"] .nav-dropdown > summary[aria-current="page"] {
-    filter: drop-shadow(var(--xbox-blade-rim-current)) drop-shadow(var(--xbox-blade-rim2-current)) drop-shadow(var(--xbox-blade-rim-outer-current)) drop-shadow(var(--xbox-blade-seam-current)) drop-shadow(var(--xbox-blade-cast-current)) brightness(1.05);
-    --xbox-cap-paint: var(--xbox-patch);
-    --xbox-cap-core: 74%;
-    --xbox-cap-mid: 48%;
-    /* Preserve the approved identity-colored trough on the active blade. */
-    --xbox-cap-roll-base-1: #273128;
-    --xbox-cap-roll-base-2: #192019;
-    --xbox-cap-roll-base-3: #0e120e;
-    --xbox-cap-roll-depth: clamp(7px, 1vh, 10px);
-    --xbox-cap-roll-opacity: 0.44;
-    --xbox-cap-dome-highlight: 0.21;
-    --xbox-cap-dome-shadow: 0.13;
-  }
-
-  /* Masks shape pixels, not hits: the label is the pointer target so clicks
-     always land on what is visible. Keyboard focus stays on the anchor. */
-  body[data-style-mode="xbox360"] .site-nav > a > .xbox-blade-label,
-  body[data-style-mode="xbox360"] .nav-dropdown > summary > .xbox-blade-label {
-    cursor: pointer;
-    left: var(--xbox-label-left-current);
-    line-height: 1;
-    padding: 18px 2px;
-    pointer-events: auto;
-    position: absolute;
-    top: var(--xbox-label-top-current);
-    writing-mode: vertical-rl;
-  }
-
-  /* Render desktop labels on an unmasked plane above the molded sheets. The
-     shells retain their measured curves while every glyph remains readable
-     at the reference-aligned edge position. Original labels are restored by
-     the mobile rules below. */
-  body[data-style-mode="xbox360"] .site-nav > a > .xbox-blade-label,
-  body[data-style-mode="xbox360"] .nav-dropdown > summary > .xbox-blade-label {
-    visibility: hidden;
-  }
-
-  body[data-style-mode="xbox360"] .site-nav > .xbox-blade-label-overlay {
-    color: #333a32;
-    cursor: pointer;
-    display: block;
-    font-family: "Saira SemiCondensed", "Barlow Semi Condensed", "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-    font-size: 1.72rem;
-    font-weight: 600;
-    left: 0;
-    letter-spacing: 0.07em;
-    line-height: 1;
-    padding: 18px 2px;
-    pointer-events: auto;
-    position: fixed;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.92), 0 -1px 1px rgba(28, 36, 26, 0.28);
-    text-transform: uppercase;
-    top: calc(var(--xbox-label-anchor) + 24px);
-    writing-mode: vertical-rl;
-    z-index: 40;
-  }
-
-  body[data-style-mode="xbox360"] .site-nav > .xbox-blade-label-overlay[data-xbox-blade-index="1"] {
-    left: calc(var(--xbox-left-stack-inset) + var(--xbox-parked-label-inset));
-    top: calc(var(--xbox-label-anchor) + 81px);
-    transform: translateY(-50%);
-  }
-
-  body[data-style-mode="xbox360"] .site-nav > .xbox-blade-label-overlay[data-xbox-blade-index="2"] {
-    left: calc(100vw - var(--xbox-blade-step) * 2 - var(--xbox-right-stack-inset) - var(--xbox-blade-width) + var(--xbox-upcoming-label-inset));
-    top: var(--xbox-upcoming-label-anchor);
-  }
-
-  body[data-style-mode="xbox360"] .site-nav > .xbox-blade-label-overlay[data-xbox-blade-index="3"] {
-    left: calc(100vw - var(--xbox-blade-step) - var(--xbox-right-stack-inset) - var(--xbox-blade-width) + var(--xbox-upcoming-label-inset));
-    top: calc(var(--xbox-upcoming-label-anchor) + var(--xbox-upcoming-label-cascade));
-  }
-
-  body[data-style-mode="xbox360"] .site-nav > .xbox-blade-label-overlay[data-xbox-blade-index="4"] {
-    left: calc(100vw - var(--xbox-right-stack-inset) - var(--xbox-blade-width) + var(--xbox-upcoming-label-inset));
-    top: calc(var(--xbox-upcoming-label-anchor) + var(--xbox-upcoming-label-cascade) * 2);
-  }
-
-  /* Main is intentionally painted above the navigation shells, so a target
-     inside nav cannot receive clicks across the right edge on content pages.
-     This transparent body-level target covers exactly the one exposed
-     Pictures step while that blade is still parked on the right. */
-  body[data-style-mode="xbox360"]:has(.site-nav[data-xbox-current-index="1"]) > .xbox-pictures-blade-hit-area,
-  body[data-style-mode="xbox360"]:has(.site-nav[data-xbox-current-index="2"]) > .xbox-pictures-blade-hit-area {
-    cursor: pointer;
-    display: block;
-    height: 100vh;
-    left: calc(100vw - var(--xbox-right-stack-inset) - var(--xbox-blade-width));
-    position: fixed;
-    top: 0;
-    width: var(--xbox-blade-step);
-    z-index: 41;
-  }
-
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="2"] > .xbox-blade-label-overlay[data-xbox-blade-index="2"],
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="3"] > .xbox-blade-label-overlay[data-xbox-blade-index="2"],
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="3"] > .xbox-blade-label-overlay[data-xbox-blade-index="3"],
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="4"] > .xbox-blade-label-overlay[data-xbox-blade-index="2"],
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="4"] > .xbox-blade-label-overlay[data-xbox-blade-index="3"],
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="4"] > .xbox-blade-label-overlay[data-xbox-blade-index="4"] {
-    top: calc(var(--xbox-label-anchor) + 24px);
-  }
-
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="2"] > .xbox-blade-label-overlay[data-xbox-blade-index="2"],
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="3"] > .xbox-blade-label-overlay[data-xbox-blade-index="2"],
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="4"] > .xbox-blade-label-overlay[data-xbox-blade-index="2"] {
-    left: calc(var(--xbox-left-stack-inset) + var(--xbox-blade-step) + var(--xbox-parked-label-inset));
-  }
-
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="3"] > .xbox-blade-label-overlay[data-xbox-blade-index="3"],
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="4"] > .xbox-blade-label-overlay[data-xbox-blade-index="3"] {
-    left: calc(var(--xbox-left-stack-inset) + var(--xbox-blade-step) * 2 + var(--xbox-parked-label-inset));
-  }
-
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="4"] > .xbox-blade-label-overlay[data-xbox-blade-index="4"] {
-    left: calc(var(--xbox-left-stack-inset) + var(--xbox-blade-step) * 3 + var(--xbox-parked-label-inset));
-  }
-
-  /* Once Pictures is current, Links is the only remaining right-hand label.
-     Center it on the same optical row as the parked labels instead of
-     retaining the multi-blade upcoming cascade, and move it into the outer
-     exposed silver face instead of leaving it over the expanded color pane. */
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="3"] > .xbox-blade-label-overlay[data-xbox-blade-index="4"] {
-    top: calc(var(--xbox-label-anchor) + 81px);
-    transform: translateY(-50%);
-  }
-
-  /* Parked names share one optical centre instead of one top edge. This
-     keeps HOME fixed while lifting the longer THOUGHTS and PICTURES words
-     into the middle of the same molded cap, matching the dashboard labels. */
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="2"] > .xbox-blade-label-overlay[data-xbox-blade-index="2"],
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="3"] > .xbox-blade-label-overlay[data-xbox-blade-index="2"],
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="3"] > .xbox-blade-label-overlay[data-xbox-blade-index="3"],
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="4"] > .xbox-blade-label-overlay[data-xbox-blade-index="2"],
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="4"] > .xbox-blade-label-overlay[data-xbox-blade-index="3"],
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="4"] > .xbox-blade-label-overlay[data-xbox-blade-index="4"] {
-    top: calc(var(--xbox-label-anchor) + 81px);
-    transform: translateY(-50%);
-  }
-
-  /* The identity cap: pale wash at the screen top saturating into the body
-     color, cut by the per-slot/per-item hem mask. It paints over the finished
-     silver sheet (negative z-index draws above the background, under the
-     name), so the molding strokes glint through the color like the mock.
-     Drop-shadows follow the mask: they trace the hem with the white molded
-     shoulder visible under every colored cut. */
-  body[data-style-mode="xbox360"] .site-nav > a::before,
-  body[data-style-mode="xbox360"] .site-nav > .nav-dropdown > summary::before {
-    background:
-      radial-gradient(ellipse 120% 12% at 34% 0%, rgba(255, 255, 255, 0.38), transparent 72%),
-      /* A wide, textureless dome highlight and a gentle lower falloff make
-         the identity paint read as molded translucent plastic. Active paint
-         carries a little more depth; neutral caps keep the same surface with
-         quieter values. */
-      radial-gradient(ellipse 112% 46% at 42% 12%, rgba(255, 255, 255, var(--xbox-cap-dome-highlight)), transparent 74%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, transparent 34%, rgba(10, 14, 9, var(--xbox-cap-dome-shadow)) 100%),
-      /* A blade is a shallow convex shell: a broad off-centre highlight and
-         darker shoulders make both the active paint and neutral parked caps
-         turn toward the viewer without adding a hard stripe or texture. */
-      linear-gradient(90deg, rgba(22, 26, 21, 0.18) 0%, rgba(255, 255, 255, 0.08) 11%, rgba(255, 255, 255, 0.24) 32%, rgba(255, 255, 255, 0.1) 50%, rgba(18, 22, 17, 0.04) 70%, rgba(12, 15, 12, 0.24) 100%),
-      linear-gradient(112deg, rgba(255, 255, 255, 0.11) 0%, transparent 27%, transparent 63%, rgba(12, 16, 12, 0.08) 100%),
-      radial-gradient(ellipse 88% 62% at 38% 47%, color-mix(in srgb, var(--xbox-cap-paint) 22%, transparent) 0%, color-mix(in srgb, var(--xbox-cap-paint) 6%, transparent) 46%, transparent 76%),
-      linear-gradient(90deg, transparent 0 74%, color-mix(in srgb, var(--xbox-cap-paint) 10%, transparent) 80%, color-mix(in srgb, var(--xbox-cap-paint) 62%, black) 96%, color-mix(in srgb, var(--xbox-cap-paint) 55%, black) 100%),
-      linear-gradient(90deg, transparent 0 55%, color-mix(in srgb, var(--xbox-cap-paint) 8%, transparent) 65%, color-mix(in srgb, var(--xbox-cap-paint) 58%, transparent) 82%, color-mix(in srgb, var(--xbox-cap-paint) 86%, transparent) 92%, var(--xbox-cap-paint) 100%),
-      radial-gradient(ellipse 100% 48% at 74% 4%, rgba(255, 255, 255, 0.11), transparent 72%),
-      radial-gradient(ellipse 148% 18% at 18% 1%, rgba(255, 255, 255, 0.15), transparent 74%),
-      linear-gradient(180deg, transparent 0 16%, rgba(28, 34, 27, 0.06) 32%, transparent 57%, rgba(14, 17, 13, 0.1) 100%),
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--xbox-cap-paint) var(--xbox-cap-mid), transparent) 0%,
-        color-mix(in srgb, var(--xbox-cap-paint) var(--xbox-cap-core), transparent) 14%,
-        color-mix(in srgb, var(--xbox-cap-paint) var(--xbox-cap-core), transparent) 100%
-      );
-    content: "";
-    filter:
-      saturate(1.08)
-      brightness(1.03)
-      drop-shadow(0 -2px 0 rgba(255, 255, 255, 0.9))
-      drop-shadow(0 -3px 0 rgba(38, 49, 36, 0.18))
-      drop-shadow(0 2px 0 rgba(255, 255, 255, 0.96))
-      drop-shadow(0 3px 0 rgba(38, 49, 36, 0.2))
-      drop-shadow(0 5px 3px rgba(255, 255, 255, 0.14));
-    inset: 0;
-    pointer-events: none;
-    position: absolute;
-    z-index: -1;
-    -webkit-mask-image: var(--xbox-cap-mask-current);
-    -webkit-mask-position: center;
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-size: 100% 100%;
-    mask-image: var(--xbox-cap-mask-current);
-    mask-position: center;
-    mask-repeat: no-repeat;
-    mask-size: 100% 100%;
-  }
-
-  /* Reuse the exact cap mask to mold its lower seam: subtracting a copy
-     shifted toward the screen top leaves only the cap's inside hem. This
-     supplies the dark rolled trough and polished shoulder visible in the
-     reference without introducing a second, independently drawn contour. */
-  body[data-style-mode="xbox360"] .site-nav > a::after,
-  body[data-style-mode="xbox360"] .site-nav > .nav-dropdown > summary::after {
-    --xbox-cap-roll-depth-current: var(--xbox-cap-roll-depth, clamp(5px, 0.7vh, 7px));
-    background:
-      linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--xbox-cap-paint) 50%, var(--xbox-cap-roll-base-1)) 0%,
-        color-mix(in srgb, var(--xbox-cap-paint) 42%, var(--xbox-cap-roll-base-2)) 76%,
-        color-mix(in srgb, var(--xbox-cap-paint) 32%, var(--xbox-cap-roll-base-3)) 100%
-      );
-    content: "";
-    filter:
-      drop-shadow(0 2px 0 rgba(255, 255, 255, 0.82))
-      drop-shadow(0 4px 2px rgba(255, 255, 255, 0.32));
-    inset: 0;
-    opacity: var(--xbox-cap-roll-opacity, 0.06);
-    pointer-events: none;
-    position: absolute;
-    z-index: -1;
-    -webkit-mask-composite: source-out;
-    -webkit-mask-image: var(--xbox-cap-mask-current), var(--xbox-cap-mask-current);
-    -webkit-mask-position: 0 0, 0 calc(-1 * var(--xbox-cap-roll-depth-current));
-    -webkit-mask-repeat: no-repeat, no-repeat;
-    -webkit-mask-size: 100% 100%, 100% 100%;
-    mask-composite: subtract;
-    mask-image: var(--xbox-cap-mask-current), var(--xbox-cap-mask-current);
-    mask-position: 0 0, 0 calc(-1 * var(--xbox-cap-roll-depth-current));
-    mask-repeat: no-repeat, no-repeat;
-    mask-size: 100% 100%, 100% 100%;
-  }
-
-  body[data-style-mode="xbox360"] .site-nav > a:nth-child(1) {
-    --xbox-cap-roll-depth: clamp(7px, 1vh, 10px);
-    --xbox-cap-roll-opacity: 0.44;
-    --xbox-swoosh-start: -96px;
-    left: var(--xbox-left-stack-inset);
-    --xbox-label-top-current: calc(var(--xbox-label-anchor) + 24px);
-    z-index: 21;
-    --xbox-cap-mask-current: var(--xbox-cap-parked);
-  }
-
-  /* Upcoming blades live on the right side of the pane, so their molded bow
-     faces left toward the content. Mirror the mask, contour rails, satin
-     shoulder, and cast-shadow direction as a unit; the element itself is not
-     transformed, which keeps the vertical label readable and the cap stable. */
-  body[data-style-mode="xbox360"] .site-nav > a:nth-child(2),
-  body[data-style-mode="xbox360"] .site-nav > a:nth-child(3),
-  body[data-style-mode="xbox360"] .site-nav > a:nth-child(4),
-  body[data-style-mode="xbox360"] .site-nav > .nav-dropdown > summary {
-    --xbox-blade-mask-current: var(--xbox-blade-mask-left-bow);
-    /* The reference keeps its upcoming sheets satin-silver through the lower
-       barrel: only the narrow longitudinal seams fall to charcoal. Preserve
-       the brighter crown and mid-shoulder turn established in v162, then let
-       the broad face recover toward silver at the screen bottom instead of
-       darkening the entire sheet. Keep this local to blades still parked on
-       the right: the approved left stack, cap masks, label plane, and bow
-       remain unchanged. */
-    --xbox-sheet-lift: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.15) 30%, rgba(255, 255, 255, 0.16) 52%, rgba(255, 255, 255, 0.2) 72%, rgba(255, 255, 255, 0.28) 100%);
-    --xbox-sheet-volume: radial-gradient(ellipse 102% 88% at 40% 34%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.09) 38%, rgba(42, 42, 42, 0.06) 69%, rgba(12, 12, 12, 0.05) 100%);
-    /* Keep the upcoming face bright, but use the same restrained one-seam
-       satin model as the passed stack. */
-    --xbox-sheet-sheen-current: linear-gradient(270deg, rgba(18, 18, 18, 0.8) 0%, rgba(255, 255, 255, 0.9) 3%, rgba(255, 255, 255, 0.34) 8%, rgba(255, 255, 255, 0.07) 20%, rgba(255, 255, 255, 0.04) 78%, rgba(255, 255, 255, 0.22) 100%);
-    --xbox-blade-rails-current: var(--xbox-blade-rails-left-bow);
-    --xbox-blade-cast-current: 14px 0 24px rgba(0, 12, 0, 0.46);
-    --xbox-blade-rim-current: 2px 0 1px rgba(255, 255, 255, 0.96);
-    --xbox-blade-rim2-current: 5px 0 5px rgba(40, 50, 37, 0.46);
-    --xbox-blade-rim-outer-current: -2px 0 1px rgba(255, 255, 255, 0.78);
-    --xbox-blade-seam-current: -7px 0 3px rgba(16, 24, 15, 0.74);
-    /* The right stack overlaps outward toward the screen edge, as in the
-       reference. Center the unmirrored label in the 56px left slice that the
-       following blade leaves exposed; 9% also prevents the narrower 1024px
-       stack from clipping the final glyph under the next blade. */
-    --xbox-label-left-current: 9%;
-    --xbox-label-top-current: var(--xbox-upcoming-label-anchor);
-  }
-
-  body[data-style-mode="xbox360"] .site-nav > a:nth-child(2) {
-    --xbox-swoosh-delay: 30ms;
-    right: calc(var(--xbox-blade-step) * 2 + var(--xbox-right-stack-inset));
-    z-index: 22;
-    --xbox-cap-mask-current: var(--xbox-cap-right-1);
-  }
-
-  body[data-style-mode="xbox360"] .site-nav > a:nth-child(3) {
-    --xbox-swoosh-delay: 60ms;
-    right: calc(var(--xbox-blade-step) + var(--xbox-right-stack-inset));
-    z-index: 23;
-    --xbox-cap-mask-current: var(--xbox-cap-right-2);
-  }
-
-  body[data-style-mode="xbox360"] .site-nav > a:nth-child(4) {
-    --xbox-swoosh-delay: 90ms;
-    right: calc(var(--xbox-blade-step) + var(--xbox-right-stack-inset));
-    z-index: 24;
-    --xbox-cap-mask-current: var(--xbox-cap-right-2);
-  }
-
-  body[data-style-mode="xbox360"] .site-nav > .nav-dropdown > summary {
-    --xbox-swoosh-delay: 120ms;
-    right: var(--xbox-right-stack-inset);
-    z-index: 25;
-    --xbox-cap-mask-current: var(--xbox-cap-right-3);
-  }
-
-  /* Blades already passed park on the left stack and rise toward the center.
-     Restore the approved right-facing shell when an upcoming blade moves
-     across the pane; mobile uses its own independent dock mask below. */
-  body[data-style-mode="xbox360"]:has(.site-nav > a:nth-child(2)[aria-current="page"]) .site-nav > a:nth-child(2),
-  body[data-style-mode="xbox360"]:has(.site-nav > a:nth-child(3)[aria-current="page"]) .site-nav > a:nth-child(2),
-  body[data-style-mode="xbox360"]:has(.site-nav > a:nth-child(3)[aria-current="page"]) .site-nav > a:nth-child(3),
-  body[data-style-mode="xbox360"]:has(.site-nav > a:nth-child(4)[aria-current="page"]) .site-nav > a:nth-child(2),
-  body[data-style-mode="xbox360"]:has(.site-nav > a:nth-child(4)[aria-current="page"]) .site-nav > a:nth-child(3),
-  body[data-style-mode="xbox360"]:has(.site-nav > a:nth-child(4)[aria-current="page"]) .site-nav > a:nth-child(4),
-  body[data-style-mode="xbox360"]:has(.nav-dropdown > summary[aria-current="page"]) .site-nav > a:nth-child(2),
-  body[data-style-mode="xbox360"]:has(.nav-dropdown > summary[aria-current="page"]) .site-nav > a:nth-child(3),
-  body[data-style-mode="xbox360"]:has(.nav-dropdown > summary[aria-current="page"]) .site-nav > a:nth-child(4),
-  body[data-style-mode="xbox360"]:has(.nav-dropdown > summary[aria-current="page"]) .site-nav > .nav-dropdown > summary {
-    --xbox-cap-roll-depth: clamp(7px, 1vh, 10px);
-    --xbox-cap-roll-opacity: 0.44;
-    --xbox-swoosh-start: -96px;
-    --xbox-blade-mask-current: var(--xbox-blade-mask-right-bow);
-    --xbox-sheet-lift: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.11) 52%, rgba(255, 255, 255, 0.17) 100%);
-    --xbox-sheet-volume: radial-gradient(ellipse 96% 86% at 46% 45%, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.045) 46%, rgba(38, 38, 38, 0.11) 78%, rgba(14, 14, 14, 0.19) 100%);
-    --xbox-sheet-sheen-current: var(--xbox-sheet-sheen-right);
-    --xbox-blade-rails-current: var(--xbox-blade-rails-right-bow);
-    --xbox-blade-cast-current: var(--xbox-blade-cast);
-    --xbox-blade-rim-current: var(--xbox-blade-rim);
-    --xbox-blade-rim2-current: var(--xbox-blade-rim2);
-    --xbox-blade-rim-outer-current: var(--xbox-blade-rim-right);
-    --xbox-blade-seam-current: var(--xbox-blade-seam);
-    --xbox-label-left-current: 28%;
-    --xbox-label-top-current: calc(var(--xbox-label-anchor) + 24px);
-    right: auto;
-    --xbox-cap-mask-current: var(--xbox-cap-parked);
-  }
-
-  body[data-style-mode="xbox360"]:has(.site-nav > a:nth-child(2)[aria-current="page"]) .site-nav > a:nth-child(2),
-  body[data-style-mode="xbox360"]:has(.site-nav > a:nth-child(3)[aria-current="page"]) .site-nav > a:nth-child(2),
-  body[data-style-mode="xbox360"]:has(.site-nav > a:nth-child(4)[aria-current="page"]) .site-nav > a:nth-child(2),
-  body[data-style-mode="xbox360"]:has(.nav-dropdown > summary[aria-current="page"]) .site-nav > a:nth-child(2) {
-    left: calc(var(--xbox-blade-step) + var(--xbox-left-stack-inset));
-    z-index: 22;
-  }
-
-  body[data-style-mode="xbox360"]:has(.site-nav > a:nth-child(3)[aria-current="page"]) .site-nav > a:nth-child(3),
-  body[data-style-mode="xbox360"]:has(.site-nav > a:nth-child(4)[aria-current="page"]) .site-nav > a:nth-child(3),
-  body[data-style-mode="xbox360"]:has(.nav-dropdown > summary[aria-current="page"]) .site-nav > a:nth-child(3) {
-    left: calc(var(--xbox-blade-step) * 2 + var(--xbox-left-stack-inset));
-    z-index: 23;
-  }
-
-  body[data-style-mode="xbox360"]:has(.site-nav > a:nth-child(4)[aria-current="page"]) .site-nav > a:nth-child(4),
-  body[data-style-mode="xbox360"]:has(.nav-dropdown > summary[aria-current="page"]) .site-nav > a:nth-child(4) {
-    left: calc(var(--xbox-blade-step) * 3 + var(--xbox-left-stack-inset));
-    z-index: 24;
-  }
-
-  body[data-style-mode="xbox360"]:has(.nav-dropdown > summary[aria-current="page"]) .site-nav > .nav-dropdown > summary {
-    left: calc(var(--xbox-blade-step) * 3 + var(--xbox-left-stack-inset));
-    z-index: 24;
-  }
-
-  /* Upcoming names fan only slightly downward. Their differing word lengths
-     then produce the nearly level optical centers visible in the mock. */
-  body[data-style-mode="xbox360"] .site-nav > a:nth-child(3) {
-    --xbox-label-top-current: calc(var(--xbox-upcoming-label-anchor) + var(--xbox-upcoming-label-cascade));
-  }
-
-  body[data-style-mode="xbox360"] .site-nav > a:nth-child(4) {
-    --xbox-label-top-current: calc(var(--xbox-upcoming-label-anchor) + var(--xbox-upcoming-label-cascade) * 2);
-  }
-
-  body[data-style-mode="xbox360"] .site-nav > .nav-dropdown > summary {
-    --xbox-label-top-current: calc(var(--xbox-upcoming-label-anchor) + var(--xbox-upcoming-label-cascade) * 2);
-  }
-
-  body[data-style-mode="xbox360"]::after {
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 9%, transparent 24%, rgba(0, 0, 0, 0.05) 56%, transparent 76%, rgba(0, 0, 0, 0.24) 100%),
-      radial-gradient(ellipse 78% 20% at 42% 0%, rgba(255, 255, 255, 0.4), transparent 72%),
-      /* One broad, off-axis reflection turns the identity-colored pane into
-         a shallow molded shell. Keep it textureless: the dashboard plastic
-         is satin and softly illuminated, not noisy or speckled. */
-      radial-gradient(ellipse 88% 76% at 42% 38%, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 43%, transparent 74%),
-      radial-gradient(ellipse 108% 82% at 47% 42%, color-mix(in srgb, var(--xbox-core) 28%, transparent) 0%, transparent 58%, color-mix(in srgb, var(--xbox-accent-dark) 36%, transparent) 100%),
-      linear-gradient(90deg, color-mix(in srgb, var(--xbox-accent-dark) 42%, transparent) 0%, transparent 9%, transparent 91%, color-mix(in srgb, var(--xbox-accent-dark) 42%, transparent) 100%),
-      linear-gradient(110deg, rgba(255, 255, 255, 0.14) 0%, transparent 22%, transparent 78%, rgba(0, 0, 0, 0.12) 100%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L0 100 H99.35 C99.66 84 99.9 66 99.92 50 C99.9 34 99.66 16 99.35 0 Z' fill='none' stroke='rgba(12,43,5,0.58)' stroke-width='1.1'/%3E%3Cpath d='M.4 0 L.4 100 M98.95 0 C99.26 16 99.5 34 99.52 50 C99.5 66 99.26 84 98.95 100' fill='none' stroke='rgba(255,255,255,0.76)' stroke-width='.5'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-    background-color: color-mix(in srgb, var(--xbox-accent) 74%, var(--xbox-core));
-    bottom: -24px;
-    content: "";
-    filter: none;
-    /* Bleed four pixels under each parked blade so the anti-aliased mask
-       terminals cannot expose the neutral backing at the pane seams. */
-    left: calc(var(--xbox-left-offset) + 24px);
-    pointer-events: none;
-    position: fixed;
-    right: calc(var(--xbox-right-offset) + 24px);
-    top: -24px;
-    z-index: 4;
-    transform: perspective(1800px) rotateX(0.35deg) scaleY(1.006);
-    transform-origin: 50% 50%;
-    -webkit-mask-image: var(--xbox-pane-mask);
-    -webkit-mask-position: center;
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-size: 100% 100%;
-    mask-image: var(--xbox-pane-mask);
-    mask-position: center;
-    mask-repeat: no-repeat;
-    mask-size: 100% 100%;
-  }
-
-  /* Home's single parked blade bows farther away from the pane at its top
-     and bottom terminals than the multi-blade stacks on secondary pages.
-     Extend the identity surface beneath that blade so its silver shell still
-     draws the contour while no neutral backing can show through beside it. */
-  body[data-style-mode="xbox360"]:has(main.home-note-window)::after {
-    left: calc(var(--xbox-left-offset) + 2px);
-  }
-
-  body[data-style-mode="xbox360"] main {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    /* desktop-window.js restores the Windows desktop's draggable geometry as
-       inline left/top/width/height values. When a visitor switches directly
-       from that theme, those values otherwise win the cascade and push the
-       Xbox pane into a narrow column. Reassert only the Xbox geometry here;
-       the saved Windows layout remains untouched for the next switch back. */
-    bottom: 0 !important;
-    box-sizing: border-box;
-    box-shadow: none;
-    height: auto !important;
-    left: calc(var(--xbox-left-offset) + 28px) !important;
-    position: fixed;
-    right: calc(var(--xbox-right-offset) + 28px) !important;
-    top: clamp(124px, 17.5vh, 165px) !important;
-    width: auto !important;
-  }
-
-  /* The active sheet curves inward at both sides. Keep secondary-page
-     controls and long-form content inside that safe area instead of letting
-     rectangular children press into (or visually cross) the blade edges. */
-  body[data-style-mode="xbox360"] main:not(.home-note-window) {
-    min-width: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
-    padding-left: clamp(80px, 4.25vw, 92px);
-    padding-right: clamp(92px, 4.75vw, 104px);
-  }
-
-  /* The gallery's compact header does not need the tall title clearance used
-     by long-form secondary screens. Pull the full gallery composition upward
-     so the image, caption, and thumbnails occupy the first viewport together. */
-  body[data-style-mode="xbox360"] main.pictures-page {
-    top: clamp(72px, 10vh, 96px) !important;
-  }
-
-  body[data-style-mode="xbox360"] main:not(.home-note-window) > *,
-  body[data-style-mode="xbox360"] main:not(.home-note-window) .mode-checkpoint,
-  body[data-style-mode="xbox360"] main:not(.home-note-window) .mode-checkpoint-button {
-    box-sizing: border-box;
-    max-width: 100%;
-    min-width: 0;
-  }
-
-  /* The content scrolls directly over the single molded blade substrate.
-     Main must not blur or repaint that substrate: a transparent element with
-     backdrop-filter still produces a hard rectangular compositing boundary. */
-  body[data-style-mode="xbox360"] main.home-note-window {
-    padding-left: var(--xbox-home-left-inset);
-    padding-right: var(--xbox-home-right-inset);
-    top: clamp(124px, 17.5vh, 165px);
-  }
-
-  /* Each approved Home pane already carries its own molded rim. Do not add a
-     third wrapper border around the pair: it continues below the shorter
-     preview pane and reads as a stray rectangular edge. */
-  body[data-style-mode="xbox360"] main.home-note-window::before {
-    display: none;
-  }
-
   /* Secondary content is inset glass, not a stack of hard rectangles. The
      larger curved rims and asymmetric highlights echo the reference's molded
      tiles while keeping each surface within the active blade viewport. */
@@ -4431,156 +3393,6 @@ body[data-style-mode="xbox360"] [tabindex]:focus-visible {
   body[data-style-mode="xbox360"] main:not(.home-note-window) :is(h1, h2, h3) {
     border-bottom-color: transparent;
     border-image: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--xbox-ink) 32%, transparent) 7%, color-mix(in srgb, var(--xbox-ink) 32%, transparent) 76%, transparent 100%) 1;
-  }
-
-  body[data-style-mode="xbox360"]:has(.brand:not(.brand-link)) main {
-    top: 24px;
-  }
-
-  body[data-style-mode="xbox360"] main > section#work {
-    align-items: start;
-    display: grid;
-    gap: 24px;
-    grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
-  }
-
-  body[data-style-mode="xbox360"] .xbox-preview {
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0, rgba(255, 255, 255, 0.12) 72px, rgba(0, 30, 0, 0.08) 100%),
-      radial-gradient(ellipse 90% 28% at 12% 0%, rgba(255, 255, 255, 0.24), transparent 72%),
-      rgba(168, 224, 105, 0.2);
-    -webkit-backdrop-filter: blur(10px) saturate(140%);
-    backdrop-filter: blur(10px) saturate(140%);
-    border: 2px solid rgba(255, 255, 255, 0.66);
-    border-radius: 14px;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.9),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.16),
-      inset 0 -18px 30px rgba(0, 35, 0, 0.14),
-      0 0 0 1px rgba(17, 54, 7, 0.35),
-      0 10px 22px rgba(0, 20, 0, 0.24);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-width: 0;
-    overflow-wrap: anywhere;
-    padding: 16px 18px 20px;
-    position: sticky;
-    top: 0;
-  }
-
-  /* The 360 reference treats the work list as one molded glass panel. Rows
-     share its rim and separators; only the current row becomes a bright tile. */
-  body[data-style-mode="xbox360"] main > section#work > ul {
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0, rgba(255, 255, 255, 0.12) 68px, rgba(0, 32, 0, 0.08) 100%),
-      radial-gradient(ellipse 92% 22% at 10% 0%, rgba(255, 255, 255, 0.24), transparent 72%),
-      rgba(153, 218, 81, 0.18);
-    -webkit-backdrop-filter: blur(10px) saturate(140%);
-    backdrop-filter: blur(10px) saturate(140%);
-    border: 2px solid rgba(255, 255, 255, 0.68);
-    border-radius: 14px;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.92),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.15),
-      inset 0 -22px 34px rgba(0, 32, 0, 0.14),
-      0 0 0 1px rgba(17, 54, 7, 0.35),
-      0 10px 22px rgba(0, 20, 0, 0.24);
-    overflow: hidden;
-    padding: 8px;
-  }
-
-  body[data-style-mode="xbox360"] main > section#work > ul > li {
-    background: transparent;
-    border: 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--xbox-ink) 22%, transparent);
-    border-radius: 0;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.22);
-    margin: 0;
-  }
-
-  body[data-style-mode="xbox360"] main > section#work > ul > li:last-child {
-    border-bottom: 0;
-    box-shadow: none;
-  }
-
-  body[data-style-mode="xbox360"] main > section#work > ul > li:first-child {
-    background:
-      linear-gradient(180deg, rgba(244, 255, 185, 0.96) 0%, rgba(210, 247, 102, 0.94) 46%, rgba(145, 211, 44, 0.92) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.94);
-    border-radius: 10px;
-    box-shadow:
-      inset 0 1px 0 #fff,
-      inset 0 -8px 16px rgba(62, 127, 12, 0.16),
-      0 0 0 1px rgba(183, 255, 74, 0.7),
-      0 0 16px rgba(206, 255, 79, 0.58);
-    color: #153006;
-  }
-
-  body[data-style-mode="xbox360"] main > section#work > ul:has(> li:hover, > li:focus-within) > li:first-child:not(:hover):not(:focus-within) {
-    background: transparent;
-    border: 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--xbox-ink) 22%, transparent);
-    border-radius: 0;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.22);
-    color: var(--xbox-ink);
-  }
-
-  body[data-style-mode="xbox360"] .xbox-preview-art {
-    aspect-ratio: 16 / 10;
-    border: 1px solid rgba(214, 255, 156, 0.55);
-    border-radius: 8px;
-    box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.55);
-    display: block;
-    background:
-      linear-gradient(165deg, rgba(255, 255, 255, 0.2), transparent 30%),
-      linear-gradient(0deg, rgba(3, 16, 1, 0.18), transparent 58%),
-      var(--xbox-art-image);
-    background-position: center, center, var(--xbox-art-position, center);
-    background-repeat: no-repeat;
-    background-size: cover;
-  }
-
-  body[data-style-mode="xbox360"] .xbox-preview-title {
-    color: var(--xbox-ink);
-    font-family: "Barlow Semi Condensed", "Avenir Next Condensed", "Trebuchet MS", Arial, sans-serif;
-    font-size: 1.42rem;
-    font-weight: 600;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
-  }
-
-  body[data-style-mode="xbox360"] .xbox-preview-body {
-    color: color-mix(in srgb, var(--xbox-ink) 88%, transparent);
-    font-size: 1.02rem;
-    line-height: 1.5;
-  }
-
-  body[data-style-mode="xbox360"] .nav-dropdown ul {
-    max-height: calc(100vh - 130px);
-    overflow: auto;
-    position: fixed;
-    right: calc(var(--xbox-right-offset) + 34px);
-    top: 98px;
-    width: 190px;
-    z-index: 60;
-  }
-
-  /* The cog sits at the header banner's right end — the 360's system slot —
-     where chrome reads clearly on the green instead of hiding on the blades. */
-  body[data-style-mode="xbox360"] .settings-toggle-button {
-    position: fixed;
-    right: calc(var(--xbox-right-offset) + 42px + var(--xbox-home-right-inset));
-    top: calc(clamp(28px, 4.8vh, 46px) + clamp(22px, 3.1vh, 33px));
-  }
-
-  body[data-style-mode="xbox360"] .settings-panel {
-    bottom: auto;
-    max-height: calc(100vh - 120px);
-    overflow: auto;
-    position: fixed;
-    right: calc(var(--xbox-right-offset) + 42px + var(--xbox-home-right-inset));
-    top: 84px;
-    z-index: 80;
   }
 }
 
@@ -4806,98 +3618,273 @@ body[data-style-mode="xbox360"] .tweet-profile-image {
     0 3px 8px rgba(0, 16, 0, 0.32);
 }
 
-/* On wide Pictures layouts, the final blade has the full outer silver face
-   available. Undo the stacked-label step used by Home/Thoughts so LINKS
-   remains centered on that face instead of riding the viewport edge. */
-@media (min-width: 1240px) {
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="3"] > .xbox-blade-label-overlay[data-xbox-blade-index="4"] {
-    /* With Pictures current, Links is no longer a 56px stacked sliver: it is
-       the terminal left-bowing blade. Move the word onto that blade's visible
-       silver crown instead of reusing the narrow-stack inset at its mask
-       boundary. */
-    left: calc(100vw - var(--xbox-right-stack-inset) - var(--xbox-blade-width) + 36px);
+/* The console shell shared by every page. */
+.xbox-theme-label, .xbox-theme-y, .xbox-open, .xbox-view-toggle { display: none; }
+
+body[data-style-mode="xbox360"] {
+  --console-font: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  --key-size: clamp(24px, 2.3vw, 46px);
+  --control-font: clamp(18px, 1.7vw, 34px);
+
+  /* From the dark screen edges, through the bars, to the bright middle. */
+  --dark: #143a00;
+  --deep: #1f6605;
+  --shade: #2b7d0b;
+  --bar: #1f7a08;
+  --bar-light: #46a021;
+  --field-edge: #4fb928;
+  --field: #5dcc2d;
+  --glow: #a4ff6a4d;
+  &[data-xbox-view="gallery"] {
+    --field-edge: #9bd453;
+    --field: #b4e564;
+    --glow: #dcff8f8c;
+  }
+  &[data-xbox-page="thoughts"] {
+    --dark: #03204f;
+    --deep: #05367f;
+    --shade: #0a5cab;
+    --bar: #07489a;
+    --bar-light: #2f83cf;
+    --field-edge: #1c93d6;
+    --field: #35b3ea;
+    --glow: #9beeff8c;
+  }
+  &[data-xbox-page="pictures"] {
+    --dark: #2a0547;
+    --deep: #430a6d;
+    --shade: #6d2a9e;
+    --bar: #541183;
+    --bar-light: #8a45b8;
+    --field-edge: #a968dd;
+    --field: #bd84ee;
+    --glow: #ecd2ff8c;
+  }
+  &[data-xbox-page="links"] {
+    --dark: #0d2c49;
+    --deep: #14395c;
+    --shade: #39688c;
+    --bar: #12395f;
+    --bar-light: #3f7499;
+    --field-edge: #72b4d6;
+    --field: #9fd8ef;
+    --glow: #e2f8ffa6;
   }
 
-  body[data-style-mode="xbox360"]:has(.site-nav[data-xbox-current-index="3"]) > .xbox-links-blade-hit-area {
-    cursor: pointer;
-    display: block;
-    height: 100vh;
-    left: calc(100vw - var(--xbox-right-stack-inset) - var(--xbox-blade-width) + var(--xbox-upcoming-label-inset));
-    position: fixed;
-    top: 0;
-    width: calc(var(--xbox-blade-width) - var(--xbox-upcoming-label-inset));
-    z-index: 41;
+  & .settings-toggle-button :is(.faCog, .sr-only) { display: none; }
+
+  /* The on-screen key and its label are one hit target. */
+  & .site-settings {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5vw;
   }
+  & .settings-panel {
+    background: linear-gradient(color-mix(in srgb, var(--field) 16%, white), color-mix(in srgb, var(--field) 45%, white));
+  }
+  & .xbox-theme-label { display: inline; }
+  & .settings-toggle-button, & .xbox-view-toggle, & .xbox-open:is([href], button) {
+    display: inline-flex;
+    align-items: center;
+    position: static;
+    min-height: 44px;
+    width: auto;
+    height: auto;
+    padding: 0 .35em;
+    gap: .55em;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    box-shadow: none;
+    color: #fff;
+    cursor: pointer;
+    opacity: 1;
+    font: 400 var(--control-font)/1.2 var(--console-font);
+    text-shadow: 0 1px 2px var(--dark);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  & .site-settings :is(button, a):is(:hover, :focus-visible, [aria-expanded="true"]) {
+    background: color-mix(in srgb, var(--dark) 50%, transparent);
+    color: white;
+  }
+  & .xbox-open { margin-left: auto; }
+  & .xbox-key {
+    display: grid;
+    place-items: center;
+    width: var(--key-size);
+    height: var(--key-size);
+    border-radius: 50%;
+    background: radial-gradient(ellipse 60% 30% at 50% 15%, #fffc, transparent),
+      radial-gradient(circle at 50% 61%, var(--key-light, #ffec00) 32%, var(--key-dark, #ffb500) 74%);
+    box-shadow: inset 0 1px 2px white, inset 0 -2px 2px #0006, 0 2px 4px #091808ca;
+    color: #121309;
+    font: 600 calc(var(--key-size) * .8)/1 "Barlow Semi Condensed", sans-serif;
+    text-shadow: 0 1px 1px #ffffffa0;
+  }
+  & .xbox-view-toggle { --key-light: #59acff; --key-dark: #0348de; }
+  & .xbox-open { --key-light: #b3ff29; --key-dark: #50ac00; }
+
+  & .site-nav :is(a, summary) { text-transform: lowercase; }
 }
 
-/* Mid-width desktop: the full stacks don't fit, so the shell slims down —
-   narrower sheets, no outer decor inset, one content column, no preview. */
-@media (min-width: 841px) and (max-width: 1239px) {
+@media (min-width: 841px) {
   body[data-style-mode="xbox360"] {
-    --xbox-blade-width: 96px;
-    --xbox-blade-step: 36px;
-    --xbox-label-inset: 28px;
-    --xbox-left-stack-inset: 12px;
-    --xbox-right-stack-inset: 12px;
-    --xbox-left-offset: 44px;
-    --xbox-right-offset: 116px;
-    --xbox-parked-label-inset: 27px;
-    /* The left-bowing mask hides the first part of each upcoming blade box.
-       Keep the label centered on the exposed silver face at this breakpoint
-       instead of pulling it left into the active pane. */
-    --xbox-upcoming-label-inset: 36px;
-  }
+    /* Where the content starts on each side, and where the first and the next
+       blade labels go. These follow the seams in scripts/build-blades.mjs. */
+    --blades: url("./assets/xbox360/blades-home.svg?_site_release=20261223T165140Z");
+    --left: 9vw;
+    --right: 12.2vw;
+    --left-label: 6.05vw;
+    --left-step: 3.9vw;
+    --right-label: 4.1vw;
+    --right-step: 2.86vw;
+    &[data-xbox-page="thoughts"] {
+      --blades: url("./assets/xbox360/blades-thoughts.svg?_site_release=20261223T165140Z");
+      --left: 12vw;
+      --right: 12vw;
+      --left-label: 5.75vw;
+      --left-step: 3.65vw;
+      --right-label: 5.75vw;
+      --right-step: 3.65vw;
+    }
+    &[data-xbox-page="pictures"] {
+      --blades: url("./assets/xbox360/blades-pictures.svg?_site_release=20261223T165140Z");
+      --left: 12.2vw;
+      --right: 9vw;
+      --left-label: 4.1vw;
+      --left-step: 2.86vw;
+      --right-label: 6.05vw;
+      --right-step: 3.9vw;
+    }
+    &[data-xbox-page="links"] {
+      --blades: url("./assets/xbox360/blades-links.svg?_site_release=20261223T165140Z");
+      --left: 13.4vw;
+      --right: 5.8vw;
+      --left-label: 1.7vw;
+      --left-step: 3.13vw;
+    }
 
-  body[data-style-mode="xbox360"]:has(.site-nav > a:nth-child(2)[aria-current="page"]) {
-    --xbox-left-offset: 80px;
-    --xbox-right-offset: 80px;
-  }
+    height: 100vh;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 78% 74% at 14% 152%, transparent 99%, #fff4 99.5%, transparent 103%),
+      radial-gradient(ellipse 76% 84% at 88% 156%, transparent 97%, #fff3 99%, transparent 102%),
+      radial-gradient(ellipse 84% 82% at 100% 95%, transparent 96%, #fff2 98%, transparent 103%),
+      linear-gradient(90deg, var(--dark) calc(var(--left) - 3vw), transparent calc(var(--left) + 1.5vw) calc(100% - var(--right) - 1.5vw), var(--dark) calc(100% - var(--right) + 3vw)),
+      radial-gradient(ellipse 62% 44% at 50% 48%, var(--glow), transparent),
+      linear-gradient(100deg, transparent 40%, #ffffff14 56%, transparent 70%),
+      linear-gradient(var(--shade), var(--deep) 4%, var(--shade) 10%, var(--field-edge) 15%, var(--field) 32% 72%, var(--field-edge) 86%, var(--shade) 91%, var(--dark));
+    &::before { background: var(--blades) center / 100% 100% no-repeat; }
 
-  body[data-style-mode="xbox360"]:has(.site-nav > a:nth-child(3)[aria-current="page"]) {
-    --xbox-left-offset: 116px;
-    --xbox-right-offset: 44px;
-  }
+    /* The links lie over the drawn blades and are cut to the same curve. The
+       right side is mirrored, as in the drawing. */
+    & .site-nav { display: block; margin: 0; }
+    & .site-nav > a, & .site-nav > .nav-dropdown > summary {
+      position: fixed;
+      top: 0;
+      z-index: 12;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      width: calc(var(--step) + 2.42vw);
+      height: 100vh;
+      padding: 24vh 0 0 2.3vw;
+      clip-path: polygon(1.25vw 0, 1.86vw 12.5%, 2.25vw 25%, 2.42vw 37.5%, 2.38vw 50%, 2.11vw 62.5%, 1.63vw 75%, .92vw 87.5%, 0 100%,
+        calc(100% - 2.42vw) 100%, calc(100% - 1.5vw) 87.5%, calc(100% - .79vw) 75%, calc(100% - .31vw) 62.5%, calc(100% - .04vw) 50%,
+        100% 37.5%, calc(100% - .17vw) 25%, calc(100% - .56vw) 12.5%, calc(100% - 1.17vw) 0);
+      margin: 0 calc(-2.36vw - var(--step) / 2);
+      color: #363535;
+      font: 400 clamp(20px, 2.3vw, 48px)/1 var(--console-font);
+      letter-spacing: .02em;
+      text-shadow: 0 1px 0 #fff8;
+      writing-mode: vertical-rl;
+      &[data-xbox-side="left"] {
+        --step: var(--left-step);
+        left: calc(var(--left-label) + var(--blade) * var(--step));
+      }
+      &[data-xbox-side="right"] {
+        --step: var(--right-step);
+        right: calc(var(--right-label) + (3 - var(--blade)) * var(--step));
+        &, & .xbox-blade-label { scale: -1 1; }
+      }
+      &[aria-current="page"] { color: var(--xbox-ink); }
+      &:is(:hover, :focus-visible) .xbox-blade-label {
+        color: #101b00;
+        text-shadow: 0 0 6px white;
+        text-decoration: underline;
+      }
+      &:focus-visible .xbox-blade-label { outline: 2px solid; outline-offset: 5px; border-radius: 2px; }
+    }
+    & .site-nav > a:nth-child(1) { --blade: 0; }
+    & .site-nav > a:nth-child(2) { --blade: 1; }
+    & .site-nav > a:nth-child(3) { --blade: 2; }
+    & .site-nav > .nav-dropdown > summary { --blade: 3; }
 
-  body[data-style-mode="xbox360"]:has(.site-nav > a:nth-child(4)[aria-current="page"]) {
-    --xbox-left-offset: 152px;
-    --xbox-right-offset: 44px;
-  }
-
-  body[data-style-mode="xbox360"]:has(.nav-dropdown > summary[aria-current="page"]) {
-    --xbox-left-offset: 152px;
-    --xbox-right-offset: 0px;
-  }
-
-  body[data-style-mode="xbox360"] .site-nav > a,
-  body[data-style-mode="xbox360"] .nav-dropdown > summary,
-  body[data-style-mode="xbox360"] .site-nav > .xbox-blade-label-overlay {
-    font-size: 1.42rem;
-  }
-
-  body[data-style-mode="xbox360"] main > section#work {
-    display: block;
-  }
-
-  body[data-style-mode="xbox360"] main.home-note-window > section#work > ul > li {
-    --xbox-work-art-size: clamp(96px, 9vw, 116px);
-    min-height: calc(var(--xbox-work-art-size) + 24px);
-    padding-left: calc(var(--xbox-work-art-size) + 30px);
-  }
-
-  body[data-style-mode="xbox360"] main.home-note-window > section#work > ul > li::before {
-    height: var(--xbox-work-art-size);
-    width: var(--xbox-work-art-size);
-  }
-
-  body[data-style-mode="xbox360"] .xbox-preview {
-    display: none;
+    & .brand, & .site-settings {
+      position: fixed;
+      left: var(--left);
+      right: var(--right);
+      box-sizing: border-box;
+      padding: 0 2.2vw;
+    }
+    & .brand {
+      top: 3.6vh;
+      height: 10vh;
+      min-height: 0;
+      border-radius: 1vw 1vw 2.2vw 2.2vw;
+      background: radial-gradient(ellipse 64% 340% at 48% 336%, transparent 98.6%, #ffffff2e 99.4%, transparent 101%),
+        linear-gradient(#ffffff52, #ffffff1f 44%, transparent 62%),
+        linear-gradient(105deg, color-mix(in srgb, var(--bar) 70%, transparent) 30%, color-mix(in srgb, var(--bar-light) 50%, transparent) 62%, color-mix(in srgb, var(--bar) 70%, transparent));
+      box-shadow: inset 0 1px 0 #ffffff80, inset 0 -1px 0 #ffffff59, inset 0 -10px 16px color-mix(in srgb, var(--dark) 20%, transparent), 0 5px 9px color-mix(in srgb, var(--dark) 27%, transparent);
+      filter: none;
+      mask: none;
+      color: #f6f9f4;
+      font: 400 clamp(24px, min(2.8vw, 6vh), 62px)/1.1 var(--console-font);
+      text-shadow: 0 .06em .06em var(--dark);
+      letter-spacing: .02em;
+    }
+    & .site-settings {
+      top: auto;
+      bottom: 3.6vh;
+      height: max(48px, 8.8vh);
+      border-radius: 2.2vw 2.2vw 1vw 1vw;
+      background: linear-gradient(color-mix(in srgb, var(--dark) 45%, transparent), transparent 30%, #ffffff17 78%, #ffffff30),
+        linear-gradient(105deg, color-mix(in srgb, var(--bar) 85%, transparent) 35%, color-mix(in srgb, var(--bar-light) 70%, transparent) 70%, color-mix(in srgb, var(--bar) 85%, transparent));
+      box-shadow: inset 0 1px 0 #ffffff70, inset 0 -1px 0 #ffffff40, 0 -3px 8px color-mix(in srgb, var(--dark) 22%, transparent);
+    }
+    & .settings-panel {
+      left: calc(var(--left) + 2vw);
+      right: auto;
+      top: auto;
+      bottom: calc(max(48px, 8.8vh) + 4.6vh);
+    }
+    & main {
+      position: fixed;
+      /* desktop-window.js leaves the Windows 95 window position inline. */
+      inset: 15.2vh calc(var(--right) + 1.3vw) calc(max(48px, 8.8vh) + 5vh) calc(var(--left) + 1.3vw) !important;
+      width: auto !important;
+      height: auto !important;
+      box-sizing: border-box;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, var(--dark) 50%, transparent) transparent;
+    }
   }
 }
 
 @media (max-width: 840px) {
   body[data-style-mode="xbox360"] {
     --xbox-blade-tint: 14%;
-    --xbox-mobile-blade-height: 46px;
+    --control-font: 17px;
+    --key-size: 24px;
+    --xbox-mobile-blade-height: clamp(44px, 5.3vh, 46px);
     background:
       radial-gradient(ellipse 130% 56% at 50% 0%, rgba(255, 255, 255, 0.5), transparent 62%),
       linear-gradient(180deg, #e2e6dd 0%, #c9d0c1 46%, #a9b3a1 100%);
@@ -4922,7 +3909,7 @@ body[data-style-mode="xbox360"] .tweet-profile-image {
     border-radius: 0;
     filter: drop-shadow(0 2px 0 rgba(7, 33, 2, 0.72)) drop-shadow(0 6px 7px rgba(0, 18, 0, 0.24));
     flex: 0 0 52px;
-    font-size: clamp(1.35rem, 4.2vw, 1.6rem);
+    font-size: 26px;
     margin: 0 2px;
     min-height: 52px;
     order: 0;
@@ -4955,16 +3942,6 @@ body[data-style-mode="xbox360"] .tweet-profile-image {
     width: auto !important;
   }
 
-  body[data-style-mode="xbox360"] main > ul.xbox-link-grid {
-    gap: 10px;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  body[data-style-mode="xbox360"] main > ul.xbox-link-grid > li > a,
-  body[data-style-mode="xbox360"] main > ul.xbox-link-grid > li > a:visited {
-    min-height: 88px;
-  }
-
   body[data-style-mode="xbox360"] main > section > ul {
     padding: 4px 7px;
   }
@@ -4979,17 +3956,6 @@ body[data-style-mode="xbox360"] .tweet-profile-image {
     left: 8px;
     top: 10px;
     width: 64px;
-  }
-
-  body[data-style-mode="xbox360"] main.home-note-window > section#work > ul > li {
-    --xbox-work-art-size: clamp(104px, 22vw, 144px);
-    min-height: calc(var(--xbox-work-art-size) + 20px);
-    padding-left: calc(var(--xbox-work-art-size) + 26px);
-  }
-
-  body[data-style-mode="xbox360"] main.home-note-window > section#work > ul > li::before {
-    height: var(--xbox-work-art-size);
-    width: var(--xbox-work-art-size);
   }
 
   body[data-style-mode="xbox360"] .site-nav > .xbox-home-blade {
@@ -5018,7 +3984,6 @@ body[data-style-mode="xbox360"] .tweet-profile-image {
       linear-gradient(0deg, color-mix(in srgb, var(--xbox-patch) var(--xbox-blade-tint), transparent), color-mix(in srgb, var(--xbox-patch) var(--xbox-blade-tint), transparent)),
       linear-gradient(180deg, #fafbf8 0%, #e9ede4 30%, #cfd6c8 64%, #a9b3a0 100%);
     border: 0;
-    border: 0;
     border-radius: 0;
     box-shadow:
       inset 0 2px 2px rgba(255, 255, 255, 0.9),
@@ -5034,7 +3999,6 @@ body[data-style-mode="xbox360"] .tweet-profile-image {
     filter: drop-shadow(0 3px 2px rgba(12, 24, 8, 0.38));
     padding: 0 18px;
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
-    text-transform: uppercase;
     width: 100%;
     -webkit-mask-image: var(--xbox-mobile-blade-mask);
     -webkit-mask-position: center;
@@ -5051,8 +4015,8 @@ body[data-style-mode="xbox360"] .tweet-profile-image {
     background:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C25 2 75 2 97 9 Q99 11 99 18 V82 Q99 96 94 97 C68 99 32 99 6 97 Q1 96 1 82 V18 Q1 11 3 9 Z' fill='none' stroke='rgba(21,54,9,0.86)' stroke-width='.65'/%3E%3Cpath d='M3.8 10 C26 4 74 4 96.2 10 Q98 12 98 19 V81 Q98 93 93 94 C67 96 33 96 7 94 Q2 93 2 81 V19 Q2 12 3.8 10 Z' fill='none' stroke='rgba(255,255,255,0.9)' stroke-width='.35'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
       linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0 8%, rgba(255, 255, 255, 0.22) 30%, rgba(255, 255, 255, 0) 55%, rgba(0, 0, 0, 0.16) 100%),
-      linear-gradient(180deg, color-mix(in srgb, var(--xbox-accent) 42%, #f6ffda) 0%, color-mix(in srgb, var(--xbox-accent) 88%, #eaffc0) 26%, var(--xbox-accent) 52%, var(--xbox-accent-dark) 100%);
-    color: #13290a;
+      linear-gradient(180deg, color-mix(in srgb, var(--xbox-accent) 42%, #f6ffda) 0%, color-mix(in srgb, var(--xbox-accent) 88%, #eaffc0) 36%, var(--xbox-accent) 74%, var(--xbox-accent-dark) 140%);
+    color: var(--xbox-ink);
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
   }
 
@@ -5075,415 +4039,459 @@ body[data-style-mode="xbox360"] .tweet-profile-image {
     z-index: 43;
   }
 
-  body[data-style-mode="xbox360"] .site-nav > a:nth-child(4) {
-    order: 24;
-    padding-left: 34px;
-    z-index: 42;
-  }
-
   body[data-style-mode="xbox360"] .site-nav > .nav-dropdown {
     order: 25;
     z-index: 41;
   }
 
   body[data-style-mode="xbox360"] .site-nav > .nav-dropdown > summary {
-    padding-left: 38px;
+    padding-left: 32px;
   }
 
   body[data-style-mode="xbox360"] .xbox-blade-label {
     padding: 5px 14px;
   }
 
-  body[data-style-mode="xbox360"] .nav-dropdown ul {
-    bottom: calc(262px + env(safe-area-inset-bottom));
-    box-sizing: border-box;
-    left: 16px;
-    margin: 0;
-    max-height: 40vh;
-    min-width: 0;
-    overflow: auto;
-    position: fixed;
-    right: 16px;
-    top: auto;
-    width: auto;
-    z-index: 70;
-  }
-
   body[data-style-mode="xbox360"] .site-footer {
     display: none;
   }
 
-  body[data-style-mode="xbox360"] .settings-toggle-button {
-    height: 40px;
-    position: fixed;
-    right: 16px;
-    top: 16px;
-    width: 40px;
-  }
-
-  body[data-style-mode="xbox360"] .settings-panel {
-    bottom: auto;
-    max-height: 50vh;
-    overflow: auto;
-    position: fixed;
-    right: 14px;
-    top: 64px;
-    z-index: 80;
-  }
-}
-
-/* Blades concept: compact project menu and a single command strip. */
-.xbox-preview-display { display: flex; flex-direction: column; gap: 12px; }
-body[data-style-mode="xbox360"] .xbox-preview-display {
-  color: inherit;
-  text-decoration: none;
-  border-radius: 5px;
-}
-body[data-style-mode="xbox360"] .xbox-preview-display[href] { cursor: pointer; }
-body[data-style-mode="xbox360"] .xbox-preview-display[href]:hover .xbox-preview-art {
-  border-color: #e0f4b2;
-}
-body[data-style-mode="xbox360"] .xbox-preview-links:empty { display: none; }
-body[data-style-mode="xbox360"] .settings-toggle-button { display: inline-flex; align-items: center; gap: 10px; }
-body[data-style-mode="xbox360"] .xbox-theme-y {
-  display: inline-grid; place-items: center;
-  width: 28px; height: 28px; flex: 0 0 28px;
-  border-radius: 50%; border: 1px solid #8b6b0c;
-  background: radial-gradient(circle at 35% 25%, #fff4a5, #e7c72b 55%, #aa8112);
-  color: #fffde0; font: 600 22px/1 "Trebuchet MS", sans-serif;
-  text-shadow: 0 1px 2px #795c08;
-  box-shadow: inset 0 1px 1px #ffffd1, 0 2px 3px #18370c80;
-}
-@media (min-width: 841px) {
-  body[data-style-mode="xbox360"]::after {
-    left: calc(var(--xbox-left-offset) + 2px);
-    right: calc(var(--xbox-right-offset) + 2px);
-  }
-  body[data-style-mode="xbox360"] .site-nav > .xbox-home-blade {
-    left: var(--xbox-left-stack-inset); right: auto;
-  }
-  body[data-style-mode="xbox360"] .site-nav > a::before,
-  body[data-style-mode="xbox360"] .site-nav > .nav-dropdown > summary::before,
-  body[data-style-mode="xbox360"] .site-nav > a::after,
-  body[data-style-mode="xbox360"] .site-nav > .nav-dropdown > summary::after {
-    /* Carry the paint and its hem beyond the viewport; the shifted second
-       mask must not expose a horizontal strip at the bottom corners. */
-    inset: 0 0 -16px;
+  body[data-style-mode="xbox360"] {
+    & .site-settings {
+      position: static;
+      flex: 0 0 auto;
+      order: 15;
+      justify-content: space-between;
+      margin: 6px 2px 0;
+      padding: 0 1.8vw;
+      max-width: none;
+      border-radius: 12px;
+      background: linear-gradient(color-mix(in srgb, var(--bar) 70%, #8a8a5a), color-mix(in srgb, var(--bar) 60%, var(--dark)));
+      box-shadow: inset 0 1px 2px #fffc, 0 1px 3px var(--dark);
+    }
+    & .settings-toggle-button, & .xbox-view-toggle { gap: .38em; padding: 0 .2em; }
+    & .xbox-open:is([href], button) { display: none; }
+    & .settings-panel {
+      position: fixed;
+      z-index: 80;
+      left: 14px;
+      right: auto;
+      bottom: calc(4 * var(--xbox-mobile-blade-height) + 66px + env(safe-area-inset-bottom));
+      max-height: 50vh;
+      overflow: auto;
+    }
   }
 }
 
-@media (min-width: 841px) {
-  body[data-style-mode="xbox360"]:has(.home-note-window) {
-    --xbox-cap-parked-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M80 -3 H100 V103 H30 C54 84 69 72 47 65 Q38 63 38 59 V20 Q38 18 51 18 H70 Q82 18 80 15 Z'/%3E%3C/svg%3E");
-    --xbox-cap-right-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M4 0 H58 L51 16 Q49 19 64 19 H84 Q96 19 97 22 V64 C70 64 48 67 34 76 Q21 87 14 100 H4 Z'/%3E%3C/svg%3E");
+@media (max-width: 360px) {
+  body[data-style-mode="xbox360"] { --control-font: 15px; }
+}
+
+/* A phone held sideways has one row of blades. */
+@media (max-width: 840px) and (max-height: 520px) {
+  body[data-style-mode="xbox360"] {
+    min-height: 0;
+    & main { padding-block: 6px; }
+    & .site-nav { display: flex; order: 20; gap: 0; margin: 5px 0 0; }
+    & .site-nav > a:nth-child(n), & .site-nav > .nav-dropdown, & .site-nav > .nav-dropdown > summary {
+      flex: 1;
+      width: auto;
+      padding: 0;
+      margin: 0;
+      justify-content: center;
+      font-size: 17px;
+    }
+    & .xbox-blade-label { padding: 0; }
+    & .settings-panel { bottom: 108px; }
   }
 }
 
-.xbox-project-select, .xbox-theme-label, .xbox-theme-y, .xbox-project-back, .xbox-mobile-project-link, .xbox-project-quick-links, .xbox-project-expand { display: none; }
-@media (max-width: 840px) {
-  body[data-style-mode="xbox360"] main.home-note-window > section#work > ul > li {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(84px, 24%) 44px;
-    align-items: center;
-  }
-  body[data-style-mode="xbox360"] .xbox-project-quick-links {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 4px 6px;
-  }
-  body[data-style-mode="xbox360"] .xbox-project-quick-links a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    color: #173c0c;
-    font: 600 15px/1.2 "Trebuchet MS", sans-serif;
-    text-decoration: none;
-    opacity: .5;
-    gap: 6px;
-  }
-  body[data-style-mode="xbox360"] .xbox-project-quick-links a::after {
-    content: "";
-    flex: 0 0 12px;
-    width: 12px;
-    height: 12px;
-    background: currentColor;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M14 3h7v7M21 3 10 14M10 4H4v16h16v-6'/%3E%3C/svg%3E") center / contain no-repeat;
-  }
-  body[data-style-mode="xbox360"] .xbox-project-expand {
-    display: block;
-    width: 44px;
-    min-height: 48px;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    color: #173c0c;
-    font-size: 0;
-    cursor: pointer;
-  }
-  body[data-style-mode="xbox360"] .xbox-project-expand::before {
-    content: "";
-    display: block;
-    width: 28px;
-    height: 24px;
-    margin: auto;
-    background: currentColor;
-    clip-path: polygon(0 38%, 59% 38%, 59% 0, 100% 50%, 59% 100%, 59% 62%, 0 62%);
-  }
+/* Project art is shared by the gallery, list and detail view. The first
+   six covers occupy equal squares of a three-by-two sheet. */
+[data-xbox-art="context-engine"], [data-art="context-engine"] { --cover-position: 0 0; }
+[data-xbox-art="security-research"], [data-art="security-research"] { --cover-position: 50% 0; }
+[data-xbox-art="quantum-computing"], [data-art="quantum-computing"] { --cover-position: 100% 0; }
+[data-xbox-art="ai-consciousness"], [data-art="ai-consciousness"] { --cover-position: 0 100%; }
+[data-xbox-art="zuzalu-social-infrastructure"], [data-art="zuzalu-social-infrastructure"] { --cover-position: 50% 100%; }
+[data-xbox-art="academic-research"], [data-art="academic-research"] { --cover-position: 100% 100%; }
+[data-xbox-art="public-goods"], [data-art="public-goods"] {
+  --cover: url("./assets/xbox360/public-goods-midjourney.jpg?_site_release=20261223T165140Z");
+  --cover-size: cover;
 }
-@media (min-width: 600px) and (max-width: 840px) {
-  body[data-style-mode="xbox360"] main.home-note-window > section#work > ul > li {
-    grid-template-columns: minmax(0, 52%) minmax(0, 1fr) 44px;
-  }
-}
-body[data-style-mode="xbox360"] .xbox-work-original { display: none; }
-body[data-style-mode="xbox360"]:has(.home-note-window) {
-  --xbox-core: #72df24;
-  --xbox-accent: #4fc219;
-  --xbox-accent-dark: #235f0b;
-  --xbox-ink: #142909;
-}
-body[data-style-mode="xbox360"] main.home-note-window > section#work > ul {
-  padding: 3px;
-  margin: 0;
-  border: 1px solid #497c2b;
-  border-radius: 6px;
-  background: linear-gradient(100deg, #ffffff18, #285f1325);
-  box-shadow: inset 0 1px 2px #d2f5b580;
-  backdrop-filter: none;
-}
-body[data-style-mode="xbox360"] main.home-note-window > section#work > ul > li,
-body[data-style-mode="xbox360"] main.home-note-window > section#work > ul > li:first-child:not(:hover):not(:focus-within) {
-  --xbox-work-art-size: clamp(40px, 6.3vh, 72px);
-  min-height: 0;
-  height: auto;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  border-bottom: 1px solid #326d2370;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: 0 1px 0 #cbf7a345;
-  color: var(--xbox-ink);
-}
-body[data-style-mode="xbox360"] main.home-note-window > section#work > ul > li::before {
-  width: var(--xbox-work-art-size);
-  height: var(--xbox-work-art-size);
-  top: 7px;
-  left: 7px;
-  border: 1px solid #abd485;
-  border-radius: 0;
-  box-shadow: 0 1px 3px #1d3a1740;
-  pointer-events: none;
-  z-index: 1;
-}
-body[data-style-mode="xbox360"] main.home-note-window > section#work > ul > li::after { display: none; }
-body[data-style-mode="xbox360"] .xbox-project-select {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: 100%;
-  min-height: calc(var(--xbox-work-art-size) + 14px);
-  padding: 8px 12px 8px calc(var(--xbox-work-art-size) + 23px);
-  border: 0;
-  border-radius: 5px;
-  background: transparent;
-  color: inherit;
-  font: 400 clamp(17px, 1.65vw, 25px)/1.2 "Trebuchet MS", sans-serif;
-  text-align: left;
-  cursor: pointer;
-  position: relative;
-}
-body[data-style-mode="xbox360"] .xbox-project-date { font-size: .88em; font-weight: 400; margin-top: 4px; }
-body[data-style-mode="xbox360"] .is-xbox-selected > .xbox-project-select {
-  background: linear-gradient(110deg, #c5e6a6 0%, #b0dd88 40%, #7fbd50 100%);
-  box-shadow: inset 0 0 0 1px #d8f2bd, inset 0 2px 5px #ffffff70, 0 3px 5px #244c2280;
-}
-body[data-style-mode="xbox360"] .xbox-project-select:focus-visible { outline-offset: -3px; }
-body[data-style-mode="xbox360"] .xbox-preview {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 3px 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  backdrop-filter: none;
-}
-body[data-style-mode="xbox360"] .xbox-preview-art {
-  aspect-ratio: 16 / 9;
-  flex-shrink: 0;
-  background: var(--xbox-art-image) var(--xbox-art-position, center) / cover no-repeat;
-  border: 2px solid #53823e;
-  border-radius: 5px;
-  box-shadow: 0 1px 1px #b9ed9070;
-}
-body[data-style-mode="xbox360"] .xbox-preview-title { font-size: clamp(22px, 2.1vw, 30px); }
-body[data-style-mode="xbox360"] .xbox-preview-body { font-size: clamp(17px, 1.55vw, 23px); line-height: 1.38; }
-body[data-style-mode="xbox360"] .xbox-preview-links {
-  display: grid;
-  gap: 10px;
-  margin-top: 0;
-  padding-top: 0;
-}
-body[data-style-mode="xbox360"] .xbox-preview-links a {
-  justify-self: start;
-  color: #15380a;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.4;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
-}
-body[data-style-mode="xbox360"] .xbox-preview-links a::after { content: " ↗"; }
-body[data-style-mode="xbox360"] .xbox-preview-details {
-  margin: 4px 0;
-  padding-left: 1.2em;
-  color: #15380a;
-  font-size: 18px;
-  line-height: 1.4;
-}
-body[data-style-mode="xbox360"] .xbox-preview-details li + li { margin-top: 10px; }
-body[data-style-mode="xbox360"] .xbox-preview-details a::after { content: none; }
-body[data-style-mode="xbox360"] .xbox-preview-links a:hover,
-body[data-style-mode="xbox360"] .xbox-preview-links a:focus-visible {
-  color: #081c03;
-  background: #e1ffc066;
-  text-decoration-thickness: 2px;
+[data-xbox-art="proof-of-human"], [data-art="proof-of-human"] {
+  --cover: url("./assets/xbox360/proof-of-human.webp?_site_release=20261223T165140Z");
+  --cover-size: cover;
 }
 
-body[data-style-mode="xbox360"] .settings-toggle-button .faCog,
-body[data-style-mode="xbox360"] .settings-toggle-button .sr-only { display: none; }
-body[data-style-mode="xbox360"] .xbox-theme-label { display: inline; }
-body[data-style-mode="xbox360"] .settings-toggle-button {
-  width: auto; height: auto; min-height: 44px;
-  padding: 8px 16px; color: #e7f3df;
-  font: 400 21px/1.2 "Barlow Semi Condensed", "Trebuchet MS", sans-serif;
-  text-shadow: 0 1px 2px #1e4213;
+.xbox-project-select, .xbox-project-back, .xbox-mobile-project-link, .xbox-project-quick-links,
+.xbox-project-expand, .xbox-cover-title, .xbox-preview-date, .xbox-page {
+  display: none;
 }
-@media (min-width: 841px) {
-  body[data-style-mode="xbox360"]:has(.home-note-window)::after {
-    background:
-      radial-gradient(ellipse 70% 65% at 50% 45%, #77ed2740, transparent 80%),
-      linear-gradient(100deg, #21550990, transparent 15% 82%, #21550990),
-      linear-gradient(180deg, #205509, #60c52b 22%, #60cd25 64%, #204d10);
-  }
-  body[data-style-mode="xbox360"]:has(.home-note-window) .brand {
-    display: flex; align-items: center; justify-content: flex-start; gap: 20px;
-    padding: 0 30px;
-    min-height: clamp(72px, 11vh, 104px);
-    top: 4.5vh;
-    border: 1px solid #427125;
-    border-radius: 18px 18px 28px 28px;
-    background: linear-gradient(175deg, #97be7370, #4b8e2d 50%, #236204);
-    box-shadow: inset 0 1px 1px #d9f4c650, inset 0 -8px 12px #21540750;
-    filter: none; transform: none; mask: none;
-    font: 400 clamp(22px, 2.5vw, 38px)/1.1 "Trebuchet MS", sans-serif;
-    color: #d7e3cf; text-shadow: 0 2px 2px #25461c;
-  }
-  body[data-style-mode="xbox360"]:has(.home-note-window) .brand::before,
-  body[data-style-mode="xbox360"]:has(.home-note-window) .brand::after { display: none; }
-  body[data-style-mode="xbox360"] main.home-note-window {
-    top: 18vh !important; bottom: 16vh !important;
-    overflow: auto; padding-top: 0; padding-bottom: 6px;
-  }
-  body[data-style-mode="xbox360"] main.home-note-window > section#work {
-    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 22px;
-  }
-  body[data-style-mode="xbox360"] .xbox-preview { min-height: min(58vh, 620px); }
-  body[data-style-mode="xbox360"]:has(.home-note-window) .site-settings {
-    position: fixed;
-    left: calc(var(--xbox-left-offset) + 28px + var(--xbox-home-left-inset));
-    right: calc(var(--xbox-right-offset) + 28px + var(--xbox-home-right-inset));
-    bottom: 4.5vh; top: auto; width: auto;
-    height: 10vh; min-height: 56px;
-    display: flex; flex-direction: row; align-items: center; padding: 0 22px;
-    border-radius: 24px 24px 14px 14px;
-    background: linear-gradient(170deg, #245c11, #468728 60%, #35731c);
-    box-shadow: inset 0 2px 5px #193f1580, 0 1px 1px #9bcc7245;
+
+body[data-style-mode="xbox360"][data-xbox-view] {
+  & .xbox-work-original,
+  & #work > ul > li::before, & #work > ul > li::after { display: none; }
+
+  & #work > ul {
     box-sizing: border-box;
+    margin: 0;
+    padding: 3px;
   }
-  body[data-style-mode="xbox360"] .settings-toggle-button { position: static; }
-  body[data-style-mode="xbox360"] .settings-panel {
-    top: auto; bottom: 16vh;
-    left: calc(var(--xbox-left-offset) + 40px + var(--xbox-home-left-inset));
-    right: auto;
+  & #work > ul > li {
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
   }
-  body[data-style-mode="xbox360"] .site-nav > .xbox-blade-label-overlay {
-    font-weight: 600; text-transform: uppercase; letter-spacing: .07em;
-    font-size: 28px;
+  & .xbox-project-select {
+    display: flex;
+    position: relative;
+    cursor: pointer;
+    color: inherit;
+    width: 100%;
+    border: 0;
+    background: none;
+    font: 500 clamp(17px, 1.8vw, 36px)/1.12 var(--console-font);
   }
-  body[data-style-mode="xbox360"] .site-nav > a,
-  body[data-style-mode="xbox360"] .nav-dropdown > summary {
-    background: linear-gradient(90deg, #71766e, #e1e3de 14%, #b6b9b1 60%, #f0f1ec 90%, #62685e);
+  & .xbox-project-select::before, & .xbox-preview-art::before {
+    content: "";
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--cover, url("./assets/xbox360/covers.webp?_site_release=20261223T165140Z")) var(--cover-position, center) / var(--cover-size, 300% 200%) no-repeat;
   }
-}
-@media (min-width: 841px) and (max-width: 1100px) {
-  body[data-style-mode="xbox360"] main.home-note-window > section#work { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; }
-  body[data-style-mode="xbox360"] .xbox-project-select { font-size: 17px; }
-}
-/* Keep the label size and inset proportional to the narrower blade faces. */
-@media (min-width: 841px) and (max-width: 1239px) {
-  body[data-style-mode="xbox360"]:has(.home-note-window) {
-    --xbox-parked-label-inset: 40px;
-  }
-  body[data-style-mode="xbox360"] .site-nav > .xbox-blade-label-overlay {
-    font-size: 22px;
-    letter-spacing: .05em;
-  }
-  body[data-style-mode="xbox360"] .site-nav[data-xbox-current-index="1"] > .xbox-blade-label-overlay {
-    top: clamp(174px, 24vh, 270px);
-    transform: none;
-    padding-top: 12px;
-    padding-bottom: 12px;
-  }
-}
-@media (max-width: 840px) {
-  body[data-style-mode="xbox360"] main.home-note-window > section#work {
+  & .xbox-project-date { font-size: .88em; margin-top: .16em; }
+  & .xbox-project-select:focus-visible { outline: 3px solid #163d07; outline-offset: 0; }
+
+  & .xbox-preview {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 12px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font: 400 clamp(17px, 1.68vw, 35px)/1.25 var(--console-font);
   }
-  body[data-style-mode="xbox360"] .xbox-preview {
-    display: none;
-    order: -1;
+  & .xbox-preview-display {
+    display: flex;
+    flex-direction: column;
+    gap: .55em;
+    color: inherit;
+    text-decoration: none;
+  }
+  & .xbox-preview-display[href]:hover .xbox-preview-title { text-decoration: underline; }
+  & .xbox-preview-art {
+    aspect-ratio: 16 / 9;
+    display: grid;
+    align-items: center;
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+    border: 2px solid #427829;
+    border-radius: 4px;
+    box-shadow: 0 1px 2px #e5ffd5;
+  }
+  & .xbox-preview-title { font-size: 1.55em; line-height: 1.05; }
+  & .xbox-preview-links { display: grid; gap: .32em; }
+  & .xbox-preview-links:empty { display: none; }
+  & .xbox-preview-links a {
+    color: inherit;
+    text-underline-offset: 3px;
+    font-weight: 600;
+  }
+  & .xbox-preview-links a:hover { text-decoration-thickness: 2px; }
+  & .xbox-preview-details {
     margin: 0;
-    position: static;
+    padding-left: 1.1em;
+    font-size: max(15px, .74em);
+    line-height: 1.35;
+    &:empty { display: none; }
+    & li + li { margin-top: .35em; }
+    & a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
   }
-  body[data-style-mode="xbox360"]:has(.home-note-window) .brand {
-    padding-right: 158px;
-    font-size: clamp(18px, 4.2vw, 25px);
+}
+
+/* List */
+body[data-style-mode="xbox360"][data-xbox-view="list"] {
+  --thumb: clamp(44px, 8.7vh, 110px);
+  & #work > ul > li {
+    border-bottom: 1px solid #2d5b216b;
+    border-radius: 0;
+    box-shadow: 0 1px 0 #edffdf60;
   }
-  body[data-style-mode="xbox360"] .settings-toggle-button {
-    top: 19px;
-    right: 22px;
-    height: 34px;
-    min-height: 34px;
-    width: auto;
-    padding: 4px 10px 4px 5px;
-    gap: 7px;
-    border: 1px solid #d5eeae75;
-    border-radius: 18px;
-    background: linear-gradient(180deg, #b8de8b45, #24580c45);
-    box-shadow: inset 0 1px 1px #efffc340, 0 1px 2px #25490c50;
-    font-size: 14px;
-    color: #f3f9e7;
+  & .xbox-project-select {
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    min-height: calc(var(--thumb) + 1.45vh);
+    padding: .22em .38em .22em calc(var(--thumb) + 1.05em);
+    border-radius: .32em;
   }
-  body[data-style-mode="xbox360"] .xbox-theme-y {
-    width: 24px;
-    height: 24px;
-    flex-basis: 24px;
-    font-size: 19px;
+  & .xbox-project-select::before {
+    position: absolute;
+    width: var(--thumb);
+    left: .4em;
   }
-  body[data-style-mode="xbox360"] .xbox-preview-links { padding-top: 0; }
-  body[data-style-mode="xbox360"].xbox-project-open .site-header,
-  body[data-style-mode="xbox360"].xbox-project-open .site-settings,
-  body[data-style-mode="xbox360"].xbox-project-open #work > ul { display: none; }
-  body[data-style-mode="xbox360"].xbox-project-open main.home-note-window {
+  & .is-xbox-selected > .xbox-project-select {
+    background: linear-gradient(#ffffff59, #fff0 52%), linear-gradient(100deg, #ffffffa6, #ffffff66 42%, #ffffff2e);
+    box-shadow: inset 0 0 0 2px #f4ffe8d9, inset 0 0 12px #fff8, 0 3px 6px #17430699;
+  }
+}
+
+/* Covers */
+body[data-style-mode="xbox360"][data-xbox-view="gallery"] {
+  & #work > ul {
+    --columns: 3;
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    gap: 1.6vh 1.1vw;
+    padding: 1.15vw;
+  }
+  & .xbox-project-date, & .xbox-full-title { display: none; }
+  & .xbox-cover-title { display: inline; }
+  & .xbox-project-select {
+    flex-direction: column;
+    align-items: center;
+    gap: .42em;
+    padding: 0;
+    font: 500 clamp(15px, 1.52vw, 32px)/1.12 "Barlow Semi Condensed", sans-serif;
+    text-align: center;
+  }
+  & .xbox-project-select::before { box-shadow: 0 1px 2px #182f0e55; }
+  & .xbox-project-select:focus-visible { outline: none; box-shadow: none; }
+  & .xbox-project-select:focus-visible::before { outline: 3px solid #163d07; outline-offset: max(5px, .59vw); }
+  & .is-xbox-selected > .xbox-project-select::before {
+    border-radius: 2px;
+    box-shadow: 0 0 0 2px #484b45, 0 0 0 .43vw #d8d9d8, 0 0 0 .49vw #fff,
+      0 0 0 .59vw #888, 0 .45vw .6vw .51vw #21361785;
+  }
+}
+
+@media (min-width: 841px) {
+  body[data-style-mode="xbox360"][data-xbox-view] {
+    & main.home-note-window { overflow: visible; }
+    & main.home-note-window > section#work {
+      display: grid;
+      align-items: stretch;
+      height: 100%;
+      grid-template: minmax(0, 1fr) clamp(24px, 3.5vh, 44px) / minmax(0, 1.18fr) minmax(0, 1fr);
+      column-gap: 1.4vw;
+    }
+    & #work > ul { container-type: size; }
+    & .xbox-page {
+      display: grid;
+      place-items: center;
+      grid-area: 2 / 1;
+      z-index: 1;
+      justify-self: end;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 60px;
+      padding: 0;
+    }
+    & .xbox-page::before {
+      content: "";
+      border-inline: .9vw solid transparent;
+      border-top: .8vw solid #254c1c;
+      filter: drop-shadow(0 2px 1px #fff);
+    }
+    & .xbox-page:hover::before { border-top-color: white; }
+    & .xbox-page.at-end::before { transform: rotate(180deg); }
+    & #work > ul, & .xbox-preview {
+      overflow: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #2a581a80 transparent;
+      scroll-snap-type: y proximity;
+    }
+    & #work > ul > li { scroll-snap-align: start; }
+    & .xbox-preview {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      box-sizing: border-box;
+      padding: .65vw;
+    }
+    & .xbox-preview-title { font-weight: 600; }
+    & .xbox-preview-display { gap: .62em; }
+    & .xbox-preview-links {
+      margin-top: auto;
+      padding-top: .65em;
+    }
+    & .xbox-preview-links > a {
+      display: flex;
+      align-items: center;
+      gap: .5em;
+      padding: .38em .65em;
+      min-height: 44px;
+      box-sizing: border-box;
+      line-height: 1.14;
+      border: 1px solid #21401580;
+      border-radius: .38em;
+      box-shadow: inset 0 2px 3px #fff9, 0 2px 3px #193d1266;
+      text-decoration: none;
+      font-size: clamp(16px, 1.55vw, 32px);
+      font-weight: 400;
+    }
+    & .xbox-preview-links > a::before {
+      content: "";
+      /* Safari needs the width too, or it measures the button without its icon. */
+      flex: 0 0 1.45em;
+      width: 1.45em;
+      height: 1.45em;
+      background: radial-gradient(ellipse 60% 40% at 50% 15%, #fff9, transparent),
+        radial-gradient(circle at 50% 42%, transparent 44%, #00143499 70%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%239ccb24' d='M4 7l13-5 7 4-1 4-6 2-6 7 2 4-5-2-6-8zM13 24l6-1 10 7-4 5-3 6-5 4v-7l-4-7zM28 0l7 1-5 6h-3zM48 8l-10 4-3 5 8 3-8 1-3 7 5 3 2 9 11-8z'/%3E%3C/svg%3E") center / contain,
+        radial-gradient(circle at 40% 30%, #78d4f8, #0053aa 74%);
+      border-radius: 50%;
+      box-shadow: 0 2px 3px #18241380;
+    }
+    & .xbox-preview-links > a[href*="github.com"]::before {
+      border-radius: 3px;
+      height: 1.15em;
+      background: linear-gradient(170deg, #ffdc49 15%, #fff7cc 17%, #ffdd34 26%, #e4a503);
+      border: 1px solid #aa7601;
+      clip-path: polygon(0 0, 36% 0, 46% 12%, 100% 12%, 100% 100%, 0 100%);
+      transform: skewY(-5deg);
+    }
+    & .xbox-preview-links > a:hover, & .xbox-preview-links > a:focus-visible {
+      filter: brightness(1.1);
+      outline: 2px solid #fcfff2;
+    }
+  }
+  body[data-style-mode="xbox360"][data-xbox-view="gallery"] {
+    & main.home-note-window > section#work {
+      grid-template-columns: minmax(0, 1.64fr) minmax(0, 1fr);
+      column-gap: .5vw;
+    }
+    /* Two rows of covers and the top of the third, whatever the screen shape. */
+    & #work > ul {
+      grid-area: 1 / 1 / -1 / 2;
+      grid-auto-rows: max-content;
+      gap: .7em 0;
+      padding: .75vw 0;
+      font-size: clamp(15px, 1.52vw, 32px);
+      scroll-padding: .75vw;
+    }
+    & .xbox-project-select::before { width: min(13.7vw, 100cqw / 3 - 2.6vw, 41cqh - 2.4em); }
+    & .xbox-preview {
+      /* The clear border keeps scrolled text inside the drawn silver edge. */
+      border: 8px solid transparent;
+      background: url("./assets/xbox360/panel.svg?_site_release=20261223T165140Z") border-box center / 100% 100% no-repeat;
+      color: #2b2a2a;
+      font-size: clamp(16px, min(1.52vw, 2.9vh), 34px);
+      padding: calc(4vh - 8px) calc(2.1vw - 8px) .8vh;
+    }
+    & .xbox-preview .tweet-item { background: #ffffff8c; border-color: #8f958b; box-shadow: none; }
+    & .xbox-preview-date { display: block; color: #444; }
+    & .xbox-preview-art { display: none; }
+    & .xbox-preview-links:not(:empty) { border-top: 1px solid #8a8b86; }
+    & .xbox-preview-links > a {
+      background: linear-gradient(#f6f7f4, #e3e5e0 48%, #d3d6cf 52%, #dfe2db);
+      border-color: #8f958b;
+      box-shadow: inset 0 0 0 1px #fffc, 0 1px 3px #20301840;
+      min-height: max(44px, 7.8vh);
+    }
+    & .xbox-preview-links > a::after {
+      content: "";
+      margin-left: auto;
+      border-left: .55em solid #595b55;
+      border-block: .4em solid transparent;
+    }
+  }
+  body[data-style-mode="xbox360"][data-xbox-view="list"] {
+    & #work > ul { padding: 0 .35vw; }
+    & #work > ul > li { --thumb: clamp(40px, 14cqh, 126px); }
+    & .xbox-project-select {
+      min-height: calc(100cqh / 6 - 1px);
+      font-size: clamp(16px, min(1.72vw, 4.6cqh), 36px);
+      font-weight: 400;
+    }
+    & .xbox-preview-title { display: none; }
+    & .xbox-preview { font-size: clamp(16px, min(1.68vw, 2.8vh), 34px); }
+    & .xbox-preview-art { aspect-ratio: auto; height: min(15vw, 23.5vh); }
+    & .xbox-preview-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: .5em;
+    }
+    & .xbox-preview-links > a {
+      background: linear-gradient(#ffffff26, #fff0 55%), #17500aa6;
+      border-color: #0f3d05b3;
+      box-shadow: inset 0 0 0 1px #d2f7ae66, 0 1px 0 #d2f7ae66;
+      color: white;
+      text-shadow: 0 1px 2px #18350d;
+      min-height: max(44px, 6.5vh);
+    }
+    /* Plain line icons, as in the console's own list view. */
+    & .xbox-preview-links > a:is(a, [href*="github.com"])::before {
+      height: 1.45em;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      clip-path: none;
+      transform: none;
+      background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eef8e6' stroke-width='1.5'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cellipse cx='12' cy='12' rx='4.3' ry='9.5'/%3E%3Cpath d='M2.5 12h19M4 7h16M4 17h16'/%3E%3C/svg%3E");
+    }
+    & .xbox-preview-links > a[href*="github.com"]::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eef8e6' stroke-width='2'%3E%3Cpath d='M7 6l-5.5 6L7 18M17 6l5.5 6L17 18M14 4l-4 16'/%3E%3C/svg%3E");
+    }
+  }
+}
+
+@media (max-width: 840px) {
+  body[data-style-mode="xbox360"][data-xbox-view] {
+    & .xbox-preview { display: none; position: static; font-size: 19px; }
+    & .xbox-preview-date { display: block; font-size: .9em; }
+    & .xbox-preview-links a { font-size: 18px; }
+    & .xbox-preview-links > a::after { content: " ↗"; }
+    & .xbox-preview-links > a { line-height: 1.25; padding-block: 10px; }
+    & .xbox-preview-details { font-size: 18px; line-height: 1.45; }
+  }
+  body[data-style-mode="xbox360"][data-xbox-view="gallery"] {
+    & #work > ul { gap: 18px 14px; padding: 6px; }
+    & .xbox-project-select { font-size: clamp(15px, 4.4vw, 20px); }
+    & .is-xbox-selected > .xbox-project-select::before {
+      box-shadow: 0 0 0 1px #333, 0 0 0 4px #fff, 0 0 0 5px #777, 0 4px 8px 3px #0005;
+    }
+  }
+  body[data-style-mode="xbox360"][data-xbox-view="list"] {
+    --thumb: clamp(40px, 13vw, 68px);
+    & #work > ul > li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(84px, 24%) 34px;
+      align-items: center;
+    }
+    & .xbox-project-select {
+      height: 100%;
+      font: 500 16px/1.15 "Barlow Semi Condensed", sans-serif;
+      padding-left: calc(var(--thumb) + 14px);
+      overflow-wrap: anywhere;
+    }
+    & .xbox-project-quick-links { display: grid; gap: 2px; padding-left: 5px; }
+    & .xbox-project-quick-links a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      font: 600 15px/1.1 "Barlow Semi Condensed", sans-serif;
+      overflow-wrap: anywhere;
+    }
+    & .xbox-project-expand {
+      min-height: 48px;
+      padding: 0;
+      border: none;
+      background: none;
+      color: inherit;
+      font-size: 25px;
+      cursor: pointer;
+      display: block;
+    }
+  }
+  body[data-style-mode="xbox360"][data-xbox-view].xbox-project-open .site-header,
+  body[data-style-mode="xbox360"][data-xbox-view].xbox-project-open .site-settings,
+  body[data-style-mode="xbox360"][data-xbox-view].xbox-project-open #work > ul { display: none; }
+  body[data-style-mode="xbox360"][data-xbox-view].xbox-project-open main.home-note-window {
     position: fixed;
     box-sizing: border-box;
     backdrop-filter: none;
@@ -5497,8 +4505,8 @@ body[data-style-mode="xbox360"] .settings-toggle-button {
     padding: max(20px, env(safe-area-inset-top)) 20px calc(96px + env(safe-area-inset-bottom));
     z-index: 90;
   }
-  body[data-style-mode="xbox360"].xbox-project-open .xbox-preview { display: flex; }
-  body[data-style-mode="xbox360"].xbox-project-open .xbox-mobile-project-link[href] {
+  body[data-style-mode="xbox360"][data-xbox-view].xbox-project-open .xbox-preview { display: flex; }
+  body[data-style-mode="xbox360"][data-xbox-view].xbox-project-open .xbox-mobile-project-link[href] {
     display: inline-flex;
     align-self: flex-start;
     align-items: center;
@@ -5510,8 +4518,8 @@ body[data-style-mode="xbox360"] .settings-toggle-button {
     text-underline-offset: 4px;
   }
   body[data-style-mode="xbox360"] .xbox-mobile-project-link:hover { color: #081c03; }
-  body[data-style-mode="xbox360"].xbox-project-open .xbox-preview:focus { outline: none; box-shadow: none; }
-  body[data-style-mode="xbox360"].xbox-project-open .xbox-project-back {
+  body[data-style-mode="xbox360"][data-xbox-view].xbox-project-open .xbox-preview:focus { outline: none; box-shadow: none; }
+  body[data-style-mode="xbox360"][data-xbox-view].xbox-project-open .xbox-project-back {
     display: block;
     position: fixed;
     left: max(16px, env(safe-area-inset-left));
@@ -5529,8 +4537,1170 @@ body[data-style-mode="xbox360"] .settings-toggle-button {
     z-index: 100;
   }
 }
-@media (max-width: 380px) {
-  body[data-style-mode="xbox360"]:has(.home-note-window) .brand { padding-right: 62px; }
-  body[data-style-mode="xbox360"] .settings-toggle-button { padding: 4px; }
-  body[data-style-mode="xbox360"] .xbox-theme-label { display: none; }
+
+@media (max-width: 599px) {
+  body[data-style-mode="xbox360"][data-xbox-view="gallery"] #work > ul { --columns: 2; }
+}
+
+@media (max-width: 840px) and (max-height: 520px) {
+  body[data-style-mode="xbox360"][data-xbox-view="gallery"] .xbox-project-select {
+    font-size: 16px;
+    &::before { width: min(100%, max(80px, 100dvh - 245px)); }
+  }
+}
+
+@media (min-width: 600px) and (max-width: 840px) and (max-height: 520px) {
+  body[data-style-mode="xbox360"][data-xbox-view="gallery"] #work > ul { --columns: 4; }
+}
+
+@media (min-width: 841px) and (max-height: 520px) {
+  body[data-style-mode="xbox360"][data-xbox-view] {
+    & .xbox-preview { font-size: 15px; padding-block: 10px; gap: 5px; }
+    & .xbox-preview-display { gap: .3em; }
+    & .xbox-preview-art { aspect-ratio: auto; height: 22vh; }
+    & .xbox-preview-links { padding-top: .3em; }
+  }
+}
+
+/* The Thoughts, Pictures and Links blades. The current tab, tweet, picture or
+   link gets the same glossy light and white rim. */
+body[data-style-mode="xbox360"]:is([data-xbox-page="thoughts"], [data-xbox-page="pictures"], [data-xbox-page="links"]) {
+  /* The blade, the tab and the cards already say these. */
+  & main h1, & .featured-thought > :is(h2, h3), & .featured-thought-label, & .tweet-quote-label, & .tweet-quote-meta {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  & main { font: 400 clamp(17px, 1.35vw, 30px)/1.4 var(--console-font); }
+}
+
+/* Thoughts */
+body[data-style-mode="xbox360"][data-xbox-page="thoughts"] {
+  & .mode-checkpoint {
+    gap: 0;
+    margin: 0;
+    border: 1px solid #06386e;
+    border-radius: .6em;
+    background: linear-gradient(#e6f4fb, #a9cfe4 48%, #86b7d3 52%, #b9dcec);
+    box-shadow: inset 0 0 0 1px #fffc, 0 3px 6px #03204f80;
+  }
+  & .mode-checkpoint-button {
+    justify-content: center;
+    min-height: 44px;
+    padding: .3em .5em;
+    border: 0;
+    border-radius: .55em;
+    background: none;
+    box-shadow: none;
+    color: #0a2036;
+    font: 400 clamp(18px, 1.75vw, 38px)/1.2 var(--console-font);
+    text-shadow: 0 1px 0 #fff8;
+    &::after { content: none; }
+    &:not(.is-active) + &:not(.is-active) { border-left: 1px solid #06386e55; border-radius: 0; }
+    &:hover { background: #ffffff59; }
+    &.is-active {
+      background: radial-gradient(ellipse 70% 60% at 50% 100%, #b9fbff, transparent), linear-gradient(#a5efff, #3fd2fb 47%, #12b5ec 53%, #35d4fa);
+      box-shadow: inset 0 0 0 2px #fff, 0 0 10px #aef3ff;
+      font-weight: 600;
+    }
+    &:focus-visible { z-index: 1; }
+  }
+  & .thought-collection, & .featured-thought { margin: 0; }
+  & .featured-thought { position: relative; display: grid; align-content: start; gap: 14px; }
+  & .tweet-list { margin: 0; padding: 0; list-style: none; }
+  & main :is(.tweet-item, .featured-post) {
+    border: 1px solid #4c86ae;
+    border-radius: .5em;
+    background: linear-gradient(#f3fbff, #d5edf9 55%, #c4e4f5);
+    box-shadow: inset 0 0 0 1px #fff, 0 2px 5px #03204f66;
+    color: #0b1c2c;
+    &.is-xbox-selected { box-shadow: inset 0 0 0 2px #fff, 0 0 0 1px #06386e, 0 0 10px 2px #d6fbff; }
+  }
+  & .tweet-list > li {
+    min-height: 0;
+    margin: 0;
+    padding: 14px;
+    & + li { margin-top: 12px; }
+    &::before, &::after { content: none; }
+    &:not(.tweet-item) { border: 0; background: none; box-shadow: none; }
+    & strong { font-family: inherit; }
+  }
+  & .tweet-external-link, & .tweet-quote-open { display: inline-flex; align-items: center; min-height: 44px; }
+  & .tweet-external-link { justify-content: center; min-width: 44px; margin: -12px -14px; }
+  & .tweet-filter :is(input, select, button) { min-height: 44px; }
+  & .tweet-item .tweet-quote {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: .8em;
+    max-width: none;
+    margin-top: .9em;
+    padding: .7em 0 0;
+    border: 0;
+    border-top: 1px solid #0b3a6466;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    & .tweet-quote-open { padding: 0 .4em; font-size: .9em; }
+    & .tweet-quote-title { margin: 0; font-weight: 400; &::before { content: "“ "; font-size: 1.3em; } }
+  }
+  & .tweet-filter-disclosure { margin-bottom: .6em; }
+  & .tweet-filter-disclosure > summary { min-height: 44px; align-content: center; cursor: pointer; }
+}
+
+/* Pictures */
+body[data-style-mode="xbox360"][data-xbox-page="pictures"] {
+  & .pictures-page-heading { justify-content: flex-end; margin: 0; padding: 0; border: 0; box-shadow: none; }
+  & .picture-filter-bar {
+    flex-wrap: nowrap;
+    gap: 0;
+    border: 1px solid #36105a;
+    border-radius: 99px;
+    background: linear-gradient(#f5ebfc, #cdb3e2 48%, #b08fcc 52%, #d9c3ea);
+    box-shadow: inset 0 0 0 1px #fffc, 0 2px 5px #2a054780;
+  }
+  & .picture-filter-button {
+    min-width: 3.6em;
+    min-height: 44px;
+    padding: .2em 1em;
+    border: 0;
+    border-radius: 99px;
+    background: none;
+    color: #26113d;
+    font: 400 clamp(16px, 1.35vw, 30px)/1.2 var(--console-font);
+    &:hover { background: #ffffff59; }
+    &.is-active {
+      background: linear-gradient(#ecd3ff, #c183f8 47%, #a45bea 53%, #c78dfb);
+      box-shadow: inset 0 0 0 2px #fff, 0 0 9px #ecd0ff;
+      color: #21083a;
+      font-weight: 600;
+    }
+  }
+  & .picture-carousel-stage {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  & .picture-carousel-control {
+    position: static;
+    transform: none;
+    width: 52px;
+    height: 72px;
+    padding: 0;
+    & > span { display: none; }
+    &::before {
+      content: "";
+      width: 26px;
+      height: 26px;
+      border: solid #fff;
+      border-width: 8px 0 0 8px;
+      border-radius: 3px;
+      rotate: -45deg;
+    }
+    &.picture-carousel-next::before { rotate: 135deg; }
+    &:hover { outline: none; filter: drop-shadow(0 0 6px #fff); }
+  }
+  & .picture-carousel-feature { justify-self: center; width: auto; max-width: 100%; }
+  & .picture-carousel-image {
+    box-sizing: border-box;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    margin: auto;
+    padding: 6px;
+    border: 1px solid #6d6a72;
+    border-radius: 3px;
+    background: linear-gradient(120deg, #fff, #b9bac0 30%, #f4f4f6 52%, #9fa0a8 78%, #eceaf0);
+    box-shadow: 0 6px 14px #1e033a99;
+  }
+  & .picture-carousel-toolbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; }
+  & .picture-carousel-title { grid-column: 2; font-size: 1.4em; font-weight: 400; text-align: center; }
+  & .picture-carousel-status { font-weight: 400; white-space: nowrap; }
+  & .picture-carousel-thumbnails { justify-content: safe center; gap: .7em; padding: 10px; scroll-padding: 10px; }
+  & .picture-carousel-thumbnail {
+    border: 2px solid #e9e4ee;
+    border-radius: 3px;
+    opacity: 1;
+    box-shadow: 0 2px 5px #1e033a99;
+  }
+  & :is(.picture-carousel-thumbnail, .picture-button):is([aria-current], :focus-visible) {
+    border-color: #fffde2;
+    outline: 2px solid #fff36b;
+    outline-offset: 0;
+    box-shadow: 0 0 12px 4px #fff7a0;
+  }
+
+  /* X swaps the filmstrip for the grid. */
+  &:has(.picture-grid-browser[open]) .picture-carousel, & .picture-grid-browser > summary,
+  & .picture-collection > :not(ul) { display: none; }
+  & .picture-grid-browser { padding: 0; }
+  & .picture-collection { margin: 0; }
+  & .picture-list { margin: 0; padding: 12px; gap: 1.1em; }
+  & .picture-button {
+    height: 100%;
+    border: 2px solid #e9e4ee;
+    border-radius: 4px;
+    background: linear-gradient(#f5ebfc, #cdb3e2);
+    box-shadow: 0 3px 7px #1e033a80;
+    color: #21083a;
+  }
+  & .picture-title { font-weight: 400; }
+
+  & .picture-dialog {
+    box-sizing: border-box;
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 12px max(16px, 2vw);
+    border: 0;
+    background: radial-gradient(ellipse at 50% 45%, #6d2a9e, #1b0330 75%);
+    color: #fff;
+    &[open] { display: grid; grid-template: minmax(0, 1fr) auto / 1fr auto; }
+    & form { grid-area: 2 / 2; }
+    & img { grid-area: 1 / 1 / 2 / 3; place-self: center; width: auto; max-width: 100%; max-height: 100%; margin: 0; }
+    & h2 { grid-area: 2 / 1; margin: 0; padding: .4em 0; border: 0; box-shadow: none; color: inherit; font: 400 clamp(20px, 1.9vw, 40px)/1.3 var(--console-font); text-shadow: none; }
+    & p { grid-column: 1 / 3; margin: 0; color: #e6d3f5; }
+    & p:empty { display: none; }
+  }
+  & .picture-dialog-close {
+    float: none;
+    min-height: 44px;
+    margin-top: .5em;
+    padding: 0 1.2em;
+    border: 1px solid #36105a;
+    border-radius: 99px;
+    background: linear-gradient(#f5ebfc, #cdb3e2 48%, #b08fcc 52%, #d9c3ea);
+    color: #26113d;
+    font: 400 18px/1 var(--console-font);
+    cursor: pointer;
+  }
+}
+
+/* Links */
+body[data-style-mode="xbox360"] .xbox-link-grid {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  & li { margin: 0; }
+  & a {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 100%;
+    min-height: 84px;
+    gap: .75em;
+    padding: .4em 1em;
+    border: 1px solid #6f7f88;
+    border-radius: .5em;
+    background: linear-gradient(#fff, #edf1f2 46%, #d3dadd 52%, #e8edef);
+    box-shadow: inset 0 0 0 2px #fffd, 0 4px 9px #0d2c4966;
+    color: #1d2a33;
+    font: 400 clamp(22px, 2.1vw, 46px)/1.15 var(--console-font);
+    text-decoration: none;
+    text-shadow: 0 1px 0 #fff;
+    &:visited, &:hover { color: #1d2a33; }
+    &:focus-visible { outline-offset: 4px; }
+  }
+  & a::before {
+    content: "";
+    flex: 0 0 2.5em;
+    width: 2.5em;
+    height: 2.5em;
+    background: url("./assets/xbox360/link-icons.svg?_site_release=20261223T165140Z") var(--icon, 0) 0 / 400% 100%;
+  }
+  & [data-xbox-link-icon="linkedin"] { --icon: 33.333%; }
+  & [data-xbox-link-icon="twitter"] { --icon: 66.667%; }
+  & [data-xbox-link-icon="email"] { --icon: 100%; }
+  & a::after {
+    content: "";
+    margin-left: auto;
+    border-left: .5em solid #5a666d;
+    border-block: .36em solid transparent;
+  }
+  & .is-xbox-selected a {
+    border-color: #3a7a07;
+    background: radial-gradient(ellipse 70% 55% at 50% 100%, #e3ff8f, transparent), linear-gradient(#e2ff9b, #b0ec3c 46%, #8bd716 52%, #abe83a);
+    box-shadow: inset 0 0 0 3px #fff, 0 0 14px 2px #eaffb4, 0 4px 9px #0d2c4966;
+  }
+}
+
+@media (min-width: 841px) {
+  body[data-style-mode="xbox360"][data-xbox-page="thoughts"] {
+    & main { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 2vh; overflow: visible; }
+    & .thought-collection:not(#featured-panel) { overflow: auto; padding: 4px; scrollbar-width: thin; }
+    & .featured-thoughts-grid {
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      gap: 1.6vw;
+      height: 100%;
+      align-items: stretch;
+    }
+    & .featured-thought { overflow: auto; padding: 4px; scrollbar-width: thin; }
+    & .tweet-list > .tweet-item { padding: 1.2em 1.4em; }
+    & .tweet-profile-image { width: 3.4em; height: 3.4em; }
+    & .tweet-header > strong { flex: 0 0 100%; font-size: 1.2em; }
+    & .tweet-text { margin-top: .8em; font-size: 1.3em; line-height: 1.35; }
+    & .featured-post {
+      box-sizing: border-box;
+      align-self: start;
+      max-height: 100%;
+      overflow: auto;
+      scrollbar-width: thin;
+      padding: 0 1.4em 1em;
+      & > a { margin: 0 -1.4em .9em; padding: 6px; background: linear-gradient(120deg, #fff, #b5bcc2 30%, #f6f8fa 52%, #9ba5ad 78%, #edf1f4); }
+      & h2 { margin: 0; padding: 0; border: 0; box-shadow: none; font: 600 1.45em/1.2 var(--console-font); }
+      & h2 a { text-decoration: none; }
+      & p { margin: .4em 0 0; }
+    }
+    & #posts-panel .featured-post { max-width: 46vw; }
+  }
+
+  body[data-style-mode="xbox360"][data-xbox-page="pictures"] {
+    & main { display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: visible; }
+    & .picture-carousel { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; min-height: 0; margin: 0; }
+    & .picture-carousel-stage { min-height: 0; container-type: size; margin: 1vh 9vw 0; }
+    & .picture-carousel-image { max-height: 100cqh; }
+    & .picture-carousel-toolbar { margin: 1.2vh 0 .4vh; }
+    & .picture-carousel-thumbnail img { width: auto; aspect-ratio: 4 / 3; height: clamp(48px, 10.5vh, 130px); }
+    & .picture-grid-browser { min-height: 0; overflow: auto; scrollbar-width: thin; }
+    & .picture-list { grid-template-columns: repeat(auto-fill, minmax(max(180px, 17vw), 1fr)); }
+    & .picture-button img { height: clamp(120px, 22vh, 300px); }
+  }
+
+  body[data-style-mode="xbox360"][data-xbox-page="links"] .xbox-link-grid {
+    grid: repeat(2, minmax(84px, 1fr)) / repeat(2, minmax(0, 1fr));
+    gap: 3vh 1.8vw;
+    height: 100%;
+    max-height: 56vh;
+    box-sizing: border-box;
+    padding: 3vh .6vw 0;
+    & a { font-size: clamp(20px, 2.4vw, 54px); font-weight: 600; }
+    & a::before { font-size: 1.25em; }
+  }
+}
+
+@media (max-width: 840px) {
+  body[data-style-mode="xbox360"][data-xbox-page="thoughts"] .thought-collection { margin-top: 14px; }
+  body[data-style-mode="xbox360"][data-xbox-page="pictures"] {
+    & .picture-carousel-control { width: 44px; &::before { width: 14px; height: 14px; border-width: 4px 0 0 4px; } }
+    & .picture-carousel-image { max-height: 44dvh; }
+    & .picture-carousel-stage { margin: 12px -12px 0; }
+    & .picture-list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px 6px; }
+    & .picture-button img { height: 30vw; }
+    & .picture-card-collection { display: none; }
+  }
+}
+
+/* SNES Orchard. Artwork comes from scripts/build-orchard.mjs. */
+@font-face {
+  font-family: "Jersey 10";
+  src: url("./assets/fonts/jersey-10.woff2?_site_release=20261223T165140Z") format("woff2");
+  font-display: block;
+}
+
+.snes-home { display: none; }
+body:not([data-style-mode="snes"]) .snes-links-link { display: none !important; }
+
+/* Keep the page behind a held first paint blue instead of white. */
+html:has(body[data-style-mode="snes"]) { background: #0a57e6; }
+
+body[data-style-mode="snes"] {
+  --navy: #06081b;
+  --paper: #fff6d9;
+  --gold: #ffe11f;
+  --mint: #78ff65;
+  /* One percent of the layout, which stops growing at 1920px. */
+  --u: min(1vw, 19.2px);
+  --page: calc(100 * var(--u));
+  --sky: calc(10 * var(--u));
+  --theme-text: clamp(26px, calc(3 * var(--u)), 58px);
+  --sea: url("./assets/snes/sea.webp?_site_release=20261223T165140Z") center top / clamp(44px, 5.6vw, 96px) auto;
+  --horizon: url("./assets/snes/horizon.webp?_site_release=20261223T165140Z");
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffe11f' d='M3 0h3v1h1v1h1v1h1v3H7V5H6V4H5V3H4v1H3v1H2v1H0V3h1V2h1V1h1z'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: var(--sea) #0a57e6;
+  color: var(--paper);
+  font: 400 22px/1.2 "Jersey 10", "Courier New", monospace;
+  margin: 0;
+  max-width: none;
+  min-height: 100svh;
+  padding: 0;
+
+  & :is(p, h1, h2, h3, .small, .note, .kicker, .meta) { color: inherit; }
+  & :is(a, button, select, input, summary, [tabindex="0"]):focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+  & a, & a:visited { color: var(--mint); text-underline-offset: .14em; text-decoration-thickness: 2px; }
+  & a:hover { color: #c9ffc0; }
+
+  /* Sky */
+  & .site-header {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: calc(3 * var(--u));
+    box-sizing: border-box;
+    height: var(--sky);
+    margin: 0;
+    padding-top: calc(.3 * var(--u));
+    background:
+      var(--horizon) center bottom / calc(29 * var(--u)) auto repeat-x,
+      url("./assets/snes/cloud.webp?_site_release=20261223T165140Z") calc(50% + 1.5 * var(--u)) calc(.7 * var(--u)) / calc(4.8 * var(--u)) auto no-repeat,
+      url("./assets/snes/cloud.webp?_site_release=20261223T165140Z") calc(50% + 24.5 * var(--u)) calc(.1 * var(--u)) / calc(3.9 * var(--u)) auto no-repeat,
+      url("./assets/snes/cloud.webp?_site_release=20261223T165140Z") calc(50% + 35 * var(--u)) calc(6.6 * var(--u)) / calc(3.4 * var(--u)) auto no-repeat,
+      linear-gradient(#0a7bfd, #1598ff 60%, #35b6ff);
+  }
+  & .brand, & .site-nav > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  & .brand {
+    flex: none;
+    width: calc(47 * var(--u));
+    height: calc(8.4 * var(--u));
+    background: url("./assets/snes/cloud-title.webp?_site_release=20261223T165140Z") center / 100% 100% no-repeat;
+    font-size: calc(5.9 * var(--u));
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    /* A chunky black edge, deeper underneath. */
+    --k: .052em;
+    text-shadow:
+      calc(-1 * var(--k)) 0 #0c1420, var(--k) 0 #0c1420, 0 calc(-1 * var(--k)) #0c1420,
+      calc(-1 * var(--k)) calc(-1 * var(--k)) #0c1420, var(--k) calc(-1 * var(--k)) #0c1420,
+      calc(-1 * var(--k)) var(--k) #0c1420, var(--k) var(--k) #0c1420,
+      calc(-1 * var(--k)) calc(2 * var(--k)) #0c1420, 0 calc(2 * var(--k)) #0c1420, var(--k) calc(2 * var(--k)) #0c1420;
+  }
+  & .brand > span > span > span { color: #f5273a; }
+  & .brand > span > span > :is(:nth-child(2), :nth-child(6)) { color: #ffe11f; }
+  & .brand > span > span > :is(:nth-child(3), :nth-child(7)) { color: #5fd12a; }
+  & .brand > span > span > :nth-child(4) { color: #2f7cf6; }
+  & .brand > span > span > :nth-child(5) { color: #ff9af0; }
+  & .brand > span > :last-child > :nth-child(2) { color: #31b8ff; }
+  & .brand > span > :last-child > :nth-child(3) { color: #ff9af0; }
+  & .brand > span > :last-child > :nth-child(4) { color: #ffe11f; }
+  & .brand > span > :last-child > :nth-child(5) { color: #5fd12a; }
+  & .brand > span > :last-child > :nth-child(6) { color: #2f7cf6; }
+  & .brand > span > :last-child > :nth-child(7) { color: #ef4fb0; }
+  & .brand > span > :last-child > :nth-child(8) { color: #f5273a; }
+
+  & .site-nav { display: flex; flex-wrap: nowrap; gap: calc(.4 * var(--u)); margin: 0; }
+  & .site-nav > .nav-dropdown { display: none; }
+  & .site-nav > a {
+    gap: .2em;
+    width: calc(11.6 * var(--u));
+    height: max(44px, calc(6 * var(--u)));
+    margin-top: calc(1.6 * var(--u));
+    background: url("./assets/snes/cloud.webp?_site_release=20261223T165140Z") center / 100% 100% no-repeat;
+    color: #10151f;
+    font-size: clamp(15px, calc(2.1 * var(--u)), 40px);
+    line-height: 1;
+  }
+  & .site-nav > a:nth-of-type(2) { margin-top: calc(2.2 * var(--u)); }
+  & .site-nav > a:nth-of-type(3) { margin-top: calc(1.1 * var(--u)); }
+  & .site-nav > a[aria-current]::before {
+    content: "";
+    width: .72em;
+    height: .72em;
+    background: url("./assets/snes/diamond.webp?_site_release=20261223T165140Z") center / contain;
+  }
+  & .site-nav > a:hover { text-decoration: underline; }
+  & :is(.brand, .site-nav > a):focus-visible { border-radius: 40%; outline-color: #0c1420; outline-offset: -2px; }
+
+  /* Dialogue window */
+  & .snes-window, & .settings-panel, &:not(:has(.snes-home)) > main, & .featured-post, & > dialog:not(.snes-details) {
+    box-sizing: border-box;
+    border: 4px solid var(--paper);
+    border-radius: 16px;
+    background: var(--navy);
+    box-shadow: 0 0 0 4px #040518, inset 0 0 0 2px #24264a;
+    color: var(--paper);
+  }
+
+  /* Change Theme */
+  & .site-settings {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: inherit;
+    max-width: none;
+  }
+  & .settings-toggle-button {
+    display: flex;
+    align-items: center;
+    gap: .35em;
+    width: auto;
+    height: auto;
+    padding: 0 .3em 0 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: 400 var(--theme-text)/1 "Jersey 10", monospace;
+    --k: .055em;
+    text-shadow:
+      calc(-1 * var(--k)) 0 #0c1420, var(--k) 0 #0c1420, 0 calc(-1 * var(--k)) #0c1420,
+      calc(-1 * var(--k)) calc(-1 * var(--k)) #0c1420, var(--k) calc(-1 * var(--k)) #0c1420,
+      calc(-1 * var(--k)) var(--k) #0c1420, var(--k) var(--k) #0c1420, 0 calc(2 * var(--k)) #0c1420;
+    &::before {
+      content: "";
+      width: 2.25em;
+      aspect-ratio: 46 / 48;
+      background: url("./assets/snes/pipe.webp?_site_release=20261223T165140Z") center / contain no-repeat;
+    }
+    & .faCog, & .sr-only, & .xbox-key { display: none; }
+    & .xbox-theme-label { display: inline; }
+    &:hover { filter: brightness(1.12); }
+  }
+  &:not(:has(.snes-home)) .site-settings { width: fit-content; margin: 28px auto 0; }
+  & .settings-panel {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    z-index: 5;
+    width: min(290px, 88vw);
+    padding: 14px 16px 16px;
+    font-size: 24px;
+    & label { color: var(--gold); margin-bottom: .3em; font-weight: 400; }
+    & select { min-height: 48px; margin: 0; padding: 0 8px; border: 2px solid var(--paper); border-radius: 6px; background: #14183a; color: var(--paper); }
+  }
+
+  /* Project summary and reading view */
+  & .snes-heading { display: flex; align-items: center; gap: .5em; }
+  & .snes-heading > div { min-width: 0; }
+  & .snes-icon {
+    flex: none;
+    width: 2.2em;
+    aspect-ratio: 1;
+    background: url("./assets/snes/icons.webp?_site_release=20261223T165140Z") calc(var(--icon) / 7 * 100%) 0 / 800% 100% no-repeat;
+  }
+  & .snes-title { margin: 0; color: var(--gold); font-size: 1.36em; font-weight: 400; line-height: .95; text-wrap: balance; }
+  & .snes-date { margin: .2em 0 0; color: var(--mint); line-height: 1; }
+  & .snes-links { display: flex; flex-wrap: wrap; align-items: center; }
+  & .snes-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--paper);
+    text-decoration: none;
+    &::before {
+      content: "";
+      flex: none;
+      width: .56em;
+      height: .8em;
+      margin-right: .42em;
+      background: var(--gold);
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+    &:hover { color: var(--gold); text-decoration: underline; }
+  }
+  & .snes-caret {
+    flex: none;
+    width: 52px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    &::before { content: ""; display: block; width: 36px; height: 24px; margin: auto; background: var(--chevron); transform: scaleY(-1); }
+    &.is-open::before { transform: none; }
+    &:hover { filter: brightness(1.2); }
+  }
+
+  & .snes-card { display: flex; flex-direction: column; }
+  & .snes-summary { flex: 1; cursor: pointer; }
+  & .snes-summary > p { margin: .62em 0 .7em; line-height: 1.24; text-wrap: pretty; }
+  & .snes-summary:hover .snes-title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+  & .snes-card-footer { display: flex; align-items: center; border-top: 3px dashed var(--paper); padding-top: .2em; }
+  & .snes-card-footer .snes-links { flex: 1; justify-content: space-evenly; gap: 0 .8em; }
+
+  &:has(.snes-details[open]) { overflow: hidden; }
+  & .snes-details {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    border: 0;
+    background: var(--sea) #0a57e6;
+    color: var(--paper);
+    font-size: clamp(22px, 1.8vw, 30px);
+    & .snes-window { display: flex; flex-direction: column; width: 100%; max-width: 730px; height: 100%; margin: auto; }
+    & .snes-reader {
+      flex: 1;
+      min-height: 0;
+      padding: 1em 1.05em .6em;
+      overflow: auto;
+      overflow-wrap: anywhere;
+      overscroll-behavior: contain;
+      scrollbar-color: var(--gold) transparent;
+      &:focus-visible { outline-width: 2px; outline-offset: -6px; border-radius: 12px; }
+    }
+    & .snes-reader > div > p { margin: .9em 0; line-height: 1.28; text-wrap: pretty; }
+    & .snes-icon { width: 2.5em; }
+    & h3 { margin: .9em 0 .3em; color: var(--gold); font-size: 1em; font-weight: 400; }
+    & .snes-timeline, & .snes-reader .snes-links { border-top: 3px dashed var(--paper); }
+    & .snes-timeline p { margin: 0 0 .55em; line-height: 1.3; text-wrap: pretty; }
+    & .snes-timeline ~ .snes-references { margin-top: .9em; }
+    & .snes-references { display: grid; justify-items: start; gap: .2em; }
+    & .snes-references a { display: flex; align-items: center; min-height: 44px; }
+    & .snes-reader .snes-links { gap: 0 1.6em; margin-top: .8em; padding-top: .3em; }
+    & .snes-steps {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 1.05em;
+      padding: .35em 0;
+      border-top: 3px dashed var(--paper);
+    }
+    & .snes-steps > button:not(.snes-caret) { min-height: 44px; padding: 0 .1em; border: 0; background: none; color: var(--gold); font: inherit; cursor: pointer; }
+    & .snes-steps > button:hover { text-decoration: underline; }
+    & .snes-previous::before { content: "< "; white-space: pre; }
+    & .snes-next::after { content: " >"; white-space: pre; }
+    & .project-tweet { margin: 1em 0 0; font: inherit; }
+    & .snes-count { position: relative; margin: 0; font-size: .82em; }
+  }
+}
+
+/* Other pages: one dialogue window under the same sky */
+body[data-style-mode="snes"]:not(:has(.snes-home)) {
+  padding-bottom: 36px;
+
+  & > main {
+    width: min(100% - 28px, 1000px);
+    margin: clamp(20px, 3vw, 44px) auto 0;
+    padding: clamp(16px, 2.4vw, 32px);
+    line-height: 1.32;
+    overflow-wrap: anywhere;
+  }
+  & h1 { margin: 0 0 .6em; color: var(--gold); font-size: 1.7em; font-weight: 400; line-height: 1; }
+  & h2 { margin: 0 0 .5em; color: var(--gold); font-size: 1.22em; font-weight: 400; line-height: 1.1; }
+  & h3 { font-size: 1.05em; font-weight: 400; }
+  & .meta, & figcaption, & .featured-thought-label { font: inherit; font-size: .86em; letter-spacing: 0; text-transform: none; }
+  & summary { min-height: 44px; align-content: center; }
+}
+body[data-style-mode="snes"] {
+  & :is(.tweet-item, .tweet-quote, .argument-card, .report-panel, .tweet-filter) { border: 2px solid #5b64a8; border-radius: 10px; }
+  & .tweet-item { background: #0e1230; color: var(--paper); font: inherit; line-height: 1.32; padding: 14px 16px; }
+  & .tweet-header strong { color: var(--gold); font-weight: 400; font-size: 1.1em; }
+  & :is(.tweet-header, .tweet-quote-label, .tweet-quote-meta, .tweet-quote-open, .tweet-filter output), & .agent-panel-label::after { color: #b9c2ff; font-size: .9em; font-weight: 400; }
+  & .tweet-quote-title, & .tweet-filter label, & summary, & strong { font-weight: 400; }
+  & .tweet-external-link, & .tweet-quote-open { display: inline-flex; align-items: center; min-height: 44px; }
+  & .tweet-external-link { justify-content: center; min-width: 44px; margin: -10px -14px; font-size: 1em; }
+  & .tweet-image, & .tweet-media-link { border-radius: 6px; }
+  & .tweet-media-link { border-color: #5b64a8; background: #14183a; }
+
+  & .mode-checkpoint-button, & .picture-filter-button {
+    min-height: 48px;
+    padding: 8px 16px;
+    border: 2px solid var(--paper);
+    border-radius: 8px;
+    background: #14183a;
+    box-shadow: none;
+    color: var(--paper);
+    font-size: 1.1em;
+    font-weight: 400;
+    &::after { font-weight: 400; }
+    &:hover { background: #242b63; }
+    &:is([aria-selected="true"], [aria-pressed="true"]) { border-color: var(--gold); background: var(--gold); color: var(--navy); }
+  }
+  & .tweet-filter { padding: 14px; }
+  & .tweet-filter :is(input, select) { min-height: 44px; padding: 4px 8px; border: 2px solid var(--paper); border-radius: 6px; background: #14183a; color: var(--paper); }
+  & .tweet-filter input::placeholder { color: #b9c2ff; opacity: 1; }
+  & .tweet-filter button { min-height: 44px; color: var(--mint); }
+
+  & .pictures-page-heading h1 { margin: 0; }
+  & .picture-carousel-title, & .picture-carousel-status { color: var(--gold); font-weight: 400; }
+  & .picture-carousel-control { filter: drop-shadow(0 0 2px #000) drop-shadow(0 2px 0 #000); }
+  & .picture-carousel-thumbnail.is-current { border-color: var(--gold); }
+  & .picture-title { font-weight: 400; }
+  & > dialog:not(.snes-details)::backdrop { background: #010521d9; }
+  & > dialog:not(.snes-details) button { min-height: 44px; padding: 0 14px; border: 2px solid var(--paper); border-radius: 6px; background: #14183a; color: var(--paper); font: inherit; cursor: pointer; }
+
+  & .xbox-link-grid { margin: 0; padding: 0; list-style: none; }
+  & .xbox-link-grid li { margin: 0; border-top: 3px dashed #5b64a8; }
+  & .xbox-link-grid a {
+    display: flex;
+    align-items: center;
+    gap: .6em;
+    min-height: 64px;
+    color: var(--paper);
+    font-size: 1.25em;
+    text-decoration: none;
+    &::before { content: ""; width: .56em; height: .8em; background: var(--gold); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+    &:hover { color: var(--gold); text-decoration: underline; }
+  }
+
+  & .agent-panel { border-top: 3px dashed #5b64a8; }
+  & .agent-panel-label { gap: .5em; justify-content: flex-start; align-items: center; color: var(--paper); }
+  & .agent-panel-label::after { margin-left: auto; }
+  & .report-panel-header { border-color: #5b64a8; padding: 10px 14px; }
+  & .report-actions { gap: .3rem 1.4rem; }
+  & .report-actions a, & .report-panel-header a { display: inline-flex; align-items: center; min-height: 44px; }
+  & .report-document { background: #1b2050; }
+  & .report-page figcaption { color: var(--paper); }
+}
+@media (max-width: 760px) {
+  body[data-style-mode="snes"]:not(:has(.snes-home)) > main { padding: 18px 14px; }
+  body[data-style-mode="snes"] .picture-carousel-image { height: min(52svh, 82vw); }
+  body[data-style-mode="snes"] .tweet-item { padding-inline: 12px; }
+  body[data-style-mode="snes"] .tweet-header { font-size: .84em; }
+  body[data-style-mode="snes"] .mode-checkpoint-button {
+    justify-content: center;
+    padding: 8px 4px;
+    font-size: 1em;
+    overflow-wrap: normal;
+    &::after { content: none; }
+  }
+}
+@media (max-width: 359px) {
+  body[data-style-mode="snes"] .snes-details {
+    & .snes-steps { margin-inline: .7em; font-size: .88em; }
+    & .snes-steps .snes-caret { width: 44px; }
+    & .snes-reader { padding-inline: .8em; }
+  }
+}
+
+/* Thoughts is up in the clouds. Pictures and Links are rooms that fill the page. */
+body[data-style-mode="snes"]:has(.featured-thoughts, .picture-carousel, .xbox-link-grid) {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+  & > .site-header { flex: none; }
+  & > main {
+    position: relative;
+    flex: 1 0 auto;
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  /* Gold alone would vanish on the pale sky, bubbles and walls. */
+  & > main :is(a, button, select, input, summary, [tabindex="0"]):focus-visible { outline-offset: 0; box-shadow: 0 0 0 6px var(--navy); }
+  /* The sky links already name the page. */
+  & h1, & .featured-thought > :is(h2, h3), & .featured-thought-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+body[data-style-mode="snes"]:has(.featured-thoughts) {
+  --horizon: none;
+  --ink: #10151f;
+  background: url("./assets/snes/cloud-bank.webp?_site_release=20261223T165140Z") center bottom / auto 104px repeat-x, linear-gradient(#35b6ff, #6ccbff) #35b6ff;
+
+  & > main { box-sizing: border-box; max-width: 1180px; margin: 0 auto; padding: 16px clamp(10px, 2.4vw, 32px) 24px; }
+  & .mode-checkpoint { max-width: 620px; margin: 0 auto 18px; gap: 10px; }
+  & .mode-checkpoint-button { justify-content: center; text-align: center; &::after { content: none; } }
+  & .thought-collection { margin-top: 0; }
+  & .thought-collection:not(.featured-thoughts) { max-width: 720px; margin-inline: auto; }
+  & #posts-panel { max-width: 600px; }
+  & .tweet-filter-disclosure > summary { width: fit-content; margin: 0 auto 12px; padding: 0 16px; border: 2px solid var(--paper); border-radius: 8px; background: #14183a; }
+  & .tweet-filter { background: var(--navy); }
+
+  /* A tweet is a puffy speech bubble. */
+  & .tweet-item {
+    margin-bottom: 14px;
+    padding: 2px 6px;
+    border: 16px solid transparent;
+    border-image: url("./assets/snes/bubble.webp?_site_release=20261223T165140Z") 96 fill / 40px round;
+    border-radius: 0;
+    background: none;
+    color: var(--ink);
+    & :is(.tweet-header strong, .tweet-quote-title) { color: var(--ink); }
+    & :is(.tweet-header, .tweet-quote-label, .tweet-quote-meta) { color: #46536b; }
+    & a, & a:visited { color: #0a4fc4; }
+    & .tweet-quote { border-color: #9ccdf5; background: #e8f5ff; }
+  }
+
+  /* Yoshi stands under the first one, on a strip of floating land. */
+  & .featured-tweet-list:first-of-type { container-type: inline-size; }
+  & .featured-tweet-list:first-of-type > .tweet-item { margin-bottom: 0; }
+  & .featured-tweet-list:first-of-type::after {
+    content: "";
+    display: block;
+    height: 41cqw;
+    margin-top: -10px;
+    background:
+      url("./assets/snes/bubble-tail.webp?_site_release=20261223T165140Z") 46.5% 0 / 7cqw auto no-repeat,
+      url("./assets/snes/yoshi.webp?_site_release=20261223T165140Z") 53% 4.6cqw / 13cqw auto no-repeat,
+      url("./assets/snes/skyland.webp?_site_release=20261223T165140Z") center bottom / 100% auto no-repeat;
+  }
+  & .featured-post { margin: 0; padding: 1rem 1.1rem .4rem; }
+  /* A message in place of the tweets. */
+  & .thought-collection li:not([class]) { color: var(--ink); text-align: center; }
+}
+
+@media (max-width: 559px) {
+  body[data-style-mode="snes"]:has(.featured-thoughts) {
+    & > main { padding-top: 8px; }
+    & .mode-checkpoint { margin-bottom: 10px; }
+    & .tweet-item { padding: 0 2px; line-height: 1.24; }
+    & .tweet-profile-image { width: 44px; height: 44px; }
+    & .tweet-author-row { margin-bottom: 0; }
+  }
+}
+
+/* Room for clouds beside the page. */
+@media (min-width: 1100px) {
+  body[data-style-mode="snes"]:has(.featured-thoughts) {
+    background:
+      url("./assets/snes/cloud-bank.webp?_site_release=20261223T165140Z") center bottom / auto 104px repeat-x,
+      url("./assets/snes/cloud.webp?_site_release=20261223T165140Z") 4% 210px / 92px auto no-repeat,
+      url("./assets/snes/cloud.webp?_site_release=20261223T165140Z") 97% 250px / 76px auto no-repeat,
+      url("./assets/snes/cloud.webp?_site_release=20261223T165140Z") 88% 620px / 104px auto no-repeat,
+      url("./assets/snes/cloud.webp?_site_release=20261223T165140Z") 3% 700px / 70px auto no-repeat,
+      linear-gradient(#35b6ff, #6ccbff) #35b6ff;
+  }
+}
+
+/* In both rooms Change Theme stands on the floor. */
+body[data-style-mode="snes"]:has(.picture-carousel, .xbox-link-grid) {
+  --theme-text: clamp(26px, calc(3 * var(--u)), 42px);
+  --floor: calc(2.35 * var(--theme-text) + 12px);
+  & .site-settings { height: 0; margin-top: 0; }
+  & .settings-toggle-button { position: absolute; bottom: 8px; width: max-content; }
+  & .settings-toggle-button::before { background: url("./assets/snes/warp-pipe.webp?_site_release=20261223T165140Z") top / 100% auto no-repeat; }
+  & .settings-panel { bottom: calc(var(--floor) + 6px); }
+}
+
+/* A timber gallery. Its plain middle stretches, so the wall fits any height. */
+body[data-style-mode="snes"]:has(.picture-carousel) {
+  --wood: #6b3a12;
+  --hang: clamp(180px, 100svh - var(--sky) - var(--floor) - 6.6vw - 206px, 640px);
+  & > main {
+    box-sizing: border-box;
+    padding: 6.6vw 19vw var(--floor);
+    border-image: url("./assets/snes/hall-desktop.webp?_site_release=20261223T165140Z") 385 0 333 fill / 25.07vw 0 21.68vw stretch;
+    &::after {
+      content: "";
+      position: absolute;
+      left: 20.5vw;
+      /* He stays on the floor, below the thumbnails. */
+      bottom: calc(.07 * var(--floor));
+      width: min(6.4vw, .75 * var(--floor));
+      aspect-ratio: 33 / 38;
+      background: url("./assets/snes/yoshi.webp?_site_release=20261223T165140Z") center / 100% 100%;
+      pointer-events: none;
+    }
+  }
+  & .pictures-page-heading { justify-content: center; min-height: 48px; margin: 0 0 10px; padding: 0; border: 0; }
+  & .picture-filter-bar { flex-wrap: wrap; justify-content: center; }
+  & .picture-carousel { margin: 0; }
+  & .picture-carousel-stage { display: grid; place-items: center; max-width: 720px; height: var(--hang); margin: 0 auto; }
+  & .picture-carousel-control { font-size: 5rem; }
+  & .picture-carousel-feature {
+    box-sizing: border-box;
+    width: auto;
+    max-width: calc(100% - 120px);
+    max-height: 100%;
+    border: 24px solid transparent;
+    border-image: url("./assets/snes/frame.webp?_site_release=20261223T165140Z") 105 / 49px stretch;
+    background: var(--navy) padding-box;
+  }
+  & .picture-carousel-image { width: auto; max-width: 100%; height: auto; max-height: calc(var(--hang) - 48px); min-width: 80px; min-height: 80px; }
+  & .picture-carousel-toolbar {
+    align-items: center;
+    width: fit-content;
+    min-width: min(100%, 340px);
+    box-sizing: border-box;
+    margin: 8px auto;
+    padding: 4px 14px;
+    border: 3px solid var(--wood);
+    border-radius: 8px;
+    background: #ffe7ae;
+    & :is(.picture-carousel-title, .picture-carousel-status) { color: #2b1605; font-size: 1.05em; }
+  }
+  & .picture-carousel-thumbnails { justify-content: safe center; }
+  & .picture-carousel-thumbnail { border-width: 3px; border-radius: 4px; opacity: 1; }
+  & .picture-carousel-thumbnail:not(.is-current) { border-color: var(--wood); }
+  & .picture-carousel-thumbnail img { height: 60px; width: 80px; }
+  & .picture-carousel-thumbnail-loading { padding: 4px 14px; border-radius: 8px; background: #ffe7ae; color: #2b1605; }
+  & .picture-grid-browser { padding: 0; }
+  /* The grid switch sits across from the filters, above the picture. */
+  & .picture-grid-browser > summary {
+    position: absolute;
+    top: 6.6vw;
+    right: 24.5vw;
+    box-sizing: border-box;
+    min-height: 52px;
+    margin: 0;
+    padding: 0 16px;
+    border: 2px solid var(--paper);
+    border-radius: 8px;
+    background: #14183a;
+    font-size: 1.1em;
+    list-style: none;
+    &::-webkit-details-marker { display: none; }
+    &:hover { background: #242b63; }
+  }
+  & .picture-grid-browser[open] > summary { border-color: var(--gold); background: var(--gold); color: var(--navy); }
+  & .picture-collection { margin: 14px 0 7vw; padding: 14px; border-radius: 12px; background: var(--navy); }
+}
+
+@media (max-width: 1100px) {
+  body[data-style-mode="snes"]:has(.picture-carousel) {
+    & .pictures-page-heading { justify-content: flex-start; padding-left: 4.5vw; }
+    & .picture-grid-browser > summary { right: 23.5vw; }
+    & :is(.picture-filter-button, .picture-grid-browser > summary) { min-width: 44px; min-height: 48px; padding-inline: clamp(4px, (100vw - 300px) / 5, 8px); font-size: 1em; }
+  }
+}
+
+/* A warp room. Each link is a sign standing in a pipe. */
+body[data-style-mode="snes"]:has(.xbox-link-grid) {
+  --pipe: max(15vw, min(112px, 21vw));
+  /* On a short, wide screen the arches slip up behind the horizon. */
+  --lift: clamp(0px, 43.6vw + var(--floor) + var(--sky) - 100svh, 6vw);
+  & > main {
+    box-sizing: border-box;
+    min-height: max(43.6vw + var(--floor) - var(--lift), 100svh - var(--sky));
+    padding: 0 2vw 0 5vw;
+    background: url("./assets/snes/warp-desktop.webp?_site_release=20261223T165140Z") center calc(-1 * var(--lift)) / 100% auto no-repeat, url("./assets/snes/warp-desktop.webp?_site_release=20261223T165140Z") center bottom / 100% auto no-repeat;
+    &::after {
+      content: "";
+      position: absolute;
+      left: 2.4vw;
+      top: calc(36.6vw - var(--lift));
+      width: 6.2vw;
+      aspect-ratio: 33 / 38;
+      background: url("./assets/snes/yoshi.webp?_site_release=20261223T165140Z") center / 100% 100%;
+      pointer-events: none;
+    }
+  }
+  & .xbox-link-grid { display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center; height: calc(43.6vw - var(--lift)); }
+  & .xbox-link-grid li { display: grid; align-content: end; border: 0; }
+  & .xbox-link-grid a {
+    flex-direction: column;
+    justify-content: center;
+    gap: .1em;
+    box-sizing: border-box;
+    width: var(--pipe);
+    height: calc(1.55 * var(--pipe));
+    padding: calc(.02 * var(--pipe)) 0 calc(1.06 * var(--pipe));
+    background: url("./assets/snes/sign.webp?_site_release=20261223T165140Z") center top / 100% auto no-repeat, url("./assets/snes/warp-pipe.webp?_site_release=20261223T165140Z") center calc(.5 * var(--pipe)) / 72% auto no-repeat;
+    color: #2b1605;
+    font-size: max(18px, .145 * var(--pipe));
+    line-height: 1;
+    &::before { width: calc(.26 * var(--pipe)); height: auto; aspect-ratio: 1; background: url("./assets/snes/link-icons.webp?_site_release=20261223T165140Z") calc(var(--icon, 0) / 3 * 100%) 0 / 400% 100%; clip-path: none; }
+    &:hover { color: #2b1605; filter: brightness(1.08); }
+  }
+  & [data-xbox-link-icon="linkedin"] { --icon: 1; }
+  & [data-xbox-link-icon="twitter"] { --icon: 2; }
+  & [data-xbox-link-icon="email"] { --icon: 3; }
+}
+
+@media (max-width: 559px), (max-width: 1050px) and (orientation: portrait) {
+  body[data-style-mode="snes"]:has(.picture-carousel) {
+    --hang: clamp(150px, 100svh - var(--sky) - var(--floor) - 12.6vw - 204px, 460px);
+    & > main {
+      padding: 12.6vw 5vw var(--floor);
+      border-image: url("./assets/snes/hall-phone.webp?_site_release=20261223T165140Z") 660 0 380 fill / 64.45vw 0 37.1vw stretch;
+      &::after { left: 6vw; width: min(12vw, .75 * var(--floor)); }
+    }
+    & .pictures-page-heading { margin-bottom: 8px; padding-left: 0; }
+    & .picture-carousel-feature { max-width: 100%; }
+    & .picture-carousel-stage { max-width: 76vw; }
+    & .picture-carousel-control { font-size: 4rem; }
+    & .picture-carousel-previous { left: -10px; }
+    & .picture-carousel-next { right: -10px; }
+    & .picture-grid-browser > summary { top: 12.6vw; right: 5vw; }
+    & .picture-collection { margin-bottom: 0; padding: 10px; }
+  }
+}
+
+/* The arcade is too shallow for an upright window. */
+@media (max-width: 559px), (orientation: portrait) {
+  body[data-style-mode="snes"]:has(.xbox-link-grid) {
+    --room: clamp(330px, 100svh - var(--sky) - var(--floor), 150vw);
+    --pipe: min(31vw, .27 * var(--room));
+    --upper: calc(.529 * var(--room));
+    & > main {
+      flex: none;
+      height: var(--room);
+      min-height: 0;
+      padding: 0 15vw;
+      background: url("./assets/snes/warp-phone.webp?_site_release=20261223T165140Z") center bottom / 100% auto no-repeat;
+      /* The upper half ends under the ledge, so a short room loses only plain wall. */
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: var(--upper);
+        background: url("./assets/snes/warp-phone.webp?_site_release=20261223T165140Z") center calc(var(--upper) - 79.3vw) / 100% auto no-repeat;
+      }
+      &::after { left: 3vw; top: auto; bottom: 11.5vw; width: 12vw; }
+    }
+    & .xbox-link-grid {
+      position: relative;
+      grid-template: calc(var(--upper) - 5.8vw) calc(var(--room) - var(--upper) - 6.6vw) / repeat(2, 1fr);
+      align-items: end;
+      height: auto;
+    }
+    & .xbox-link-grid a { height: min(1.55 * var(--pipe), .471 * var(--room) - 13.2vw); padding-bottom: 0; justify-content: start; padding-top: calc(.045 * var(--pipe)); }
+    & .site-settings { height: auto; margin-top: 4px; }
+    & .settings-toggle-button { position: static; &::before { background: url("./assets/snes/pipe.webp?_site_release=20261223T165140Z") center / contain no-repeat; } }
+  }
+}
+
+/* Archipelago */
+body[data-style-mode="snes"]:has(.snes-home) {
+  --map: max(420px, min(65.8 * var(--u), (100svh - 9.6 * var(--u)) * 1.4777));
+  display: grid;
+  grid-template-columns: var(--map) minmax(0, 1fr);
+  grid-template-rows: auto calc(3.1 * var(--u)) auto auto 1fr;
+  padding-inline: max(0px, (100vw - var(--page)) / 2);
+
+  & main, & #work, & .snes-home { display: contents; }
+  & main > :not(#work), & #work > :not(.snes-home) { display: none; }
+  & .site-header { grid-column: 1 / -1; margin-inline: min(0px, (var(--page) - 100vw) / 2); }
+
+  & .snes-map {
+    container-type: inline-size;
+    position: relative;
+    grid-area: 2 / 1 / -1 / 2;
+    aspect-ratio: 1460 / 988;
+    align-self: start;
+    margin-top: calc(-1.4 * var(--u));
+    background: url("./assets/snes/spark.webp?_site_release=20261223T165140Z") 81.6% 74.2% / 4.6% auto no-repeat, url("./assets/snes/map.webp?_site_release=20261223T165140Z") center / 100% 100% no-repeat;
+  }
+  & .snes-map > * {
+    /* One pixel of the stops and Yoshi. */
+    --px: max(1px, 100cqw / 420);
+    position: absolute;
+  }
+  & .snes-stop {
+    display: grid;
+    place-items: center;
+    width: max(44px, calc(32 * var(--px)));
+    height: max(44px, calc(24 * var(--px)));
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    scroll-margin: 24px;
+    &::before {
+      content: "";
+      width: calc(30 * var(--px));
+      height: calc(22 * var(--px));
+      background: url("./assets/snes/stops.webp?_site_release=20261223T165140Z") 0 0 / 200% 100%;
+    }
+    &:hover::before { filter: brightness(1.18); }
+    &[aria-pressed="true"]::before { background-position: 100% 0; filter: drop-shadow(0 0 calc(3 * var(--px)) #fff9a0) drop-shadow(0 0 1px #fff); }
+    &:focus-visible { outline: 3px solid #fff; outline-offset: 0; box-shadow: 0 0 0 6px #0c1420; }
+  }
+  & .snes-yoshi {
+    width: calc(33 * var(--px));
+    height: calc(38 * var(--px));
+    margin: calc(-37 * var(--px)) 0 0 calc(-16.5 * var(--px));
+    background: url("./assets/snes/yoshi.webp?_site_release=20261223T165140Z") center / 100% 100%;
+    filter: drop-shadow(var(--px) 0 #fff) drop-shadow(calc(-1 * var(--px)) 0 #fff) drop-shadow(0 calc(-1 * var(--px)) #fff);
+    pointer-events: none;
+    &::before {
+      content: "";
+      position: absolute;
+      left: calc(9 * var(--px));
+      top: calc(-15 * var(--px));
+      width: calc(15 * var(--px));
+      height: calc(15 * var(--px));
+      background: url("./assets/snes/diamond.webp?_site_release=20261223T165140Z") center / 100% 100%;
+      animation: snes-bob 1s steps(2, jump-none) infinite alternate;
+    }
+  }
+  & .snes-card {
+    grid-area: 3 / 2;
+    min-height: calc(25 * var(--u));
+    margin: 0 calc(2.2 * var(--u)) 0 calc(.8 * var(--u));
+    padding: .85em .95em .35em;
+    font-size: clamp(20px, calc(2.2 * var(--u)), 42px);
+  }
+  & .site-settings { grid-area: 4 / 2; margin-top: calc(2.6 * var(--u)); justify-self: center; }
+}
+
+@keyframes snes-bob { to { transform: translateY(calc(-3 * var(--px))); } }
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-style-mode="snes"]:has(.snes-home) .snes-yoshi::before { animation: none; }
+}
+
+/* A phone held sideways keeps the map and the summary side by side. */
+@media (min-width: 560px) and (max-width: 760px) and (orientation: landscape) {
+  body[data-style-mode="snes"]:has(.snes-home) { --map: 58vw; }
+}
+
+@media (max-width: 559px), (max-width: 1050px) and (orientation: portrait) {
+  body[data-style-mode="snes"] {
+    --u: min(1vw, 6.5px);
+    --sky: calc(43.4 * var(--u));
+    --theme-text: clamp(26px, calc(7 * var(--u)), 44px);
+    & .site-header {
+      display: block;
+      padding: calc(4 * var(--u)) 0 0;
+      background:
+        var(--horizon) center bottom / calc(100 * var(--u)) auto repeat-x,
+        url("./assets/snes/cloud.webp?_site_release=20261223T165140Z") calc(50% - 32 * var(--u)) calc(.8 * var(--u)) / calc(11 * var(--u)) auto no-repeat,
+        url("./assets/snes/cloud.webp?_site_release=20261223T165140Z") calc(50% + 33 * var(--u)) calc(.8 * var(--u)) / calc(11 * var(--u)) auto no-repeat,
+        url("./assets/snes/cloud.webp?_site_release=20261223T165140Z") calc(50% + 2 * var(--u)) calc(36.6 * var(--u)) / calc(8 * var(--u)) auto no-repeat,
+        linear-gradient(#0a7bfd, #1598ff 60%, #35b6ff);
+    }
+    & .brand { width: calc(97 * var(--u)); height: calc(20 * var(--u)); margin: 0 auto; font-size: calc(12.6 * var(--u)); }
+    & .site-nav { justify-content: center; gap: calc(.6 * var(--u)); margin-top: calc(.6 * var(--u)); }
+    & .site-nav > a, & .site-nav > a:nth-of-type(n) { width: calc(24.2 * var(--u)); height: max(44px, calc(12.4 * var(--u))); margin: 0; font-size: clamp(16px, calc(5.2 * var(--u)), 30px); }
+  }
+  body[data-style-mode="snes"]:has(.snes-home) {
+    --map: var(--page);
+    grid-template-columns: min(100vw, 650px);
+    grid-template-rows: none;
+    grid-auto-rows: max-content;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0 0 20px;
+    & .site-header { margin-inline: calc((min(100vw, 650px) - 100vw) / 2); }
+    & .snes-map { grid-area: auto; justify-self: center; width: var(--map); margin-top: calc(-5 * var(--u)); }
+    & .snes-card { grid-area: auto; min-height: 0; margin: calc(1.6 * var(--u)) calc(3.8 * var(--u)) 0; padding: .7em .85em .1em; font-size: clamp(20px, calc(5.7 * var(--u)), 30px); }
+    & .site-settings { grid-area: auto; margin-top: calc(3 * var(--u)); }
+  }
+}
+
+/* With the browser's bars showing, shrink the sky and map so the longest
+   summary (226px) and the pipe stay on screen. Stops need a 320px map. */
+@media (max-width: 559px) and (min-aspect-ratio: 99/200) {
+  body[data-style-mode="snes"] {
+    --u: clamp(3.2px, (100svh - 292px) / 102.6, 1vw);
+    --sky: calc(40.9 * var(--u));
+    & .site-header { padding-top: calc(1.5 * var(--u)); }
+  }
+  body[data-style-mode="snes"]:has(.snes-home) {
+    --theme-text: 22px;
+    padding-bottom: 0;
+    & .site-nav { position: relative; z-index: 1; }
+    & .snes-map { margin-top: calc(-6 * var(--u)); }
+    & .snes-card { margin: 0 12px; padding-top: .5em; font-size: 20px; }
+    & .site-settings { margin-top: 6px; }
+  }
 }

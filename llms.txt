@@ -14,7 +14,7 @@ This is a static site designed for GitHub Pages, IPFS, and ENS contenthash hosti
 - [Thoughts Markdown](https://charliethompson.lol/thoughts.html.md): LLM-readable posts index.
 - [Pictures](https://charliethompson.lol/pictures.html): AI-generated and camera picture collections by Charlie Thompson.
 - [Pictures Markdown](https://charliethompson.lol/pictures.html.md): LLM-readable pictures page summary.
-- [Links](https://charliethompson.lol/links.html): GitHub, LinkedIn, Twitter, and email.
+- [Links](https://charliethompson.lol/links.html): Context Engine, LinkedIn, Twitter, and email.
 - [Links Markdown](https://charliethompson.lol/links.html.md): LLM-readable links.
 - [Quantum page](https://charliethompson.lol/quantum.html): Research page with one short explanation and a collapsible PDF report on quantum computing, Bitcoin, Ethereum, ECDSA, and post-quantum migration.
 - [Quantum page Markdown](https://charliethompson.lol/quantum.html.md): Clean Markdown summary of the quantum page.
@@ -43,4 +43,4 @@ This is a static site designed for GitHub Pages, IPFS, and ENS contenthash hosti
 - [Agent policy](https://charliethompson.lol/agents.txt): Human-readable AI agent policy.
 - [Agent manifest](https://charliethompson.lol/agent-manifest.txt): Draft capability-style agent discovery manifest.
 - [RSS feed](https://charliethompson.lol/feed.xml): Update feed.
-- [Humans file](https://charliethompson.lol/humans.txt): Site ownership and technology notes.
+- [Humans file](https://charliethompson.lol/humans.txt): Site owner and contact.

@@ -162,6 +162,14 @@
     }
 
     visiblePictures.forEach((item) => grid.append(pictureItem(item)));
+    markGrid();
+  }
+
+  function markGrid() {
+    grid.querySelectorAll(".picture-button").forEach((button, index) => {
+      if (index === currentIndex) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    });
   }
 
   function renderThumbnails() {
@@ -222,6 +230,7 @@
     selectedThumbnail = thumbnailList.children[currentIndex].firstElementChild;
     selectedThumbnail.classList.add("is-current");
     selectedThumbnail.setAttribute("aria-current", "true");
+    markGrid();
     const centeredLeft = selectedThumbnail.offsetLeft - ((thumbnailList.clientWidth - selectedThumbnail.offsetWidth) / 2);
     const left = Math.max(0, Math.min(centeredLeft, thumbnailList.scrollWidth - thumbnailList.clientWidth));
     // Animating across a long rail would load all the thumbnails along the way.
@@ -260,6 +269,11 @@
   }
 
   gridBrowser.addEventListener("toggle", renderGrid);
+  // Xbox swaps the grid with the filmstrip, so both follow one selection.
+  ["focusin", "click"].forEach((type) => grid.addEventListener(type, (event) => {
+    const index = Array.from(grid.children).indexOf(event.target.closest("li"));
+    if (document.body.dataset.styleMode === "xbox360" && index >= 0) showPicture(index);
+  }));
   previousButton.addEventListener("click", () => showPicture(currentIndex - 1));
   nextButton.addEventListener("click", () => showPicture(currentIndex + 1));
   carouselOpen.addEventListener("click", () => openPicture(visiblePictures[currentIndex]));
