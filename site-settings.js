@@ -472,7 +472,7 @@
     if (nextMode === "snes") prepareSnesHeader();
     if (nextMode !== "xbox360") root.dispatchEvent(new Event("xbox-close-project"));
     root.dispatchEvent(new Event("style-mode-change"));
-    const label = ["snes", "xbox360"].includes(nextMode) ? "Change Theme" : "Settings";
+    const label = nextMode === "windows95desktop" ? "Settings" : "Change Theme";
     toggleButton?.setAttribute("aria-label", label);
     toggleButton?.setAttribute("title", label);
 

@@ -76,7 +76,7 @@ Prototype for Quantum-Resistant XMSS Signature vault on Ethereum: https://www.th
 
 URL: https://arxiv.org/abs/2308.08708
 
-2023 graphical assistance for the AI Consciousness Report.
+2023 graphical assistance for AI Consciousness Report.
 
 ### Social Infrastructure for AI on Ethereum
 

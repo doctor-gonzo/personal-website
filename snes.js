@@ -129,7 +129,8 @@
     return best;
   }
 
-  // Yoshi follows the painted path and faces the way he walks.
+  // Yoshi follows the painted path and faces the way he walks. Every step covers
+  // the same distance. styles/snes.css shows one pose of yoshi-walk.webp.
   function walk(to) {
     const now = getComputedStyle(yoshi);
     const from = [parseFloat(now.left) / map.clientWidth * width, parseFloat(now.top) / map.clientHeight * height];
@@ -145,7 +146,12 @@
     stand(yoshi, to);
     yoshi.style.scale = scale;
     if (!total || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    yoshi.animate(frames, Math.min(1600, 350 + total * .9));
+    const poses = Math.ceil(total / 44);
+    for (let i = 0; i <= poses; i++) {
+      const pose = i < poses ? 1 + i % 4 : 0;
+      frames.push({ backgroundPositionX: pose / 4 * 100 + "%", offset: i / poses, easing: "step-end" });
+    }
+    yoshi.animate(frames.sort((a, b) => a.offset - b.offset), Math.min(3000, total * 1.7));
   }
 
   const yoshi = make("span", "snes-yoshi");
@@ -197,7 +203,9 @@
     const icon = make("span", "snes-icon");
     icon.style.setProperty("--icon", projects.indexOf(project));
     icon.setAttribute("aria-hidden", "true");
-    return make("div", "snes-heading", [icon, make("div", "", [title, make("p", "snes-date", project.date)])]);
+    const element = make("div", "snes-heading", [icon, make("div", "", [title, make("p", "snes-date", project.date)])]);
+    element.dataset.project = project.id;
+    return element;
   }
 
   // Years become headings. The rest of each row keeps its original links.
