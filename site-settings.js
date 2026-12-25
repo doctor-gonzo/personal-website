@@ -195,10 +195,10 @@
     }
     const localPreview = list.hasAttribute("data-local-preview");
 
-    function makeLink({ href, text }) {
+    function makeLink({ href, text, xboxText }) {
       const link = document.createElement("a");
       link.href = href;
-      link.textContent = text;
+      link.textContent = xboxText ?? text;
       return link;
     }
 

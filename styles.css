@@ -2801,7 +2801,7 @@ body[data-style-mode="windows95desktop"] .tweet-dialog::backdrop {
    by xbox360-scoped rules, so other modes never request it. */
 @font-face {
   font-family: "Barlow Semi Condensed";
-  src: url("./assets/fonts/barlow-semi-condensed-500.woff2?_site_release=20261225T065249Z") format("woff2");
+  src: url("./assets/fonts/barlow-semi-condensed-500.woff2?_site_release=20261225T222331Z") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -2809,7 +2809,7 @@ body[data-style-mode="windows95desktop"] .tweet-dialog::backdrop {
 
 @font-face {
   font-family: "Barlow Semi Condensed";
-  src: url("./assets/fonts/barlow-semi-condensed-600.woff2?_site_release=20261225T065249Z") format("woff2");
+  src: url("./assets/fonts/barlow-semi-condensed-600.woff2?_site_release=20261225T222331Z") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -2819,7 +2819,7 @@ body[data-style-mode="windows95desktop"] .tweet-dialog::backdrop {
    than Barlow's rounder caps (OFL, latin subset, self-hosted). */
 @font-face {
   font-family: "Saira SemiCondensed";
-  src: url("./assets/fonts/saira-semi-condensed-600.woff2?_site_release=20261225T065249Z") format("woff2");
+  src: url("./assets/fonts/saira-semi-condensed-600.woff2?_site_release=20261225T222331Z") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -3490,6 +3490,10 @@ body[data-style-mode="xbox360"] [tabindex]:focus-visible {
   margin: 0;
 }
 
+.featured-tweet-list + .featured-tweet-list {
+  margin-top: 0.8rem;
+}
+
 .featured-tweet-list .tweet-item {
   margin-bottom: 0;
 }
@@ -3619,6 +3623,28 @@ body[data-style-mode="xbox360"] .mode-checkpoint-button.is-active {
   }
 }
 
+/* The Thoughts folder on phones can be narrower than the phone itself. */
+@media (max-width: 360px) {
+  body[data-embed-mode="desktop-window"] .mode-checkpoint {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  body[data-embed-mode="desktop-window"] .mode-checkpoint-button {
+    flex: 1 0 auto;
+    width: auto;
+    min-height: 44px;
+    padding: 8px 4px;
+    font-size: 0.875rem;
+    justify-content: center;
+  }
+
+  body[data-embed-mode="desktop-window"] .mode-checkpoint-button::after {
+    content: none;
+  }
+}
+
 @media (max-width: 760px) {
   .featured-thoughts-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -3649,6 +3675,7 @@ body[data-style-mode="xbox360"] {
   --console-font: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
   --key-size: clamp(24px, 2.3vw, 46px);
   --control-font: clamp(18px, 1.7vw, 34px);
+  --bar-inset: 2.2vw;
 
   /* From the dark screen edges, through the bars, to the bright middle. */
   --dark: #143a00;
@@ -3704,7 +3731,26 @@ body[data-style-mode="xbox360"] {
     gap: 1.5vw;
   }
   & .settings-panel {
+    position: absolute;
+    left: var(--bar-inset);
+    bottom: calc(100% + 8px);
+    box-sizing: border-box;
+    width: min(13em, 90%);
+    max-height: 50vh;
+    overflow: auto;
+    padding: 12px;
+    font: 400 clamp(18px, 1.5vw, 24px)/1.2 var(--console-font);
+    color: var(--dark);
+    border-color: var(--dark);
     background: linear-gradient(color-mix(in srgb, var(--field) 16%, white), color-mix(in srgb, var(--field) 45%, white));
+  }
+  & .settings-panel select {
+    min-height: 44px;
+    margin: 0;
+    padding-inline: 8px;
+    color: var(--dark);
+    border-color: var(--bar);
+    background: white;
   }
   & .xbox-theme-label { display: inline; }
   & .settings-toggle-button, & .xbox-view-toggle, & .xbox-open:is([href], button) {
@@ -3756,7 +3802,7 @@ body[data-style-mode="xbox360"] {
   body[data-style-mode="xbox360"] {
     /* Where the content starts on each side, and where the first and the next
        blade labels go. These follow the seams in scripts/build-blades.mjs. */
-    --blades: url("./assets/xbox360/blades-home.svg?_site_release=20261225T065249Z");
+    --blades: url("./assets/xbox360/blades-home.svg?_site_release=20261225T222331Z");
     --rail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 900' preserveAspectRatio='none'%3E%3ClinearGradient id='s'%3E%3Cstop stop-color='%23a4a7a8'/%3E%3Cstop offset='.8' stop-color='%23c9cac8'/%3E%3Cstop offset='.9' stop-color='%23a2a3a1'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23s)' d='M0 0H200Q246 450 180 900H0Z'/%3E%3C/svg%3E");
     --rail-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 900' preserveAspectRatio='none'%3E%3ClinearGradient id='s'%3E%3Cstop offset='.1' stop-color='%23a2a3a1'/%3E%3Cstop offset='.2' stop-color='%23c9cac8'/%3E%3Cstop offset='1' stop-color='%23a4a7a8'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23s)' d='M240 0H40Q-6 450 60 900H240Z'/%3E%3C/svg%3E");
     --left: 9vw;
@@ -3768,7 +3814,7 @@ body[data-style-mode="xbox360"] {
     --right-label: 4.1vw;
     --right-step: 2.86vw;
     &[data-xbox-page="thoughts"] {
-      --blades: url("./assets/xbox360/blades-thoughts.svg?_site_release=20261225T065249Z");
+      --blades: url("./assets/xbox360/blades-thoughts.svg?_site_release=20261225T222331Z");
       --left: 12vw;
       --right: 12vw;
       --left-seam: 10.2vw;
@@ -3779,7 +3825,7 @@ body[data-style-mode="xbox360"] {
       --right-step: 3.65vw;
     }
     &[data-xbox-page="pictures"] {
-      --blades: url("./assets/xbox360/blades-pictures.svg?_site_release=20261225T065249Z");
+      --blades: url("./assets/xbox360/blades-pictures.svg?_site_release=20261225T222331Z");
       --left: 12.2vw;
       --right: 9vw;
       --left-seam: 10.3vw;
@@ -3790,7 +3836,7 @@ body[data-style-mode="xbox360"] {
       --right-step: 3.9vw;
     }
     &[data-xbox-page="links"] {
-      --blades: url("./assets/xbox360/blades-links.svg?_site_release=20261225T065249Z");
+      --blades: url("./assets/xbox360/blades-links.svg?_site_release=20261225T222331Z");
       --left: 13.4vw;
       --right: 5.8vw;
       --left-seam: 11.6vw;
@@ -3865,7 +3911,7 @@ body[data-style-mode="xbox360"] {
       left: var(--left);
       right: var(--right);
       box-sizing: border-box;
-      padding: 0 2.2vw;
+      padding: 0 var(--bar-inset);
     }
     & .brand {
       top: 3.6vh;
@@ -3891,12 +3937,6 @@ body[data-style-mode="xbox360"] {
       background: linear-gradient(color-mix(in srgb, var(--dark) 45%, transparent), transparent 30%, #ffffff17 78%, #ffffff30),
         linear-gradient(105deg, color-mix(in srgb, var(--bar) 85%, transparent) 35%, color-mix(in srgb, var(--bar-light) 70%, transparent) 70%, color-mix(in srgb, var(--bar) 85%, transparent));
       box-shadow: inset 0 1px 0 #ffffff70, inset 0 -1px 0 #ffffff40, 0 -3px 8px color-mix(in srgb, var(--dark) 22%, transparent);
-    }
-    & .settings-panel {
-      left: calc(var(--left) + 2vw);
-      right: auto;
-      top: auto;
-      bottom: calc(max(48px, 8.8vh) + 4.6vh);
     }
     & main {
       position: fixed;
@@ -4097,12 +4137,14 @@ body[data-style-mode="xbox360"] {
 
   body[data-style-mode="xbox360"] {
     & .site-settings {
-      position: static;
+      --bar-inset: 1.8vw;
+      position: relative;
+      inset: auto;
       flex: 0 0 auto;
       order: 15;
       justify-content: space-between;
       margin: 6px 2px 0;
-      padding: 0 1.8vw;
+      padding: 0 var(--bar-inset);
       max-width: none;
       border-radius: 12px;
       background: linear-gradient(color-mix(in srgb, var(--bar) 70%, #8a8a5a), color-mix(in srgb, var(--bar) 60%, var(--dark)));
@@ -4110,15 +4152,6 @@ body[data-style-mode="xbox360"] {
     }
     & .settings-toggle-button, & .xbox-view-toggle { gap: .38em; padding: 0 .2em; }
     & .xbox-open:is([href], button) { display: none; }
-    & .settings-panel {
-      position: fixed;
-      z-index: 80;
-      left: 14px;
-      right: auto;
-      bottom: calc(4 * var(--xbox-mobile-blade-height) + 66px + env(safe-area-inset-bottom));
-      max-height: 50vh;
-      overflow: auto;
-    }
   }
 }
 
@@ -4141,7 +4174,6 @@ body[data-style-mode="xbox360"] {
       font-size: 17px;
     }
     & .xbox-blade-label { padding: 0; }
-    & .settings-panel { bottom: 108px; }
   }
 }
 
@@ -4154,11 +4186,11 @@ body[data-style-mode="xbox360"] {
 [data-xbox-art="zuzalu-social-infrastructure"], [data-art="zuzalu-social-infrastructure"] { --cover-position: 50% 100%; }
 [data-xbox-art="academic-research"], [data-art="academic-research"] { --cover-position: 100% 100%; }
 [data-xbox-art="public-goods"], [data-art="public-goods"] {
-  --cover: url("./assets/xbox360/public-goods-midjourney.jpg?_site_release=20261225T065249Z");
+  --cover: url("./assets/xbox360/public-goods-midjourney.jpg?_site_release=20261225T222331Z");
   --cover-size: cover;
 }
 [data-xbox-art="proof-of-human"], [data-art="proof-of-human"] {
-  --cover: url("./assets/xbox360/proof-of-human.webp?_site_release=20261225T065249Z");
+  --cover: url("./assets/xbox360/proof-of-human.webp?_site_release=20261225T222331Z");
   --cover-size: cover;
 }
 
@@ -4200,7 +4232,7 @@ body[data-style-mode="xbox360"][data-xbox-view] {
     display: block;
     width: 100%;
     aspect-ratio: 1;
-    background: var(--cover, url("./assets/xbox360/covers.webp?_site_release=20261225T065249Z")) var(--cover-position, center) / var(--cover-size, 300% 200%) no-repeat;
+    background: var(--cover, url("./assets/xbox360/covers.webp?_site_release=20261225T222331Z")) var(--cover-position, center) / var(--cover-size, 300% 200%) no-repeat;
   }
   & .xbox-project-date { font-size: .88em; margin-top: .16em; }
   & .xbox-project-select:focus-visible { outline: 3px solid #163d07; outline-offset: 0; }
@@ -4416,7 +4448,7 @@ body[data-style-mode="xbox360"][data-xbox-view="gallery"] {
     & .xbox-preview {
       /* The clear border keeps scrolled text inside the drawn silver edge. */
       border: 8px solid transparent;
-      background: url("./assets/xbox360/panel.svg?_site_release=20261225T065249Z") border-box center / 100% 100% no-repeat;
+      background: url("./assets/xbox360/panel.svg?_site_release=20261225T222331Z") border-box center / 100% 100% no-repeat;
       color: #2b2a2a;
       font-size: clamp(16px, min(1.52vw, 2.9vh), 34px);
       padding: calc(4vh - 8px) calc(2.1vw - 8px) .8vh;
@@ -4854,7 +4886,7 @@ body[data-style-mode="xbox360"] .xbox-link-grid {
     flex: 0 0 2.5em;
     width: 2.5em;
     height: 2.5em;
-    background: url("./assets/xbox360/link-icons.svg?_site_release=20261225T065249Z") var(--icon, 0) 0 / 400% 100%;
+    background: url("./assets/xbox360/link-icons.svg?_site_release=20261225T222331Z") var(--icon, 0) 0 / 400% 100%;
   }
   & [data-xbox-link-icon="linkedin"] { --icon: 33.333%; }
   & [data-xbox-link-icon="twitter"] { --icon: 66.667%; }
@@ -4941,7 +4973,7 @@ body[data-style-mode="xbox360"] .xbox-link-grid {
 /* SNES Orchard. Artwork comes from scripts/build-orchard.mjs. */
 @font-face {
   font-family: "Jersey 10";
-  src: url("./assets/fonts/jersey-10.woff2?_site_release=20261225T065249Z") format("woff2");
+  src: url("./assets/fonts/jersey-10.woff2?_site_release=20261225T222331Z") format("woff2");
   font-display: block;
 }
 
@@ -4985,7 +5017,7 @@ body[data-style-mode="snes"] {
     --puff: clamp(24px, 4vw, 32px);
     box-sizing: border-box;
     border: calc(.45 * var(--puff)) solid transparent;
-    border-image: url("./assets/snes/panel.webp?_site_release=20261225T065249Z") 64 / var(--puff) round;
+    border-image: url("./assets/snes/panel.webp?_site_release=20261225T222331Z") 64 / var(--puff) round;
     background: var(--panel) padding-box;
     color: var(--ink);
   }
@@ -5020,7 +5052,7 @@ body[data-style-mode="snes"] {
       content: "";
       width: 2.25em;
       aspect-ratio: 46 / 48;
-      background: url("./assets/snes/pipe.webp?_site_release=20261225T065249Z") center / contain no-repeat;
+      background: url("./assets/snes/pipe.webp?_site_release=20261225T222331Z") center / contain no-repeat;
     }
     /* It is always in view, so focus must not scroll the page to clear its strip. */
     scroll-margin-bottom: -100px;
@@ -5057,7 +5089,7 @@ body[data-style-mode="snes"] {
       width: 2.7em;
       aspect-ratio: 264 / 147;
       margin-left: auto;
-      background: url("./assets/snes/lighthouse.webp?_site_release=20261225T065249Z") center / contain no-repeat;
+      background: url("./assets/snes/lighthouse.webp?_site_release=20261225T222331Z") center / contain no-repeat;
       @container (min-width: 12.5em) { display: block; }
     }
   }
@@ -5065,7 +5097,7 @@ body[data-style-mode="snes"] {
     flex: none;
     width: 2em;
     aspect-ratio: 1;
-    background: url("./assets/snes/icons.webp?_site_release=20261225T065249Z") calc(var(--icon) / 7 * 100%) 0 / 800% 100% no-repeat;
+    background: url("./assets/snes/icons.webp?_site_release=20261225T222331Z") calc(var(--icon) / 7 * 100%) 0 / 800% 100% no-repeat;
   }
   & .snes-title { margin: 0; font-size: 1.29em; font-weight: 400; line-height: .95; text-wrap: balance; }
   & .snes-date { margin: .15em 0 0; color: var(--date); font-size: .94em; line-height: 1; }
@@ -5188,8 +5220,8 @@ body[data-style-mode="snes"]:has(.argument-card, .report-panel) {
   --u: min(1vw, 19.2px);
   --sky: calc(10 * var(--u));
   --theme-text: clamp(24px, calc(1.9 * var(--u)), 36px);
-  --sea: url("./assets/snes/sea.webp?_site_release=20261225T065249Z") center top / clamp(44px, 5.6vw, 96px) auto;
-  --horizon: url("./assets/snes/horizon.webp?_site_release=20261225T065249Z");
+  --sea: url("./assets/snes/sea.webp?_site_release=20261225T222331Z") center top / clamp(44px, 5.6vw, 96px) auto;
+  --horizon: url("./assets/snes/horizon.webp?_site_release=20261225T222331Z");
   display: flex;
   flex-direction: column;
   background: var(--sea) #0a57e6;
@@ -5210,9 +5242,9 @@ body[data-style-mode="snes"]:has(.argument-card, .report-panel) {
     overflow-x: clip;
     background:
       var(--horizon) center bottom / calc(29 * var(--u)) auto repeat-x,
-      url("./assets/snes/cloud.webp?_site_release=20261225T065249Z") calc(50% + 1.5 * var(--u)) calc(.7 * var(--u)) / calc(4.8 * var(--u)) auto no-repeat,
-      url("./assets/snes/cloud.webp?_site_release=20261225T065249Z") calc(50% + 24.5 * var(--u)) calc(.1 * var(--u)) / calc(3.9 * var(--u)) auto no-repeat,
-      url("./assets/snes/cloud.webp?_site_release=20261225T065249Z") calc(50% + 35 * var(--u)) calc(6.6 * var(--u)) / calc(3.4 * var(--u)) auto no-repeat,
+      url("./assets/snes/cloud.webp?_site_release=20261225T222331Z") calc(50% + 1.5 * var(--u)) calc(.7 * var(--u)) / calc(4.8 * var(--u)) auto no-repeat,
+      url("./assets/snes/cloud.webp?_site_release=20261225T222331Z") calc(50% + 24.5 * var(--u)) calc(.1 * var(--u)) / calc(3.9 * var(--u)) auto no-repeat,
+      url("./assets/snes/cloud.webp?_site_release=20261225T222331Z") calc(50% + 35 * var(--u)) calc(6.6 * var(--u)) / calc(3.4 * var(--u)) auto no-repeat,
       linear-gradient(#0a7bfd, #1598ff 60%, #35b6ff);
   }
   & .brand, & .site-nav > a {
@@ -5227,7 +5259,7 @@ body[data-style-mode="snes"]:has(.argument-card, .report-panel) {
     flex: none;
     width: calc(47 * var(--u));
     height: calc(8.4 * var(--u));
-    background: url("./assets/snes/cloud-title.webp?_site_release=20261225T065249Z") center / 100% 100% no-repeat;
+    background: url("./assets/snes/cloud-title.webp?_site_release=20261225T222331Z") center / 100% 100% no-repeat;
     font-size: calc(5.9 * var(--u));
     font-weight: 400;
     line-height: 1;
@@ -5261,7 +5293,7 @@ body[data-style-mode="snes"]:has(.argument-card, .report-panel) {
     width: calc(11.6 * var(--u));
     height: max(44px, calc(6 * var(--u)));
     margin-top: calc(1.6 * var(--u));
-    background: url("./assets/snes/cloud.webp?_site_release=20261225T065249Z") center / 100% 100% no-repeat;
+    background: url("./assets/snes/cloud.webp?_site_release=20261225T222331Z") center / 100% 100% no-repeat;
     color: #10151f;
     font-size: clamp(15px, calc(2.1 * var(--u)), 40px);
     line-height: 1;
@@ -5272,7 +5304,7 @@ body[data-style-mode="snes"]:has(.argument-card, .report-panel) {
     content: "";
     width: .72em;
     height: .72em;
-    background: url("./assets/snes/diamond.webp?_site_release=20261225T065249Z") center / contain;
+    background: url("./assets/snes/diamond.webp?_site_release=20261225T222331Z") center / contain;
   }
   & .site-nav > a:hover { text-decoration: underline; }
   & :is(.brand, .site-nav > a):focus-visible { border-radius: 40%; outline-color: #0c1420; outline-offset: -2px; }
@@ -5322,7 +5354,7 @@ body[data-style-mode="snes"]:has(.argument-card, .report-panel) {
       position: absolute;
       inset: auto 0 100%;
       height: 10px;
-      background: url("./assets/snes/surf.webp?_site_release=20261225T065249Z") center bottom / 64px auto repeat-x;
+      background: url("./assets/snes/surf.webp?_site_release=20261225T222331Z") center bottom / 64px auto repeat-x;
     }
   }
 }
@@ -5336,9 +5368,9 @@ body[data-style-mode="snes"]:has(.argument-card, .report-panel) {
       padding: calc(4 * var(--u)) 0 0;
       background:
         var(--horizon) center bottom / calc(100 * var(--u)) auto repeat-x,
-        url("./assets/snes/cloud.webp?_site_release=20261225T065249Z") calc(50% - 32 * var(--u)) calc(.8 * var(--u)) / calc(11 * var(--u)) auto no-repeat,
-        url("./assets/snes/cloud.webp?_site_release=20261225T065249Z") calc(50% + 33 * var(--u)) calc(.8 * var(--u)) / calc(11 * var(--u)) auto no-repeat,
-        url("./assets/snes/cloud.webp?_site_release=20261225T065249Z") calc(50% + 2 * var(--u)) calc(36.6 * var(--u)) / calc(8 * var(--u)) auto no-repeat,
+        url("./assets/snes/cloud.webp?_site_release=20261225T222331Z") calc(50% - 32 * var(--u)) calc(.8 * var(--u)) / calc(11 * var(--u)) auto no-repeat,
+        url("./assets/snes/cloud.webp?_site_release=20261225T222331Z") calc(50% + 33 * var(--u)) calc(.8 * var(--u)) / calc(11 * var(--u)) auto no-repeat,
+        url("./assets/snes/cloud.webp?_site_release=20261225T222331Z") calc(50% + 2 * var(--u)) calc(36.6 * var(--u)) / calc(8 * var(--u)) auto no-repeat,
         linear-gradient(#0a7bfd, #1598ff 60%, #35b6ff);
     }
     & .brand { width: calc(97 * var(--u)); height: calc(20 * var(--u)); margin: 0 auto; font-size: calc(12.6 * var(--u)); }
@@ -5357,7 +5389,7 @@ body[data-style-mode="snes"]:has(.argument-card, .report-panel) {
 /* Home, Thoughts, Pictures and Links share a sky of sand and one framed scene,
    sized to fit the screen. This is the upright layout: name, clouds, scene. */
 body[data-style-mode="snes"]:where(:has(.snes-home, .featured-thoughts, .picture-carousel, .xbox-link-grid)) {
-  --sand: url("./assets/snes/stars.webp?_site_release=20261225T065249Z") center top / 290px auto #e2cfac;
+  --sand: url("./assets/snes/stars.webp?_site_release=20261225T222331Z") center top / 290px auto #e2cfac;
   --link: #123fa6;
   --date: #006345;
   /* The frame is as wide as the page, less a margin on both sides. */
@@ -5409,7 +5441,7 @@ body[data-style-mode="snes"]:where(:has(.snes-home, .featured-thoughts, .picture
       content: "";
       height: calc(18 * var(--h));
       aspect-ratio: 176 / 240;
-      background: url("./assets/snes/charlie.webp?_site_release=20261225T065249Z") 0 0 / 500% 100%;
+      background: url("./assets/snes/charlie.webp?_site_release=20261225T222331Z") 0 0 / 500% 100%;
     }
   }
   & .site-nav { display: flex; flex-wrap: nowrap; justify-content: center; align-self: stretch; gap: 1vw; margin: 0; }
@@ -5419,11 +5451,11 @@ body[data-style-mode="snes"]:where(:has(.snes-home, .featured-thoughts, .picture
     gap: .15em;
     min-width: 72px;
     height: max(44px, calc(12.2 * var(--h)));
-    background: url("./assets/snes/cloud.webp?_site_release=20261225T065249Z") center / 100% 100% no-repeat;
+    background: url("./assets/snes/cloud.webp?_site_release=20261225T222331Z") center / 100% 100% no-repeat;
     color: #10151f;
     font-size: clamp(16px, calc(5.2 * var(--h)), 30px);
     line-height: 1;
-    &[aria-current]::before { content: ""; width: .68em; height: .68em; margin-left: -.2em; background: url("./assets/snes/diamond.webp?_site_release=20261225T065249Z") center / contain; }
+    &[aria-current]::before { content: ""; width: .68em; height: .68em; margin-left: -.2em; background: url("./assets/snes/diamond.webp?_site_release=20261225T222331Z") center / contain; }
     &:hover { text-decoration: underline; }
   }
   /* The clouds already name the page. */
@@ -5458,7 +5490,7 @@ body[data-style-mode="snes"]:where(:has(.snes-home, .featured-thoughts, .picture
       content: "";
       position: absolute;
       aspect-ratio: 176 / 240;
-      background: url("./assets/snes/charlie.webp?_site_release=20261225T065249Z") var(--pose, 0) 0 / 500% 100%;
+      background: url("./assets/snes/charlie.webp?_site_release=20261225T222331Z") var(--pose, 0) 0 / 500% 100%;
       translate: -50% 0;
       pointer-events: none;
     }
@@ -5466,7 +5498,7 @@ body[data-style-mode="snes"]:where(:has(.snes-home, .featured-thoughts, .picture
   & > .site-settings { position: relative; inset: auto; align-self: stretch; margin-top: auto; padding-top: calc(var(--shade) + 4px); }
   & .settings-toggle-button {
     min-height: 44px;
-    &::before { width: 2em; aspect-ratio: 46 / 44; background: url("./assets/snes/warp-pipe.webp?_site_release=20261225T065249Z") top / 100% auto no-repeat; }
+    &::before { width: 2em; aspect-ratio: 46 / 44; background: url("./assets/snes/warp-pipe.webp?_site_release=20261225T222331Z") top / 100% auto no-repeat; }
   }
   & .settings-panel { bottom: calc(100% - var(--shade)); }
 
@@ -5525,7 +5557,7 @@ body[data-style-mode="snes"]:has(.snes-home) {
     container-type: inline-size;
     border: var(--line) solid #000;
     box-shadow: var(--shade) var(--shade) 0 #806f50;
-    background: url("./assets/snes/map.webp?_site_release=20261225T065249Z") center / 100% 100% no-repeat;
+    background: url("./assets/snes/map.webp?_site_release=20261225T222331Z") center / 100% 100% no-repeat;
   }
   & .snes-stop {
     position: absolute;
@@ -5551,7 +5583,7 @@ body[data-style-mode="snes"]:has(.snes-home) {
     aspect-ratio: 176 / 240;
     translate: -50% -97%;
     background:
-      url("./assets/snes/charlie.webp?_site_release=20261225T065249Z") 0 0 / 500% 100%,
+      url("./assets/snes/charlie.webp?_site_release=20261225T222331Z") 0 0 / 500% 100%,
       linear-gradient(90deg, #0000 20%, #3b231b75 0 80%, #0000 0) 0 100% / 100% 7% no-repeat;
     pointer-events: none;
   }
@@ -5669,7 +5701,7 @@ body[data-style-mode="snes"]:has(.featured-thoughts) {
   & > main {
     /* On short phones the island sinks a little, which leaves room for words. */
     --sink: clamp(0px, 1.5 * var(--frame) - 100svh + 250px, .22 * var(--frame));
-    background: url("./assets/snes/thoughts-phone.webp?_site_release=20261225T065249Z") center bottom calc(-1 * var(--sink)) / cover;
+    background: url("./assets/snes/thoughts-phone.webp?_site_release=20261225T222331Z") center bottom calc(-1 * var(--sink)) / cover;
     --tail: 11cqw;
     /* The point of the bubble */
     &::before {
@@ -5680,7 +5712,7 @@ body[data-style-mode="snes"]:has(.featured-thoughts) {
       bottom: calc(72cqw - var(--sink) - .775 * var(--tail));
       width: var(--tail);
       aspect-ratio: 15 / 13;
-      background: url("./assets/snes/bubble-tail.webp?_site_release=20261225T065249Z") center / 100% 100%;
+      background: url("./assets/snes/bubble-tail.webp?_site_release=20261225T222331Z") center / 100% 100%;
       pointer-events: none;
     }
     &::after { left: 50cqw; bottom: calc(43cqw - var(--sink)); width: 14.6cqw; }
@@ -5694,7 +5726,7 @@ body[data-style-mode="snes"]:has(.featured-thoughts) {
     margin: 0;
     padding: 6px clamp(10px, 4cqw, 40px);
     border: 4px solid transparent;
-    border-image: url("./assets/snes/bubble.webp?_site_release=20261225T065249Z") 44 / var(--corner) stretch;
+    border-image: url("./assets/snes/bubble.webp?_site_release=20261225T222331Z") 44 / var(--corner) stretch;
     border-radius: var(--corner);
     background: #fff padding-box;
     font-size: clamp(19px, 5.8cqw, 44px);
@@ -5737,7 +5769,7 @@ body[data-style-mode="snes"]:has(.featured-thoughts) {
     color: var(--link);
     font-size: 1em;
     text-decoration: none;
-    &::before { content: ""; order: -2; width: 1.7em; aspect-ratio: 1; background: url("./assets/snes/link-icons.webp?_site_release=20261225T065249Z") calc(2 / 3 * 100%) 0 / 400% 100%; }
+    &::before { content: ""; order: -2; width: 1.7em; aspect-ratio: 1; background: url("./assets/snes/link-icons.webp?_site_release=20261225T222331Z") calc(2 / 3 * 100%) 0 / 400% 100%; }
     &::after { content: "View tweet"; order: -1; text-decoration: underline; }
   }
   & .featured-post { padding: 0; border: 0; border-radius: 0; overflow: visible; & > p { padding-bottom: .3em; } }
@@ -5771,7 +5803,7 @@ body[data-style-mode="snes"]:has(.featured-thoughts) {
 body[data-style-mode="snes"]:has(.picture-carousel) {
   --wood: #6b3a12;
   & > main {
-    background: url("./assets/snes/pictures-phone.webp?_site_release=20261225T065249Z") center bottom / cover;
+    background: url("./assets/snes/pictures-phone.webp?_site_release=20261225T222331Z") center bottom / cover;
     &::after { left: 50cqw; bottom: 3.5cqw; width: min(13.6cqw, 9cqh); }
   }
   & .pictures-page-heading { position: absolute; inset: 11px 0 auto; display: grid; grid-template-columns: minmax(0, 54px) auto 54px; justify-content: center; margin: 0; padding: 0; border: 0; font-size: clamp(20px, 7cqw, 48px); }
@@ -5836,7 +5868,7 @@ body[data-style-mode="snes"]:has(.picture-carousel) {
     width: auto;
     padding: 0;
     border: calc(.8 * var(--molding)) solid transparent;
-    border-image: url("./assets/snes/frame.webp?_site_release=20261225T065249Z") 40 / var(--molding) stretch;
+    border-image: url("./assets/snes/frame.webp?_site_release=20261225T222331Z") 40 / var(--molding) stretch;
     border-radius: 0;
     background: var(--ink) padding-box;
   }
@@ -5909,7 +5941,7 @@ body[data-style-mode="snes"]:has(.picture-carousel) {
 /* Links: each one is a sign standing in a pipe. */
 body[data-style-mode="snes"]:has(.xbox-link-grid) {
   & > main {
-    background: url("./assets/snes/links-phone.webp?_site_release=20261225T065249Z") center bottom / cover;
+    background: url("./assets/snes/links-phone.webp?_site_release=20261225T222331Z") center bottom / cover;
     --pose: 75%;
     &::after { left: 48cqw; bottom: 9cqw; width: 14cqw; }
   }
@@ -5937,15 +5969,15 @@ body[data-style-mode="snes"]:has(.xbox-link-grid) {
     width: var(--sign);
     height: var(--height);
     padding: 0 .3em calc(var(--height) - .76 * var(--sign));
-    background: url("./assets/snes/sign.webp?_site_release=20261225T065249Z") center top / 100% auto no-repeat;
+    background: url("./assets/snes/sign.webp?_site_release=20261225T222331Z") center top / 100% auto no-repeat;
     color: #14100c;
     font-size: calc(.205 * var(--sign));
     line-height: .8;
     text-align: center;
     text-decoration: none;
-    &::before { content: ""; width: 1.95em; aspect-ratio: 1; margin: -.1em 0; background: url("./assets/snes/link-icons.webp?_site_release=20261225T065249Z") calc(var(--icon, 0) / 3 * 100%) 0 / 400% 100%; }
+    &::before { content: ""; width: 1.95em; aspect-ratio: 1; margin: -.1em 0; background: url("./assets/snes/link-icons.webp?_site_release=20261225T222331Z") calc(var(--icon, 0) / 3 * 100%) 0 / 400% 100%; }
     /* The foot of the pipe, which overlaps its plain middle on short signs. */
-    &::after { content: ""; position: absolute; inset: auto 0 0; height: 16%; background: url("./assets/snes/sign.webp?_site_release=20261225T065249Z") center bottom / 100% auto no-repeat; }
+    &::after { content: ""; position: absolute; inset: auto 0 0; height: 16%; background: url("./assets/snes/sign.webp?_site_release=20261225T222331Z") center bottom / 100% auto no-repeat; }
     &:hover { color: #14100c; filter: brightness(1.08); }
   }
   & [data-xbox-link-icon="linkedin"] { --icon: 1; }
@@ -5966,7 +5998,7 @@ body[data-style-mode="snes"]:has(.xbox-link-grid) {
     & > main {
       --sink: 0px;
       --tail: 6cqw;
-      background-image: url("./assets/snes/thoughts-desktop.webp?_site_release=20261225T065249Z");
+      background-image: url("./assets/snes/thoughts-desktop.webp?_site_release=20261225T222331Z");
       &::before { left: 40.8cqw; bottom: calc(25.4cqw - .775 * var(--tail)); }
       &::after { left: 51.6cqw; bottom: 13cqw; width: 8.6cqw; }
     }
@@ -5978,7 +6010,7 @@ body[data-style-mode="snes"]:has(.xbox-link-grid) {
   }
   body[data-style-mode="snes"]:has(.picture-carousel) {
     & > main {
-      background-image: url("./assets/snes/pictures-desktop.webp?_site_release=20261225T065249Z");
+      background-image: url("./assets/snes/pictures-desktop.webp?_site_release=20261225T222331Z");
       &::after { left: 10.8cqw; bottom: 3cqw; width: 8.4cqw; }
     }
     & .pictures-page-heading { inset-block-start: 1.6cqw; font-size: clamp(20px, 3.8cqw, 50px); }
@@ -6004,7 +6036,7 @@ body[data-style-mode="snes"]:has(.xbox-link-grid) {
   }
   body[data-style-mode="snes"]:has(.xbox-link-grid) {
     & > main {
-      background-image: url("./assets/snes/links-desktop.webp?_site_release=20261225T065249Z");
+      background-image: url("./assets/snes/links-desktop.webp?_site_release=20261225T222331Z");
       &::after { left: 25.6cqw; bottom: 3.6cqw; width: 7.8cqw; }
     }
     & .xbox-link-grid { --sign: min(20.4cqw, 44cqh); --height: calc(1.5576 * var(--sign)); inset-block-end: 11cqw; grid-template-columns: repeat(4, var(--sign)); gap: 2.4cqw; }

@@ -2,7 +2,7 @@
 
 Canonical URL: https://charliethompson.lol/
 Language: en-US
-Last updated: 2026-12-12
+Last updated: 2026-12-25
 
 ## Summary
 
@@ -37,7 +37,7 @@ without JavaScript and copied into the visitor’s own AI assistant.
 URL: https://charliethompson.lol/thoughts.html
 Markdown: https://charliethompson.lol/thoughts.html.md
 
-Public writing page with a mixed Featured landing view, including the selected April 8, 2024 tweet about the difficulty of migrating Bitcoin to post-quantum signatures and Agent Village Wrapped 2026. Tweets contains a newest-first archive from data/tweets/public-posts.json with profile portraits plus search and year filtering. Posts is reserved for longer-form static files added under thoughts/ and linked from the Posts view.
+Featured includes tweets about Bitcoin's transition to post-quantum signatures, Ethereum's valuation compared with Snapchat, the odds of AGI before 2030, and privacy-preserving surveillance with zero-knowledge proofs. It also includes the article Agent Village Wrapped 2026. Tweets contains a newest-first archive from data/tweets/public-posts.json with profile portraits plus search and year filtering. Posts is reserved for longer-form static files added under thoughts/ and linked from the Posts view.
 
 ### Pictures
 

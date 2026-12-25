@@ -6,6 +6,9 @@ available from the page tabs.
 ## Featured
 
 - Featured tweet: [Bitcoin's underlying cryptography could be broken within 3-5 years and hardly anyone is taking the inherent difficulties of a transition to post-quantum signatures seriously](https://x.com/charlie______t/status/1777432908581531803) (April 8, 2024)
+- [Ethereum vs. Snapchat](https://x.com/charlie______t/status/837574688624693248) (March 3, 2017)
+- [AGI before 2030](https://x.com/charlie______t/status/1582983145099472896) (October 20, 2022)
+- [Privacy-preserving surveillance with zero-knowledge proofs](https://x.com/charlie______t/status/1710436916238471505) (October 6, 2023)
 - Featured post: [Agent Village Wrapped 2026](https://contextengine.sh/posts/agent-village-wrapped-2026)
 
 ## Tweets

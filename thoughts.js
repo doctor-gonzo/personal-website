@@ -1,10 +1,9 @@
 (function () {
   const list = document.querySelector("[data-tweet-list]");
-  if (!list) return;
+  const featuredLists = Array.from(document.querySelectorAll("[data-featured-tweet-list]"));
+  if (!list && !featuredLists.length) return;
 
-  const source = list.dataset.src || "./data/tweets/public-posts.json";
-  const featuredList = document.querySelector("[data-featured-tweet-list]");
-  const featuredTweetId = featuredList?.dataset.featuredTweetId || "";
+  const source = list?.dataset.src || "./data/tweets/public-posts.json";
   const thoughtModeButtons = Array.from(document.querySelectorAll("[data-thought-mode]"));
   const thoughtPanels = Array.from(document.querySelectorAll("[data-thought-panel]"));
   const searchInput = document.querySelector("[data-tweet-search]");
@@ -59,12 +58,14 @@
   selectThoughtMode(initialThoughtMode, { updateHash: false });
 
   function clearList(targetList = list) {
+    if (!targetList) return;
     while (targetList.firstChild) {
       targetList.removeChild(targetList.firstChild);
     }
   }
 
   function appendEmpty(message, targetList = list) {
+    if (!targetList) return;
     clearList(targetList);
     const item = document.createElement("li");
     item.textContent = message;
@@ -351,7 +352,7 @@
     profileImage.className = "tweet-profile-image";
     profileImage.width = 56;
     profileImage.height = 56;
-    profileImage.loading = targetList === featuredList ? "eager" : "lazy";
+    profileImage.loading = featuredLists.includes(targetList) ? "eager" : "lazy";
     profileImage.decoding = "async";
     profileLink.appendChild(profileImage);
     authorRow.appendChild(profileLink);
@@ -447,6 +448,7 @@
   }
 
   function renderFilteredTweets() {
+    if (!list) return;
     const posts = getFilteredPosts();
 
     clearList();
@@ -463,17 +465,12 @@
   }
 
   function renderFeaturedTweet() {
-    if (!featuredList) return;
-
-    const featuredTweet = postsById.get(String(featuredTweetId));
-    clearList(featuredList);
-
-    if (!featuredTweet) {
-      appendEmpty("Featured tweet unavailable.", featuredList);
-      return;
-    }
-
-    appendTweet(featuredTweet, featuredList);
+    featuredLists.forEach(featuredList => {
+      const featuredTweet = postsById.get(featuredList.dataset.featuredTweetId);
+      clearList(featuredList);
+      if (featuredTweet) appendTweet(featuredTweet, featuredList);
+      else appendEmpty("Featured tweet unavailable.", featuredList);
+    });
   }
 
   function populateYearFilter(posts) {
@@ -531,9 +528,7 @@
 
       if (posts.length === 0) {
         appendEmpty("No imported tweets yet.");
-        if (featuredList) {
-          appendEmpty("Featured tweet unavailable.", featuredList);
-        }
+        featuredLists.forEach(target => appendEmpty("Featured tweet unavailable.", target));
         return;
       }
 
@@ -550,8 +545,6 @@
     })
     .catch(() => {
       appendEmpty("Tweets could not be loaded.");
-      if (featuredList) {
-        appendEmpty("Featured tweet unavailable.", featuredList);
-      }
+      featuredLists.forEach(target => appendEmpty("Featured tweet unavailable.", target));
     });
 })();

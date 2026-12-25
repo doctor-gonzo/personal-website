@@ -10,7 +10,7 @@ This is a static site designed for GitHub Pages, IPFS, and ENS contenthash hosti
 - [Homepage Markdown](https://charliethompson.lol/index.html.md): Clean Markdown copy of the homepage.
 - [Foresight 2026](https://charliethompson.lol/foresight-2026/): A copyable overlap prompt, Context Engine link, project email signup, and personal links.
 - [Resume](https://charliethompson.lol/resume/democracy/): Public resume and work history.
-- [Thoughts](https://charliethompson.lol/thoughts.html): A mixed Featured landing view opens with a selected tweet and post; Tweets contains a newest-first archive from `data/tweets/public-posts.json` with search and year filtering, while Posts is reserved for longer-form writing.
+- [Thoughts](https://charliethompson.lol/thoughts.html) opens with selected tweets and an article. The Tweets tab has a searchable archive with a year filter. Posts collects longer-form writing.
 - [Thoughts Markdown](https://charliethompson.lol/thoughts.html.md): LLM-readable posts index.
 - [Pictures](https://charliethompson.lol/pictures.html): AI-generated and camera picture collections by Charlie Thompson.
 - [Pictures Markdown](https://charliethompson.lol/pictures.html.md): LLM-readable pictures page summary.
