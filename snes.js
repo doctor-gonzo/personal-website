@@ -1,4 +1,4 @@
-// SNES Orchard builds an archipelago map and a full-screen reading view from the
+// SNES Orchard builds an island map and a full-screen reading view from the
 // project list already in the page. styles/snes.css shows them in that theme.
 (function () {
   const root = document.body;
@@ -28,36 +28,53 @@
     }));
   }
 
-  const projects = items.map(item => ({
+  // The trail over the map, in pixels of the artwork, from the top of the ladder.
+  // A third entry names the project whose stop is there.
+  const width = 1174, height = 869;
+  const trail = [
+    [377, 142], [334, 144], [303, 152], [281, 168], [270, 198], [278, 221], [293, 234], [327, 250],
+    [377, 262, "ai-consciousness"], [373, 451, "public-goods"], [358, 516], [302, 614], [293, 665],
+    [295, 710, "quantum-computing"], [381, 707], [459, 672], [544, 685], [632, 670],
+    [642, 675, "context-engine"], [715, 707], [804, 710, "zuzalu-social-infrastructure"], [836, 636],
+    [893, 567, "proof-of-human"], [945, 528], [971, 479], [985, 396], [973, 344, "academic-research"],
+    [949, 336], [910, 334], [867, 296], [815, 292], [803, 270], [803, 235, "security-research"]
+  ];
+  // Each landmark's button [left, top, width, height], the center of its yellow
+  // spot, and where Charlie stands beside it. `face` turns him to the left.
+  const landmarks = {
+    "context-engine": { button: [448, 563, 192, 170], spot: [544, 685], stand: [642, 688], face: -1 },
+    "zuzalu-social-infrastructure": { button: [687, 580, 170, 170], spot: [804, 710], stand: [804, 769] },
+    "proof-of-human": { button: [857, 434, 170, 170], spot: [893, 567], stand: [893, 651] },
+    "academic-research": { button: [871, 190, 170, 190], spot: [973, 344], stand: [973, 424] },
+    "security-research": { button: [701, 100, 170, 170], spot: [803, 235], stand: [803, 314] },
+    "ai-consciousness": { button: [325, 145, 218, 170], spot: [377, 262], stand: [377, 337] },
+    "public-goods": { button: [237, 371, 180, 170], spot: [373, 451], stand: [373, 515] },
+    "quantum-computing": { button: [133, 541, 211, 208], spot: [295, 710], stand: [295, 769] }
+  };
+  // Projects are numbered along the trail, starting at Context Engine.
+  const order = trail.flatMap(([, , id]) => id || []);
+  const place = id => (order.indexOf(id) - order.indexOf("context-engine") + order.length) % order.length;
+  const projects = items.map((item, icon) => ({
     ...JSON.parse(item.dataset.project),
+    icon,
     id: item.dataset.xboxArt,
     rows: Array.from(item.querySelectorAll("ul:not(.tweet-list) > li")),
     tweet: item.querySelector("[data-project-tweet]")?.cloneNode(true)
-  }));
-  // Where each project's stop is on the map, in pixels of the artwork.
-  const width = 1460, height = 988;
-  const places = [
-    [405, 550], [302, 248], [723, 295], [1145, 252], // Context Engine, castle, quantum computer, glass head
-    [1051, 550], [312, 868], [685, 880], [1187, 873] // terraces, clock tower, hedge garden, hands
-  ];
-  // The painted paths: two stops, and the turns between them.
-  const paths = [
-    [1, 2, [405, 248], [530, 268]],
-    [2, 3, [920, 268], [1050, 252]],
-    [3, 4, [1205, 270], [1232, 320], [1195, 375], [1055, 435], [1035, 480]],
-    [4, 0, [995, 470], [870, 412], [695, 430], [625, 460], [575, 520], [515, 548]],
-    [0, 5, [345, 550], [285, 570], [260, 620], [265, 670], [285, 830]],
-    [5, 6, [395, 860], [495, 858], [595, 875]],
-    [6, 4, [595, 860], [545, 720], [515, 685], [835, 553], [955, 540]],
-    [4, 7, [1115, 555], [1165, 600], [1145, 650], [1055, 670], [955, 695], [900, 750], [915, 820], [995, 865]]
-  ];
+  })).filter(project => landmarks[project.id]).sort((a, b) => place(a.id) - place(b.id));
+
   const isActive = () => root.dataset.styleMode === "snes";
+  // The same screens show the full card in styles/snes.css. It opens on Context
+  // Engine. On larger ones Charlie waits at the ladder until a stop is chosen.
+  const compact = matchMedia("(orientation: portrait), (max-height: 540px)");
   const saved = isActive() ? history.state?.orchard : null;
-  let current = Math.max(0, projects.findIndex(project => project.id === saved?.id));
+  let current = projects.findIndex(project => project.id === saved?.id);
+  if (current < 0 && compact.matches) current = 0;
 
   const stops = projects.map((project, index) => {
+    const { button: [left, top, wide, tall], spot: [x, y] } = landmarks[project.id];
     const stop = button("snes-stop", project.title);
-    stand(stop, index);
+    Object.assign(stop.style, position([left, top]), { width: wide / width * 100 + "%", height: tall / height * 100 + "%" });
+    stop.style.setProperty("--spot", `${(x - left) / wide * 100}% ${(y - top) / tall * 100}%`);
     stop.setAttribute("aria-controls", "snes-card");
     stop.addEventListener("click", () => {
       if (index === current) return open();
@@ -65,14 +82,11 @@
       card.scrollIntoView({ block: "nearest" });
     });
     stop.addEventListener("keydown", event => {
-      const direction = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[event.key];
-      if (!direction || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const by = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!by || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
-      const next = neighbor(index, direction);
-      if (next === undefined) return;
-      choose(next);
-      stops[next].focus({ preventScroll: true });
-      stops[next].scrollIntoView({ block: "nearest" });
+      step(by);
+      stops[current].focus();
     });
     return stop;
   });
@@ -81,60 +95,28 @@
     return { left: x / width * 100 + "%", top: y / height * 100 + "%" };
   }
 
-  function stand(element, index) {
-    Object.assign(element.style, position(places[index]));
-  }
-
-  // The nearest stop that way. One straight ahead beats one off to the side.
-  function neighbor(index, [x, y]) {
-    const [fromX, fromY] = places[index];
-    let best, distance = Infinity;
-    places.forEach(([toX, toY], next) => {
-      const ahead = (toX - fromX) * x + (toY - fromY) * y;
-      const aside = Math.abs((toX - fromX) * y + (toY - fromY) * x);
-      if (ahead <= aside * .5 || ahead + aside * 2 >= distance) return;
-      [best, distance] = [next, ahead + aside * 2];
-    });
-    return best;
-  }
-
   const distance = ([x, y], [toX, toY]) => Math.hypot(toX - x, toY - y);
-  const lengthOf = points => points.slice(1).reduce((sum, point, i) => sum + distance(points[i], point), 0);
 
-  // The shortest walk to a stop, as points along the paths. A new choice can
-  // find Yoshi between two stops, so he sets off from either end of that path.
-  function route(from, to) {
-    let detour = Infinity, walks, best;
-    for (const [a, b, ...turns] of paths) {
-      const line = [places[a], ...turns, places[b]];
-      for (let i = 1; i < line.length; i++) {
-        const extra = distance(line[i - 1], from) + distance(from, line[i]) - distance(line[i - 1], line[i]);
-        if (extra >= detour) continue;
-        detour = extra;
-        walks = [
-          { seen: [a], points: [from, ...line.slice(0, i).reverse()] },
-          { seen: [b], points: [from, ...line.slice(i)] }
-        ];
-      }
+  // The walk to a stop, as points along the trail. A new choice can find Charlie
+  // between two stops, so he joins the trail at its nearest stretch.
+  function route(from, id) {
+    let detour = Infinity, at;
+    for (let i = 1; i < trail.length; i++) {
+      const extra = distance(trail[i - 1], from) + distance(from, trail[i]) - distance(trail[i - 1], trail[i]);
+      if (extra < detour) [detour, at] = [extra, i];
     }
-    for (const { seen, points } of walks) {
-      const at = seen.at(-1);
-      if (at === to && (!best || lengthOf(points) < lengthOf(best))) best = points;
-      for (const [a, b, ...turns] of paths) {
-        const next = at === a ? b : at === b ? a : undefined;
-        if (next === undefined || seen.includes(next)) continue;
-        walks.push({ seen: [...seen, next], points: [...points, ...(at === a ? turns : turns.toReversed()), places[next]] });
-      }
-    }
-    return best;
+    const goal = trail.findIndex(point => point[2] === id);
+    const between = goal >= at ? trail.slice(at, goal + 1) : trail.slice(goal, at).reverse();
+    return [from, ...between, landmarks[id].stand];
   }
 
-  // Yoshi follows the painted path and faces the way he walks. Every step covers
-  // the same distance. styles/snes.css shows one pose of yoshi-walk.webp.
-  function walk(to) {
-    const now = getComputedStyle(yoshi);
+  // Charlie follows the trail and faces the way he walks. Every step covers the
+  // same distance. styles/snes.css shows one pose of charlie.webp.
+  function walk(id) {
+    const now = getComputedStyle(charlie);
     const from = [parseFloat(now.left) / map.clientWidth * width, parseFloat(now.top) / map.clientHeight * height];
-    const points = route(from, to), total = lengthOf(points);
+    const points = route(from, id);
+    const total = points.slice(1).reduce((sum, point, i) => sum + distance(points[i], point), 0);
     let walked = 0, scale = now.scale;
     const frames = points.slice(1).flatMap((end, i) => {
       const start = points[i], across = end[0] - start[0], offset = walked / total;
@@ -142,22 +124,26 @@
       walked += distance(start, end);
       return [{ ...position(start), scale, offset }, { ...position(end), scale, offset: Math.min(1, walked / total) }];
     });
-    for (const animation of yoshi.getAnimations()) animation.cancel();
-    stand(yoshi, to);
-    yoshi.style.scale = scale;
+    stand(id);
     if (!total || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const poses = Math.ceil(total / 44);
+    const poses = Math.ceil(total / 58);
     for (let i = 0; i <= poses; i++) {
       const pose = i < poses ? 1 + i % 4 : 0;
       frames.push({ backgroundPositionX: pose / 4 * 100 + "%", offset: i / poses, easing: "step-end" });
     }
-    yoshi.animate(frames.sort((a, b) => a.offset - b.offset), Math.min(3000, total * 1.7));
+    charlie.animate(frames.sort((a, b) => a.offset - b.offset), Math.min(3000, total * 1.6));
   }
 
-  const yoshi = make("span", "snes-yoshi");
-  yoshi.setAttribute("aria-hidden", "true");
-  stand(yoshi, current);
-  const map = make("div", "snes-map", [...stops, yoshi]);
+  function stand(id) {
+    for (const animation of charlie.getAnimations()) animation.cancel();
+    Object.assign(charlie.style, position(landmarks[id]?.stand || trail[0]));
+    charlie.style.scale = landmarks[id]?.face === -1 ? "-1 1" : "1";
+  }
+
+  const charlie = make("span", "snes-charlie");
+  charlie.setAttribute("aria-hidden", "true");
+  stand(projects[current]?.id);
+  const map = make("div", "snes-map", [...stops, charlie]);
   map.setAttribute("role", "group");
   map.setAttribute("aria-label", "Projects");
 
@@ -167,11 +153,14 @@
   summary.tabIndex = -1;
   const expand = button("snes-caret");
   expand.setAttribute("aria-haspopup", "dialog");
+  // Larger screens leave these two out: every stop is in easy reach there.
+  const back = button("snes-arrow snes-previous", "Previous project");
+  const forward = button("snes-arrow snes-next", "Next project");
   const footer = make("div", "snes-card-footer");
   const card = make("section", "snes-card snes-window", [summary, footer]);
   card.id = "snes-card";
   card.setAttribute("aria-label", "Selected project");
-  list.after(make("div", "snes-home", [map, card]));
+  list.after(make("div", "snes-home", [make("div", "snes-frame", map), card]));
   // The caret is the control. A click on the text opens the same view, and
   // dragging across it still selects text.
   expand.addEventListener("click", open);
@@ -190,8 +179,8 @@
   reader.append(content, ...tweets);
   const count = make("p", "snes-count");
   count.setAttribute("aria-live", "polite");
-  const previous = button("snes-previous", "Previous project", "Previous");
-  const next = button("snes-next", "Next project", "Next");
+  const previous = button("snes-arrow snes-previous", "Previous project");
+  const next = button("snes-arrow snes-next", "Next project");
   const collapse = button("snes-caret is-open", "Close details");
   const details = make("dialog", "snes-details", make("div", "snes-window", [
     reader, make("div", "snes-steps", [previous, count, next, collapse])
@@ -201,7 +190,7 @@
 
   function heading(project, title) {
     const icon = make("span", "snes-icon");
-    icon.style.setProperty("--icon", projects.indexOf(project));
+    icon.style.setProperty("--icon", project.icon);
     icon.setAttribute("aria-hidden", "true");
     const element = make("div", "snes-heading", [icon, make("div", "", [title, make("p", "snes-date", project.date)])]);
     element.dataset.project = project.id;
@@ -243,21 +232,29 @@
     content.replaceChildren(...parts);
     for (const tweet of tweets) tweet.hidden = tweet !== project.tweet;
     reader.scrollTop = 0;
-    const pad = number => String(number).padStart(2, "0");
-    count.replaceChildren(make("span", "sr-only", project.title + ", "), `${pad(current + 1)} / ${pad(projects.length)}`);
+    count.replaceChildren(make("span", "sr-only", project.title + ", "), progress());
   }
 
+  const progress = () => [current + 1, projects.length].map(number => String(number).padStart(2, "0")).join(" / ");
+
   function select(index) {
-    if (index !== current) walk(index);
-    current = index;
     const project = projects[index];
+    if (index !== current) walk(project.id);
+    current = index;
     stops.forEach((stop, i) => {
       stop.setAttribute("aria-pressed", String(i === index));
-      // Arrow keys move around the map; Tab continues to the summary.
+      // Arrow keys move along the trail; Tab continues to the summary.
       stop.tabIndex = i === index ? 0 : -1;
     });
-    summary.replaceChildren(heading(project, make("h2", "snes-title", project.cover || project.title)), make("p", "", project.summary));
-    footer.replaceChildren(links("snes-links", project.quick), expand);
+    card.hidden = false;
+    // styles/snes.css shows the short name where the full one would not fit.
+    const title = make("h2", "snes-title", project.cover
+      ? [make("span", "snes-full", project.title), make("span", "snes-short", project.cover)] : project.title);
+    summary.replaceChildren(heading(project, title), make("p", "", project.summary));
+    // Only the middle changes. An arrow taken out of the page would lose its focus.
+    const middle = project.quick.length ? links("snes-links", project.quick) : make("p", "snes-count", progress());
+    if (footer.children.length) footer.children[1].replaceWith(middle);
+    else footer.append(back, middle, forward, expand);
     expand.setAttribute("aria-label", "Open details: " + project.title);
     if (details.open) renderDetails();
   }
@@ -315,9 +312,12 @@
     if (!isActive() && details.open) details.close();
   });
 
-  const step = by => choose((current + by + projects.length) % projects.length);
-  previous.addEventListener("click", () => step(-1));
-  next.addEventListener("click", () => step(1));
+  function step(by) {
+    // Before the first choice, the first stop holds the focus.
+    choose((Math.max(0, current) + by + projects.length) % projects.length);
+  }
+  for (const control of [back, previous]) control.addEventListener("click", () => step(-1));
+  for (const control of [forward, next]) control.addEventListener("click", () => step(1));
   collapse.addEventListener("click", () => details.close());
   details.addEventListener("keydown", event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -325,6 +325,16 @@
     if (event.key === "ArrowRight") step(1);
   });
 
-  select(current);
-  if (saved?.open) show();
+  compact.addEventListener("change", () => {
+    if (current < 0 && compact.matches) select(0);
+  });
+
+  if (current < 0) {
+    card.hidden = true;
+    stops.forEach((stop, i) => {
+      stop.setAttribute("aria-pressed", "false");
+      stop.tabIndex = i ? -1 : 0;
+    });
+  } else select(current);
+  if (saved?.open && current >= 0) show();
 })();

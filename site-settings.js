@@ -102,6 +102,60 @@
     brand.replaceChildren(words);
   }
 
+  // SNES shows one featured thought at a time in Charlie's speech bubble. The
+  // tweets arrive after this runs, and any that cannot be shown are left out.
+  function prepareSnesThoughts() {
+    const main = document.querySelector("main");
+    const featured = main.querySelector(".featured-thoughts");
+    const bubbles = main.querySelectorAll("[data-thought-panel]");
+    const candidates = [...featured.querySelectorAll("[data-featured-tweet-list], .featured-post")];
+    const unavailable = page => page.matches("ul") && !page.querySelector("a") && /unavailable/.test(page.textContent);
+    let pages = [], current = Number(history.state?.snesThought) || 0;
+
+    const count = document.createElement("p");
+    count.className = "snes-count";
+    count.setAttribute("aria-live", "polite");
+    const arrow = (name, label, step) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "snes-arrow snes-" + name;
+      button.setAttribute("aria-label", label);
+      button.addEventListener("click", () => {
+        current = (current + step + pages.length) % pages.length;
+        history.replaceState({ ...history.state, snesThought: current }, "");
+        update();
+        featured.scrollTop = 0;
+      });
+      return button;
+    };
+    const pager = document.createElement("div");
+    pager.className = "snes-pager";
+    pager.append(arrow("previous", "Previous thought", -1), count, arrow("next", "Next thought", 1));
+    main.append(pager);
+
+    function update() {
+      const active = root.dataset.styleMode === "snes";
+      pages = candidates.filter(page => !unavailable(page));
+      current = Math.min(current, pages.length - 1);
+      for (const page of candidates) page.classList.toggle("is-turned", page !== pages[current]);
+      const number = [current + 1, pages.length].map(value => String(value).padStart(2, "0")).join(" / ");
+      if (count.textContent !== number) count.textContent = number;
+      // A bubble scrolls, so the keyboard must be able to reach it.
+      for (const bubble of bubbles) active ? bubble.tabIndex = 0 : bubble.removeAttribute("tabindex");
+      // The label must contain the words that styles/snes.css shows.
+      for (const link of main.querySelectorAll(".tweet-external-link")) {
+        link.setAttribute("aria-label", active ? "View tweet on Twitter" : "Open on Twitter");
+      }
+    }
+    new MutationObserver(update).observe(main, { childList: true, subtree: true });
+    root.addEventListener("style-mode-change", update);
+    // A lazy picture on a turned page would only start to load once it is shown.
+    window.addEventListener("load", () => {
+      if (root.dataset.styleMode !== "snes") return;
+      for (const picture of featured.querySelectorAll("img")) picture.loading = "eager";
+    });
+  }
+
   function prepareXboxPreview() {
     const list = document.querySelector("main > section#work > ul");
     if (!list || document.querySelector(".xbox-preview")) return;
@@ -427,6 +481,7 @@
   prepareXboxPreview();
   prepareXboxWorkLinks();
   if (settings && xboxPage === "thoughts") prepareXboxOpen(".tweet-item, .featured-post");
+  if (settings && document.querySelector(".featured-thoughts")) prepareSnesThoughts();
   if (settings && xboxPage === "links") {
     prepareXboxOpen(".xbox-link-grid > li");
     moveWithArrows(document.querySelector(".xbox-link-grid"), "a");
