@@ -1,5 +1,5 @@
-// SNES Orchard builds an island map and a full-screen reading view from the
-// project list already in the page. styles/snes.css shows them in that theme.
+// SNES Orchard builds an island map and a reading view from the project list
+// already in the page. styles/snes.css shows them in that theme.
 (function () {
   const root = document.body;
   const list = document.querySelector("#work > ul");
@@ -63,19 +63,20 @@
   })).filter(project => landmarks[project.id]).sort((a, b) => place(a.id) - place(b.id));
 
   const isActive = () => root.dataset.styleMode === "snes";
-  // The same screens show the full card in styles/snes.css. It opens on Context
-  // Engine. On larger ones Charlie waits at the ladder until a stop is chosen.
+  // The same screens as in styles/snes.css. They show a short card, and the
+  // reading view in a dialog. Larger ones have room for that view beside the map.
   const compact = matchMedia("(orientation: portrait), (max-height: 540px)");
   const saved = isActive() ? history.state?.orchard : null;
   let current = projects.findIndex(project => project.id === saved?.id);
-  if (current < 0 && compact.matches) current = 0;
+  // Where the map is large, a visit begins with Charlie coming down the ladder.
+  if (current < 0 && (compact.matches || !isActive())) current = 0;
 
   const stops = projects.map((project, index) => {
     const { button: [left, top, wide, tall], spot: [x, y] } = landmarks[project.id];
     const stop = button("snes-stop", project.title);
     Object.assign(stop.style, position([left, top]), { width: wide / width * 100 + "%", height: tall / height * 100 + "%" });
     stop.style.setProperty("--spot", `${(x - left) / wide * 100}% ${(y - top) / tall * 100}%`);
-    stop.setAttribute("aria-controls", "snes-card");
+    stop.setAttribute("aria-controls", "snes-card snes-view");
     stop.addEventListener("click", () => {
       if (index === current) return open();
       choose(index);
@@ -153,14 +154,14 @@
   summary.tabIndex = -1;
   const expand = button("snes-caret");
   expand.setAttribute("aria-haspopup", "dialog");
-  // Larger screens leave these two out: every stop is in easy reach there.
   const back = button("snes-arrow snes-previous", "Previous project");
   const forward = button("snes-arrow snes-next", "Next project");
   const footer = make("div", "snes-card-footer");
   const card = make("section", "snes-card snes-window", [summary, footer]);
   card.id = "snes-card";
   card.setAttribute("aria-label", "Selected project");
-  list.after(make("div", "snes-home", [make("div", "snes-frame", map), card]));
+  const home = make("div", "snes-home", [make("div", "snes-frame", map), card]);
+  list.after(home);
   // The caret is the control. A click on the text opens the same view, and
   // dragging across it still selects text.
   expand.addEventListener("click", open);
@@ -172,7 +173,6 @@
   reader.tabIndex = 0;
   reader.setAttribute("role", "region");
   reader.setAttribute("aria-labelledby", "snes-details-title");
-  reader.autofocus = true;
   const content = make("div");
   // thoughts.js runs next and fills in every tweet it finds in the page.
   const tweets = projects.flatMap(project => project.tweet || []);
@@ -182,11 +182,20 @@
   const previous = button("snes-arrow snes-previous", "Previous project");
   const next = button("snes-arrow snes-next", "Next project");
   const collapse = button("snes-caret is-open", "Close details");
-  const details = make("dialog", "snes-details", make("div", "snes-window", [
+  const view = make("div", "snes-view snes-window", [
     reader, make("div", "snes-steps", [previous, count, next, collapse])
-  ]));
+  ]);
+  view.id = "snes-view";
+  const details = make("dialog", "snes-details");
   details.setAttribute("aria-labelledby", "snes-details-title");
   root.append(details);
+
+  function arrange() {
+    if (details.open) details.close();
+    // Only a dialog should take the focus when it appears.
+    reader.autofocus = compact.matches;
+    (compact.matches ? details : home).append(view);
+  }
 
   function heading(project, title) {
     const icon = make("span", "snes-icon");
@@ -246,17 +255,14 @@
       // Arrow keys move along the trail; Tab continues to the summary.
       stop.tabIndex = i === index ? 0 : -1;
     });
-    card.hidden = false;
-    // styles/snes.css shows the short name where the full one would not fit.
-    const title = make("h2", "snes-title", project.cover
-      ? [make("span", "snes-full", project.title), make("span", "snes-short", project.cover)] : project.title);
+    const title = make("h2", "snes-title", project.cover || project.title);
     summary.replaceChildren(heading(project, title), make("p", "", project.summary));
     // Only the middle changes. An arrow taken out of the page would lose its focus.
     const middle = project.quick.length ? links("snes-links", project.quick) : make("p", "snes-count", progress());
     if (footer.children.length) footer.children[1].replaceWith(middle);
     else footer.append(back, middle, forward, expand);
     expand.setAttribute("aria-label", "Open details: " + project.title);
-    if (details.open) renderDetails();
+    if (details.open || !compact.matches) renderDetails();
   }
 
   function choose(index) {
@@ -278,7 +284,7 @@
   }
 
   function open() {
-    if (details.open) return;
+    if (details.open || !compact.matches) return;
     remember(false);
     remember(true, true);
     show();
@@ -292,7 +298,7 @@
       return;
     }
     select(Math.max(0, projects.findIndex(project => project.id === saved.id)));
-    if (!details.open) show();
+    if (!details.open && compact.matches) show();
   }
 
   details.addEventListener("close", () => {
@@ -313,8 +319,7 @@
   });
 
   function step(by) {
-    // Before the first choice, the first stop holds the focus.
-    choose((Math.max(0, current) + by + projects.length) % projects.length);
+    choose((current + by + projects.length) % projects.length);
   }
   for (const control of [back, previous]) control.addEventListener("click", () => step(-1));
   for (const control of [forward, next]) control.addEventListener("click", () => step(1));
@@ -326,15 +331,11 @@
   });
 
   compact.addEventListener("change", () => {
-    if (current < 0 && compact.matches) select(0);
+    arrange();
+    if (!compact.matches) renderDetails();
   });
 
-  if (current < 0) {
-    card.hidden = true;
-    stops.forEach((stop, i) => {
-      stop.setAttribute("aria-pressed", "false");
-      stop.tabIndex = i ? -1 : 0;
-    });
-  } else select(current);
-  if (saved?.open && current >= 0) show();
+  arrange();
+  select(Math.max(0, current));
+  if (saved?.open && compact.matches) show();
 })();
