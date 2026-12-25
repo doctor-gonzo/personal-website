@@ -37,7 +37,7 @@
       content="A research page on quantum computing risk to Bitcoin and elliptic curve cryptography, with an inline Dec 2025 report."
     >
     <title>Quantum Computing and Bitcoin - Charlie Thompson</title>
-    <link rel="stylesheet" href="./styles.css?v=xbox-blades-1&_site_release=20261225T052000Z">
+    <link rel="stylesheet" href="./styles.css?v=xbox-blades-1&_site_release=20261225T065249Z">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -117,7 +117,7 @@
   <body data-style-mode="minimal" data-demo-features="off">
     <script>
       (function () {
-        // A saved theme always wins, and first visits open in SNES where the browser can draw it.
+        // A saved theme always wins, and first visits open in Xbox where the browser can draw it.
         // Hold the page hidden until its scripts finish, avoiding a flash of another theme.
         var body = document.body;
         var canDraw = window.CSS && CSS.supports("selector(&)") && CSS.supports("selector(:has(a))");
@@ -127,7 +127,7 @@
         } catch {
           // Storage can be unavailable; the page still opens in the default theme.
         }
-        var mode = saved || (canDraw ? "snes" : "minimal");
+        var mode = saved || (canDraw ? "xbox360" : "minimal");
         if (!/^(snes|xbox360|windows95desktop)$/.test(mode) || new URLSearchParams(location.search).get("embed")) return;
         var reveal = function (loaded) {
           // Without site-settings.js only the plain page works. A first visit waits two seconds for it.
@@ -250,7 +250,7 @@
       </details>
     </main>
 
-    <script src="./release-watchdog.js?_site_release=20261225T052000Z" data-site-release="20261225T052000Z"></script>
-    <script src="./site-settings.js?v=xbox-blades-1&_site_release=20261225T052000Z"></script>
+    <script src="./release-watchdog.js?_site_release=20261225T065249Z" data-site-release="20261225T065249Z"></script>
+    <script src="./site-settings.js?v=xbox-blades-1&_site_release=20261225T065249Z"></script>
   </body>
 </html>

@@ -35,7 +35,7 @@
     <meta name="twitter:image" content="https://charliethompson.lol/assets/social/charlie-thompson-preview.png">
     <meta name="twitter:image:alt" content="Colorful glass portrait artwork for the personal website of Charlie Thompson.">
     <title>Charlie Thompson</title>
-    <link rel="stylesheet" href="./styles.css?v=xbox-blades-1&_site_release=20261225T052000Z">
+    <link rel="stylesheet" href="./styles.css?v=xbox-blades-1&_site_release=20261225T065249Z">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -95,7 +95,7 @@
   <body data-style-mode="minimal" data-demo-features="off">
     <script>
       (function () {
-        // A saved theme always wins, and first visits open in SNES where the browser can draw it.
+        // A saved theme always wins, and first visits open in Xbox where the browser can draw it.
         // Hold the page hidden until its scripts finish, avoiding a flash of another theme.
         var body = document.body;
         var canDraw = window.CSS && CSS.supports("selector(&)") && CSS.supports("selector(:has(a))");
@@ -105,7 +105,7 @@
         } catch {
           // Storage can be unavailable; the page still opens in the default theme.
         }
-        var mode = saved || (canDraw ? "snes" : "minimal");
+        var mode = saved || (canDraw ? "xbox360" : "minimal");
         if (!/^(snes|xbox360|windows95desktop)$/.test(mode) || new URLSearchParams(location.search).get("embed")) return;
         var reveal = function (loaded) {
           // Without site-settings.js only the plain page works. A first visit waits two seconds for it.
@@ -411,9 +411,9 @@
         </select>
       </div>
     </aside>
-    <script src="./release-watchdog.js?_site_release=20261225T052000Z" data-site-release="20261225T052000Z"></script>
-    <script src="./site-settings.js?v=xbox-blades-1&_site_release=20261225T052000Z"></script>
-    <script src="./snes.js?v=orchard-2&_site_release=20261225T052000Z"></script>
-    <script src="./desktop-window.js?v=desktop-selection-1&_site_release=20261225T052000Z"></script>
+    <script src="./release-watchdog.js?_site_release=20261225T065249Z" data-site-release="20261225T065249Z"></script>
+    <script src="./site-settings.js?v=xbox-blades-1&_site_release=20261225T065249Z"></script>
+    <script src="./snes.js?v=orchard-2&_site_release=20261225T065249Z"></script>
+    <script src="./desktop-window.js?v=desktop-selection-1&_site_release=20261225T065249Z"></script>
   </body>
 </html>
