@@ -1,6 +1,6 @@
 (function () {
   const STYLE_MODE_STORAGE_KEY = "charlie-site-style-mode";
-  const PUBLIC_STYLE_MODES = new Set(["minimal", "snes", "xbox360", "windows95desktop"]);
+  const PUBLIC_STYLE_MODES = new Set(["minimal", "snes", "xbox360", "windows95desktop", "ascii"]);
   const root = document.body;
   const params = new URLSearchParams(window.location.search);
   const embedMode = params.get("embed") || "";
@@ -8,7 +8,7 @@
   const settings = document.querySelector(".site-settings") || (embedMode ? null : makeThemePicker());
 
   // Only the homepage has the picker in its markup. The other pages show one in
-  // SNES and Xbox, so that no visitor has to go home to change the theme.
+  // SNES, Xbox and ASCII, so that no visitor has to go home to change the theme.
   function makeThemePicker() {
     const picker = document.createElement("aside");
     picker.className = "site-settings";
@@ -33,6 +33,7 @@
           <option value="snes">snes.scss</option>
           <option value="xbox360">xbox360.scss</option>
           <option value="windows95desktop">windows95.scss</option>
+          <option value="ascii">ascii.scss</option>
         </select>
       </div>`;
     return picker;
@@ -73,11 +74,10 @@
     return root.dataset.xboxPage = ["home", "thoughts", "pictures", "links"][current];
   }
 
-  // SNES puts a plain Links link and a multicolored name on the clouds.
-  function prepareSnesHeader() {
+  // SNES and ASCII show a plain Links link instead of the menu.
+  function prepareLinksLink() {
     const nav = document.querySelector(".site-nav");
-    const brand = document.querySelector(".brand");
-    if (!nav || !brand || nav.querySelector(".snes-links-link")) return;
+    if (!nav || nav.querySelector(".snes-links-link")) return;
 
     const link = document.createElement("a");
     link.className = "snes-links-link";
@@ -85,6 +85,12 @@
     link.textContent = "Links";
     if (nav.querySelector(".nav-dropdown > summary[aria-current]")) link.setAttribute("aria-current", "page");
     nav.appendChild(link);
+  }
+
+  // SNES puts a multicolored name on the clouds.
+  function prepareSnesBrand() {
+    const brand = document.querySelector(".brand");
+    if (!brand || brand.hasAttribute("aria-label")) return;
 
     const name = brand.textContent.trim();
     brand.setAttribute("aria-label", name);
@@ -521,15 +527,17 @@
       ? "minimal"
       : (PUBLIC_STYLE_MODES.has(mode) ? mode : "minimal");
     root.dataset.styleMode = nextMode;
-    if (settings && !settings.isConnected && ["snes", "xbox360"].includes(nextMode)) {
+    if (settings && !settings.isConnected && ["snes", "xbox360", "ascii"].includes(nextMode)) {
       document.querySelector("main").after(settings);
     }
-    if (nextMode === "snes") prepareSnesHeader();
+    if (["snes", "ascii"].includes(nextMode)) prepareLinksLink();
+    if (nextMode === "snes") prepareSnesBrand();
     if (nextMode !== "xbox360") root.dispatchEvent(new Event("xbox-close-project"));
     root.dispatchEvent(new Event("style-mode-change"));
     const label = nextMode === "windows95desktop" ? "Settings" : "Change Theme";
     toggleButton?.setAttribute("aria-label", label);
     toggleButton?.setAttribute("title", label);
+    if (toggleButton) toggleButton.ariaKeyShortcuts = nextMode === "ascii" ? "T" : null;
 
     if (themeSelect) {
       themeSelect.value = nextMode;
@@ -580,8 +588,11 @@
   window.addEventListener("pageshow", applySavedTheme);
   setDemoFeatures(!embedMode && root.dataset.demoFeatures === "on");
 
+  // Where a key opened the theme picker, so that Escape can go back there.
+  let openedFrom;
   if (toggleButton) {
     toggleButton.addEventListener("click", () => {
+      openedFrom = null;
       setPanelOpen(panel.hidden);
     });
   }
@@ -604,21 +615,27 @@
     if (event.key === "Escape" && panel && !panel.hidden) {
       const focused = panel.contains(document.activeElement);
       setPanelOpen(false);
-      if (focused) toggleButton.focus({ preventScroll: true });
+      if (focused) (openedFrom || toggleButton).focus({ preventScroll: true });
       return;
     }
-    // The Xbox A, X and Y keys press the on-screen button with that letter.
-    if (root.dataset.styleMode !== "xbox360" || !/^[axy]$/i.test(event.key) || !panel?.hidden ||
+    // The Xbox A, X and Y keys press the on-screen button with that letter, and
+    // T opens the theme picker in ASCII.
+    const keys = { xbox360: /^[axy]$/i, ascii: /^t$/i }[root.dataset.styleMode];
+    if (!keys?.test(event.key) || !panel?.hidden ||
         event.defaultPrevented || event.repeat || event.isComposing ||
         event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
         event.target.isContentEditable || event.target.closest?.("input, textarea, select") ||
         root.classList.contains("xbox-project-open") || document.querySelector("dialog[open]")) return;
-    const key = Array.from(settings.querySelectorAll(".xbox-key"))
-      .find(node => node.textContent === event.key.toUpperCase());
-    if (!key) return;
+    const pressed = root.dataset.styleMode === "ascii" ? toggleButton
+      : Array.from(settings.querySelectorAll(".xbox-key"))
+        .find(node => node.textContent === event.key.toUpperCase())?.closest("a, button");
+    if (!pressed) return;
     event.preventDefault();
-    key.closest("a, button").click();
-    if (!panel.hidden) themeSelect.focus();
+    const focused = document.activeElement;
+    pressed.click();
+    if (panel.hidden) return;
+    if (focused !== root) openedFrom = focused;
+    themeSelect.focus();
   });
 
   document.addEventListener("click", (event) => {

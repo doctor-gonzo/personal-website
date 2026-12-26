@@ -2,31 +2,8 @@
 // already in the page. styles/snes.css shows them in that theme.
 (function () {
   const root = document.body;
-  const list = document.querySelector("#work > ul");
-  const items = Array.from(list?.querySelectorAll(":scope > li[data-project]") || []);
-  if (!items.length || root.dataset.embedMode) return;
-
-  function make(tag, className, content = []) {
-    const element = document.createElement(tag);
-    if (className) element.className = className;
-    element.append(...[].concat(content));
-    return element;
-  }
-
-  function button(className, label, content = []) {
-    const element = make("button", className, content);
-    element.type = "button";
-    if (label) element.setAttribute("aria-label", label);
-    return element;
-  }
-
-  function links(className, entries) {
-    return make("div", className, entries.map(({ href, text }) => {
-      const link = make("a", "", text);
-      link.href = href;
-      return link;
-    }));
-  }
+  if (root.dataset.embedMode) return;
+  const { list, make, button, links, read, describe } = window.projectDetails;
 
   // The trail over the map, in pixels of the artwork, from the top of the ladder.
   // A third entry names the project whose stop is there.
@@ -54,13 +31,7 @@
   // Projects are numbered along the trail, starting at Context Engine.
   const order = trail.flatMap(([, , id]) => id || []);
   const place = id => (order.indexOf(id) - order.indexOf("context-engine") + order.length) % order.length;
-  const projects = items.map((item, icon) => ({
-    ...JSON.parse(item.dataset.project),
-    icon,
-    id: item.dataset.xboxArt,
-    rows: Array.from(item.querySelectorAll("ul:not(.tweet-list) > li")),
-    tweet: item.querySelector("[data-project-tweet]")?.cloneNode(true)
-  })).filter(project => landmarks[project.id]).sort((a, b) => place(a.id) - place(b.id));
+  const projects = read().filter(project => landmarks[project.id]).sort((a, b) => place(a.id) - place(b.id));
 
   const isActive = () => root.dataset.styleMode === "snes";
   // The same screens as in styles/snes.css. They show a short card, and the
@@ -174,7 +145,6 @@
   reader.setAttribute("role", "region");
   reader.setAttribute("aria-labelledby", "snes-details-title");
   const content = make("div");
-  // thoughts.js runs next and fills in every tweet it finds in the page.
   const tweets = projects.flatMap(project => project.tweet || []);
   reader.append(content, ...tweets);
   const count = make("p", "snes-count");
@@ -206,39 +176,11 @@
     return element;
   }
 
-  // Years become headings. The rest of each row keeps its original links.
-  function timeline(rows) {
-    const container = make("div", "snes-timeline");
-    let year;
-    for (const row of rows) {
-      const line = make("p", "", Array.from(row.cloneNode(true).childNodes));
-      const [prefix, date] = /^(\d{4}): */.exec(line.firstChild.textContent) || [];
-      if (prefix) line.firstChild.textContent = line.firstChild.textContent.slice(prefix.length);
-      if (date && date !== year) container.append(make("h3", "", year = date));
-      container.append(line);
-    }
-    return container;
-  }
-
   function renderDetails() {
     const project = projects[current];
     const title = make("h2", "snes-title", project.title);
     title.id = "snes-details-title";
-    const parts = [heading(project, title), make("p", "", project.summary)];
-    const used = new Set();
-    if (project.rows.length) {
-      const history = timeline(project.rows);
-      for (const link of history.querySelectorAll("a")) used.add(link.getAttribute("href"));
-      parts.push(history);
-    }
-    // Show each remaining destination once, under its most descriptive name.
-    const isShortcut = link => project.quick.some(quick => quick.href === link.href && quick.text === link.text);
-    const remaining = project.links.filter(link => !used.has(link.href));
-    const references = remaining.filter(link => !isShortcut(link));
-    const shortcuts = remaining.filter(isShortcut);
-    if (references.length) parts.push(links("snes-references", references));
-    if (shortcuts.length) parts.push(links("snes-links", shortcuts));
-    content.replaceChildren(...parts);
+    content.replaceChildren(heading(project, title), make("p", "", project.summary), ...describe(project, "snes"));
     for (const tweet of tweets) tweet.hidden = tweet !== project.tweet;
     reader.scrollTop = 0;
     count.replaceChildren(make("span", "sr-only", project.title + ", "), progress());

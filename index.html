@@ -35,7 +35,7 @@
     <meta name="twitter:image" content="https://charliethompson.lol/assets/social/charlie-thompson-preview.png">
     <meta name="twitter:image:alt" content="Colorful glass portrait artwork for the personal website of Charlie Thompson.">
     <title>Charlie Thompson</title>
-    <link rel="stylesheet" href="./styles.css?v=xbox-blades-1&_site_release=20261225T222331Z">
+    <link rel="stylesheet" href="./styles.css?v=xbox-blades-1&_site_release=20261226T191730Z">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -106,7 +106,7 @@
           // Storage can be unavailable; the page still opens in the default theme.
         }
         var mode = saved || (canDraw ? "xbox360" : "minimal");
-        if (!/^(snes|xbox360|windows95desktop)$/.test(mode) || new URLSearchParams(location.search).get("embed")) return;
+        if (!/^(snes|xbox360|windows95desktop|ascii)$/.test(mode) || new URLSearchParams(location.search).get("embed")) return;
         var reveal = function (loaded) {
           // Without site-settings.js only the plain page works. A first visit waits two seconds for it.
           if (!window.siteSettings && (loaded || !saved)) body.dataset.styleMode = "minimal";
@@ -408,12 +408,16 @@
           <option value="snes">snes.scss</option>
           <option value="xbox360">xbox360.scss</option>
           <option value="windows95desktop">windows95.scss</option>
+          <option value="ascii">ascii.scss</option>
         </select>
       </div>
     </aside>
-    <script src="./release-watchdog.js?_site_release=20261225T222331Z" data-site-release="20261225T222331Z"></script>
-    <script src="./site-settings.js?v=xbox-blades-1&_site_release=20261225T222331Z"></script>
-    <script src="./snes.js?v=orchard-2&_site_release=20261225T222331Z"></script>
-    <script src="./desktop-window.js?v=desktop-selection-1&_site_release=20261225T222331Z"></script>
+    <script src="./release-watchdog.js?_site_release=20261226T191730Z" data-site-release="20261226T191730Z"></script>
+    <script src="./site-settings.js?v=xbox-blades-1&_site_release=20261226T191730Z"></script>
+    <script src="./project-details.js?v=blueprint-1&_site_release=20261226T191730Z"></script>
+    <script src="./snes.js?v=orchard-2&_site_release=20261226T191730Z"></script>
+    <script src="./ascii-art.js?v=blueprint-1&_site_release=20261226T191730Z"></script>
+    <script src="./ascii.js?v=blueprint-1&_site_release=20261226T191730Z"></script>
+    <script src="./desktop-window.js?v=desktop-selection-1&_site_release=20261226T191730Z"></script>
   </body>
 </html>

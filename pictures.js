@@ -219,6 +219,8 @@
     carouselImage.alt = pictureAlt(item);
     carouselTitle.textContent = title;
     carouselPosition.textContent = `${currentIndex + 1} / ${visiblePictures.length}`;
+    // ASCII shows two digits.
+    carouselPosition.dataset.count = [currentIndex + 1, visiblePictures.length].map(number => String(number).padStart(2, "0")).join(" / ");
     carouselOpen.setAttribute("aria-label", `Open ${title}`);
     carouselOpen.disabled = false;
 

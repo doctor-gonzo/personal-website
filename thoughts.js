@@ -83,6 +83,11 @@
     });
   }
 
+  // The ASCII log writes "Apr 8, 2024" as "08 Apr 2024".
+  function formatLogDate(value) {
+    return formatDate(value).replace(/^(\w+) (\d+), (\d+)$/, (_, month, day, year) => `${day.padStart(2, "0")} ${month} ${year}`);
+  }
+
   function getTweetYear(tweet) {
     if (!tweet.createdAt) return "";
     const date = new Date(tweet.createdAt);
@@ -374,6 +379,11 @@
       date.className = "tweet-date";
       date.textContent = ` · ${dateText}`;
       header.appendChild(date);
+
+      const logDate = document.createElement("span");
+      logDate.className = "tweet-log-date";
+      logDate.textContent = formatLogDate(tweet.createdAt);
+      header.appendChild(logDate);
     }
 
     if (tweet.url) {

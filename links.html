@@ -20,7 +20,7 @@
     <meta property="og:description" content="Public links for Charlie Thompson.">
     <meta name="twitter:card" content="summary">
     <title>Links - Charlie Thompson</title>
-    <link rel="stylesheet" href="./styles.css?v=xbox-blades-1&_site_release=20261225T222331Z">
+    <link rel="stylesheet" href="./styles.css?v=xbox-blades-1&_site_release=20261226T191730Z">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -51,7 +51,7 @@
           // Storage can be unavailable; the page still opens in the default theme.
         }
         var mode = saved || (canDraw ? "xbox360" : "minimal");
-        if (!/^(snes|xbox360|windows95desktop)$/.test(mode) || new URLSearchParams(location.search).get("embed")) return;
+        if (!/^(snes|xbox360|windows95desktop|ascii)$/.test(mode) || new URLSearchParams(location.search).get("embed")) return;
         var reveal = function (loaded) {
           // Without site-settings.js only the plain page works. A first visit waits two seconds for it.
           if (!window.siteSettings && (loaded || !saved)) body.dataset.styleMode = "minimal";
@@ -89,7 +89,7 @@
         <li data-xbox-link-icon="email"><a href="mailto:charlie_thompson@protonmail.com">Email</a></li>
       </ul>
     </main>
-    <script src="./release-watchdog.js?_site_release=20261225T222331Z" data-site-release="20261225T222331Z"></script>
-    <script src="./site-settings.js?v=xbox-blades-1&_site_release=20261225T222331Z"></script>
+    <script src="./release-watchdog.js?_site_release=20261226T191730Z" data-site-release="20261226T191730Z"></script>
+    <script src="./site-settings.js?v=xbox-blades-1&_site_release=20261226T191730Z"></script>
   </body>
 </html>
