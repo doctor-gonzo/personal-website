@@ -5,48 +5,48 @@
   if (root.dataset.embedMode) return;
   const { list, make, button, links, read, describe } = window.projectDetails;
 
-  // The trail over the map, in pixels of the artwork, from the top of the ladder.
+  // The trail over the map, in pixels of the artwork, from the pond.
   // A third entry names the project whose stop is there.
   const width = 1174, height = 869;
   const trail = [
-    [377, 142], [334, 144], [303, 152], [281, 168], [270, 198], [278, 221], [293, 234], [327, 250],
-    [377, 262, "ai-consciousness"], [373, 451, "public-goods"], [358, 516], [302, 614], [293, 665],
-    [295, 710, "quantum-computing"], [381, 707], [459, 672], [544, 685], [632, 670],
-    [642, 675, "context-engine"], [715, 707], [804, 710, "zuzalu-social-infrastructure"], [836, 636],
-    [893, 567, "proof-of-human"], [945, 528], [971, 479], [985, 396], [973, 344, "academic-research"],
+    [377, 262, "proof-of-human"], [373, 451, "quantum-computing"], [358, 516], [302, 614], [293, 665],
+    [295, 710, "public-goods"], [381, 707], [459, 672], [544, 685, "academic-research"], [632, 670],
+    [715, 707], [804, 710, "zuzalu-social-infrastructure"], [836, 636],
+    [893, 567, "ai-consciousness"], [945, 528], [971, 479], [985, 396], [973, 344, "context-engine"],
     [949, 336], [910, 334], [867, 296], [815, 292], [803, 270], [803, 235, "security-research"]
   ];
-  // Each landmark's button [left, top, width, height], the center of its yellow
-  // spot, and where Charlie stands beside it. `face` turns him to the left.
+  // Each landmark's button [left, top, width, height], the center of its year
+  // sign, and where Charlie stands beside it. `face` turns him to the left.
   const landmarks = {
-    "context-engine": { button: [448, 563, 192, 170], spot: [544, 685], stand: [642, 688], face: -1 },
-    "zuzalu-social-infrastructure": { button: [687, 580, 170, 170], spot: [804, 710], stand: [804, 769] },
-    "proof-of-human": { button: [857, 434, 170, 170], spot: [893, 567], stand: [893, 651] },
-    "academic-research": { button: [871, 190, 170, 190], spot: [973, 344], stand: [973, 424] },
-    "security-research": { button: [701, 100, 170, 170], spot: [803, 235], stand: [803, 314] },
-    "ai-consciousness": { button: [325, 145, 218, 170], spot: [377, 262], stand: [377, 337] },
-    "public-goods": { button: [237, 371, 180, 170], spot: [373, 451], stand: [373, 515] },
-    "quantum-computing": { button: [133, 541, 211, 208], spot: [295, 710], stand: [295, 769] }
+    "proof-of-human": { button: [325, 145, 218, 170], sign: [510, 114], stand: [251, 258] },
+    "quantum-computing": { button: [237, 371, 180, 170], sign: [250, 357], stand: [424, 494], face: -1 },
+    "public-goods": { button: [133, 541, 211, 208], sign: [158, 694], stand: [344, 714], face: -1 },
+    "academic-research": { button: [448, 563, 192, 170], sign: [545, 762], stand: [642, 688], face: -1 },
+    "zuzalu-social-infrastructure": { button: [687, 580, 170, 170], sign: [829, 760], stand: [720, 703] },
+    "ai-consciousness": { button: [857, 434, 170, 170], sign: [1051, 539], stand: [797, 546] },
+    "context-engine": { button: [871, 190, 170, 190], sign: [937, 136], stand: [1008, 321], face: -1 },
+    "security-research": { button: [701, 100, 170, 170], sign: [803, 66], stand: [724, 267] }
   };
-  // Projects are numbered along the trail, starting at Context Engine.
-  const order = trail.flatMap(([, , id]) => id || []);
-  const place = id => (order.indexOf(id) - order.indexOf("context-engine") + order.length) % order.length;
-  const projects = read().filter(project => landmarks[project.id]).sort((a, b) => place(a.id) - place(b.id));
-
+  const byId = new Map(read().map(project => [project.id, project]));
+  const projects = trail.flatMap(([, , id]) => id ? [byId.get(id)] : []);
   const isActive = () => root.dataset.styleMode === "snes";
   // The same screens as in styles/snes.css. They show a short card, and the
   // reading view in a dialog. Larger ones have room for that view beside the map.
   const compact = matchMedia("(orientation: portrait), (max-height: 540px)");
   const saved = isActive() ? history.state?.orchard : null;
-  let current = projects.findIndex(project => project.id === saved?.id);
-  // Where the map is large, a visit begins with Charlie coming down the ladder.
-  if (current < 0 && (compact.matches || !isActive())) current = 0;
+  const projectIndex = id => projects.findIndex(project => project.id === id);
+  let current = projectIndex(saved?.id);
+  if (current < 0) current = projectIndex("context-engine");
 
   const stops = projects.map((project, index) => {
-    const { button: [left, top, wide, tall], spot: [x, y] } = landmarks[project.id];
+    const { button: [left, top, wide, tall], sign: [x, y] } = landmarks[project.id];
     const stop = button("snes-stop", project.title);
     Object.assign(stop.style, position([left, top]), { width: wide / width * 100 + "%", height: tall / height * 100 + "%" });
-    stop.style.setProperty("--spot", `${(x - left) / wide * 100}% ${(y - top) / tall * 100}%`);
+    const year = make("span", "snes-year", project.date.match(/\d{4}/)[0]);
+    year.id = "snes-year-" + project.id;
+    Object.assign(year.style, position([x - left, y - top], wide, tall));
+    stop.append(year);
+    stop.setAttribute("aria-describedby", year.id);
     stop.setAttribute("aria-controls", "snes-card snes-view");
     stop.addEventListener("click", () => {
       if (index === current) return open();
@@ -63,21 +63,27 @@
     return stop;
   });
 
-  function position([x, y]) {
-    return { left: x / width * 100 + "%", top: y / height * 100 + "%" };
+  function position([x, y], w = width, h = height) {
+    return { left: x / w * 100 + "%", top: y / h * 100 + "%" };
   }
 
   const distance = ([x, y], [toX, toY]) => Math.hypot(toX - x, toY - y);
 
-  // The walk to a stop, as points along the trail. A new choice can find Charlie
-  // between two stops, so he joins the trail at its nearest stretch.
-  function route(from, id) {
+  // When interrupted mid-walk Charlie rejoins the nearest part of the path.
+  function nearestSegment(from) {
     let detour = Infinity, at;
     for (let i = 1; i < trail.length; i++) {
       const extra = distance(trail[i - 1], from) + distance(from, trail[i]) - distance(trail[i - 1], trail[i]);
       if (extra < detour) [detour, at] = [extra, i];
     }
+    return at;
+  }
+
+  function route(from, id) {
+    // At rest Charlie stands off the path. Walk back to his own dot first.
+    const start = trail.findIndex(point => point[2] === projects[current].id);
     const goal = trail.findIndex(point => point[2] === id);
+    const at = charlie.getAnimations().length ? nearestSegment(from) : goal > start ? start : start + 1;
     const between = goal >= at ? trail.slice(at, goal + 1) : trail.slice(goal, at).reverse();
     return [from, ...between, landmarks[id].stand];
   }
@@ -108,13 +114,13 @@
 
   function stand(id) {
     for (const animation of charlie.getAnimations()) animation.cancel();
-    Object.assign(charlie.style, position(landmarks[id]?.stand || trail[0]));
-    charlie.style.scale = landmarks[id]?.face === -1 ? "-1 1" : "1";
+    Object.assign(charlie.style, position(landmarks[id].stand));
+    charlie.style.scale = landmarks[id].face === -1 ? "-1 1" : "1";
   }
 
   const charlie = make("span", "snes-charlie");
   charlie.setAttribute("aria-hidden", "true");
-  stand(projects[current]?.id);
+  stand(projects[current].id);
   const map = make("div", "snes-map", [...stops, charlie]);
   map.setAttribute("role", "group");
   map.setAttribute("aria-label", "Projects");
@@ -239,7 +245,8 @@
       if (details.open) details.close();
       return;
     }
-    select(Math.max(0, projects.findIndex(project => project.id === saved.id)));
+    const index = projectIndex(saved.id);
+    if (index >= 0) select(index);
     if (!details.open && compact.matches) show();
   }
 
@@ -278,6 +285,6 @@
   });
 
   arrange();
-  select(Math.max(0, current));
+  select(current);
   if (saved?.open && compact.matches) show();
 })();
